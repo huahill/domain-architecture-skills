@@ -65,10 +65,14 @@ conventions, not as architecture rules.
 
 Tie evidence to project artifacts, confirmed domain results, and applicable sources. Record affected boundaries and the practical consequence of each decision.
 
+## Durable Decision Gate
+
+Write an architecture decision into `docs/domain-architecture/03-architecture-guidance.md` only when all three are true: it is hard to reverse, a later reader of the code would be surprised without the recorded context, and a real alternative was rejected. A reversible or obvious choice stays in the current Architecture Guidance Result. Do not create `docs/adr/`.
+
 ## Persisted Architecture File
 
 When this result is persisted, `docs/domain-architecture/03-architecture-guidance.md` records the
-selected style, dependency direction, responsibility boundaries, and validation rules. Do not copy
+selected style, dependency direction, responsibility boundaries, and validation rules that passed the Durable Decision Gate. Do not copy
 starter lists, Maven coordinates, method mechanics, or a jfoundry or VAdmin release version into
 that file.
 

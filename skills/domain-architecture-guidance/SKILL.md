@@ -42,6 +42,7 @@ DDD is a domain modeling methodology and language for business concepts, boundar
 - A bounded-context crossing includes another context's stored state, not only a Java type dependency. See Bounded Context Crossings in `references/architecture-constraints.md`.
 - Treat CQRS as a targeted pattern for asymmetric read/write needs, complex queries, scalability differences, or task-based write models. Do not make every use case CQRS by default.
 - Treat Event Sourcing as separate from CQRS. Do not introduce it unless auditability, temporal reconstruction, or event replay is a real requirement.
+- Persist an architecture decision only when it passes the Durable Decision Gate in `references/architecture-result.md`.
 - Avoid saying "must" unless the rule follows from the chosen architecture and project context. Prefer "usually", "in this architecture", or "for this bounded context".
 
 ## Reference Routing

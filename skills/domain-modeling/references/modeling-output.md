@@ -230,14 +230,20 @@ only as uncertainty or as an explicitly accepted assumption whose acceptance sou
 recorded. It must not cross the Architecture Guidance evidence gate as a confirmed domain
 decision.
 
+## Term Sharpening
+
+When a term conflicts with the existing ubiquitous language, or one word is used for two business meanings, propose one canonical term in that context and name the words to avoid. Test the boundary with one concrete scenario. When code, a table, or an API contradicts the stated meaning, ask which one governs and keep both statements, with their evidence, until the user answers.
+
+Record the proposal as `proposed`. The user's acceptance makes that language item `confirmed` and supplies its evidence. The recommendation itself is not acceptance. Keep ubiquitous language in this result and, when persisted, in `docs/domain-architecture/01-domain-modeling.md`. Do not open a root `GLOSSARY.md` or a second language file.
+
 ## Status Semantics
 
 - Use `completed` when the result is usable for its declared scope, depth, and **Recommended Next
   Step**. It does not claim that deferred areas or the wider domain landscape are complete.
 - Use `needs-input` only when missing or ambiguous business information about a material term,
   invariant, cross-aggregate interaction, external effect, or bounded-context boundary prevents a
-  usable Domain Model for the dependent next activity. Ask the smallest question that resolves the
-  blocker, preserve completed independent work, and do not block unrelated increments.
+  usable Domain Model for the dependent next activity. Supply the smallest question that resolves the
+  blocker and one recommended answer. When `domain-architecture-workflow` is coordinating, that question joins its Blocking Question Round; otherwise ask the one-question round and wait. Preserve completed independent work, and do not block unrelated increments.
 - Use `not-applicable` for simple CRUD or a pure read-model change that does not require richer
   domain modeling. Record the affected concept, governing constraints, and reason modeling is not
   applicable in a compact result; do not expand it into the substantive payload template.

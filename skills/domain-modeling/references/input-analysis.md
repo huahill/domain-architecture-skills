@@ -24,7 +24,7 @@ Identify:
 - Read needs: screens, reports, dashboards, exports, notifications.
 - Exceptions: cancellation, timeout, retry, compensation, partial failure, manual override.
 
-Prefer exact business words when they appear. If two words look similar, keep both until the domain confirms whether they are synonyms.
+Prefer exact business words when they appear. When two words collide or one word covers two meanings, follow Term Sharpening in `modeling-output.md`.
 
 ## Extract From Existing Structures
 

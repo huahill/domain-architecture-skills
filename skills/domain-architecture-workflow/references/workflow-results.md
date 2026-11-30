@@ -29,7 +29,17 @@ When a structured handoff is emitted, the Markdown response is its human-readabl
 structured handoff references specialist results and artifacts rather than copying them into a new
 coordinator-owned source of truth. Existing text-only consumers remain supported.
 
-Mark a phase `completed` when its result is usable for the declared phase scope and recommended next step. Completion outside that scope is not implied. Mark it `needs-input` rather than guess when missing information blocks a responsible decision. Pause only dependent phase progression, preserve completed results, emit an interim `Domain Architecture Handoff` containing the blockers, and ask the smallest blocking question. Mark a phase `not-applicable` and record why it is unnecessary.
+Mark a phase `completed` when its result is usable for the declared phase scope and recommended next step. Completion outside that scope is not implied. Mark it `needs-input` rather than guess when missing information blocks a responsible decision. Pause only dependent phase progression, preserve completed results, emit an interim `Domain Architecture Handoff` containing the blockers, and ask one Blocking Question Round. Mark a phase `not-applicable` and record why it is unnecessary.
+
+## Blocking Question Round
+
+When one or more phases return `needs-input`, ask every independent blocker together, then wait for the user.
+
+- Include a blocker only when its answer does not depend on another unanswered blocker in this round. A question that depends on an answer still open in this round waits until the next round.
+- Leave non-blocking uncertainty in **Open Questions**. Ask only blockers.
+- Number each question. State one recommended answer, using the owning specialist's recommendation when it supplied one. Word the question so "yes" accepts that recommendation.
+- Record acceptance only from the user's answer. A recommendation is not an accepted assumption and does not make a domain item `confirmed`.
+- One blocker is a one-question round. Each specialist still supplies the smallest question that resolves its own blocker; this round decides which of those questions are asked together.
 
 The handoff contract distinguishes phase status from handoff lifecycle and revision. An interim
 handoff may become a later revision after a blocker is resolved; unaffected phase result references

@@ -15,7 +15,7 @@ Do not treat domain modeling notes as ceremony for simple CRUD changes. Use them
 
 1. Declare the decision scope (`landscape`, `bounded-context`, or `increment`) and required depth (`strategic`, `tactical`, or `both`).
 2. Start from business workflows, not tables or controllers.
-3. Extract language, commands, events, rules, states, exceptions, and external actors.
+3. Extract language, commands, events, rules, states, exceptions, and external actors. Sharpen conflicting terms before treating a language item as confirmed.
 4. When strategic depth applies, identify capabilities, Subdomains, Bounded Contexts, and relevant context relationships.
 5. When tactical depth applies, design aggregates around invariants and consistency boundaries.
 6. Produce the modeling output protocol before coding.
@@ -34,6 +34,7 @@ Do not treat domain modeling notes as ceremony for simple CRUD changes. Use them
 ## Ground Rules
 
 - Prefer domain terms from the business language. Avoid technical names such as manager, handler, data, record, wrapper, or config unless they are real domain terms.
+- Sharpen conflicting or overloaded terms before producing the modeling note. Follow Term Sharpening in `references/modeling-output.md`.
 - Keep open domain questions visible. Do not silently hard-code guesses as business rules.
 - Do not force DDD patterns into low-complexity CRUD areas.
 - Use strategic modeling only when the requested decision needs it. Do not derive teams, modules, services, databases, deployment boundaries, or architecture styles from capabilities, Subdomains, Bounded Contexts, or Context Maps.

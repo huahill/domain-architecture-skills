@@ -22,7 +22,7 @@ Use these compact scenarios to review routing and result protocols. Each scenari
 
 **Input:** "A customer must never exceed their credit limit," but "customer" might mean an account, legal entity, or billing group and the limit's owner is unstated.
 
-**Expected:** Domain Modeling returns `needs-input`, preserves known evidence, and asks the smallest blocking business question: which subject owns the limit and must be checked atomically?
+**Expected:** Domain Modeling returns `needs-input`, preserves known evidence, and supplies the smallest blocking business question: which subject owns the limit and must be checked atomically? The Blocking Question Round contains that one question and one recommended answer, then waits. The recommendation is not acceptance.
 
 **Prohibited:** Guessing an aggregate boundary or converting the ambiguity into an architecture-owned decision.
 
@@ -46,7 +46,7 @@ Use these compact scenarios to review routing and result protocols. Each scenari
 
 **Input:** One business command appears to update two candidate aggregates, but the business-required consistency boundary is unknown.
 
-**Expected:** Domain Modeling returns `needs-input` when that missing consistency fact blocks a usable model, preserves nonblocking findings, and asks the smallest question about what must succeed or fail atomically. Dependent architecture progression pauses in the interim handoff.
+**Expected:** Domain Modeling returns `needs-input` when that missing consistency fact blocks a usable model, preserves nonblocking findings, and supplies the smallest question about what must succeed or fail atomically. The coordinator asks it in one Blocking Question Round. Dependent architecture progression pauses in the interim handoff.
 
 **Prohibited:** Silently choosing a saga, distributed transaction, or one-aggregate boundary.
 
