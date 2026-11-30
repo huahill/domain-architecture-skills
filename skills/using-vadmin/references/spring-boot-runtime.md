@@ -33,22 +33,15 @@ default shell, system views, and Flow error handling.
 
 This is Vaadin's route-discovery requirement, not custom shell composition.
 
-## Database And Flyway
+## Database
 
-When local IAM is enabled (default), VAdmin manages its own tables through Flyway
-and validates them with `ddl-auto: validate`. Point VAdmin at a PostgreSQL datasource.
-Consumer Flyway migrations should live in a separate location from VAdmin's own
-migrations.
-
-When local IAM is disabled, no database is required for VAdmin.
+Follow `references/identity.md` for who owns identity. When VAdmin owns its
+schema, use the selected release's database and migration setup, and keep host
+migrations separate. When the host supplies identity, VAdmin needs no database.
 
 ## Configuration
 
-VAdmin uses a unified `vadmin.*` property namespace for all its settings: brand name,
-visual language, shell options, local IAM, OIDC, and bootstrap password. All
-properties have working defaults. Environment variable names (such as
-`APP_BOOTSTRAP_PASSWORD`) are deployment contracts and do not change when YAML
-property keys change.
+Use the selected release's `vadmin.*` namespace. Do not invent a second configuration namespace.
 
 Route exact property keys, default values, and environment-variable mappings to the
 selected VAdmin release documentation.

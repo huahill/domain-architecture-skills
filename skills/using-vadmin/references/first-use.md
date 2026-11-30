@@ -8,7 +8,7 @@ Use this prompt when adding VAdmin to a Java application:
 Use $using-vadmin to add VAdmin administration to a Java application.
 Base package: PACKAGE_NAME
 Runtime: Spring Boot, undecided
-Identity: local IAM, OIDC, self-provided, or undecided
+Identity: VAdmin-owned, host-supplied, or undecided
 ```
 
 ## Agent Sequence
@@ -18,7 +18,7 @@ The agent should:
 1. Confirm or infer the base package and Java version (25 required).
 2. Resolve the runtime. Spring Boot is currently the only supported runtime. For an undecided runtime, proceed with framework-neutral module declaration and record the pending adapter choice.
 3. Read `spring-boot-runtime.md` for the confirmed runtime, then import `vadmin-bom`, add the versionless starter, and configure Vaadin package discovery. Follow `production-anchor.md` for the production frontend plugin version.
-4. Resolve the identity strategy. Local IAM needs PostgreSQL; self-provided identity can disable it. Read `identity.md`. When identity is self-provided, implement VAdmin identity contracts as outbound adapters and wire them from the composition root.
+4. Resolve identity ownership. Read `identity.md`. VAdmin-owned IAM uses the selected release's database and sign-in setup. When identity is host-supplied, implement VAdmin identity contracts as outbound adapters and wire them from the composition root.
 5. Declare each business `AdminModule` bean. Read `module-declaration.md` for the required metadata.
 6. Implement each business view from `page-interactions.md`.
 7. Subclass `AdminModuleViewAnchor` and add one `@Uses` for each dynamic view. Read `production-anchor.md`. Do not put those annotations on the Spring Boot application class.
@@ -30,8 +30,8 @@ Use these defaults when the user asks for scaffolding and the choice is independ
 
 - Java 25
 - Spring Boot runtime (the only currently supported runtime)
-- Local IAM enabled (default PostgreSQL + Flyway)
-- No OIDC unless explicitly requested
+- VAdmin-owned IAM, using the selected release's default sign-in and database
+- No additional external sign-in unless explicitly requested
 - Aura appearance as shipped by VAdmin, with no business-module CSS
 
 ## When To Ask Before Proceeding
@@ -39,6 +39,6 @@ Use these defaults when the user asks for scaffolding and the choice is independ
 Ask before continuing when:
 
 - The base package is unknown.
-- The identity strategy is unknown and database setup depends on it.
-- The user requests OIDC but does not identify the provider configuration.
+- The identity owner is unknown and database setup depends on it.
+- The user requests external sign-in but does not identify the provider configuration.
 - A full shell replacement is implied but the user has not confirmed it.

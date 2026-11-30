@@ -79,6 +79,9 @@ Classify every finding before editing. Put it in one layer only.
 If a sentence would have to change when jfoundry ships a new minor or patch, it is a versioned
 framework fact. Document it in jfoundry, then keep only a pointer in `using-jfoundry`.
 
+`maintain-jfoundry-framework` reports `downstream contract: review` when a jfoundry change
+affects this consumption contract. A release or `downstream contract: none` is not a sync trigger.
+
 Keep in `using-jfoundry`:
 
 - Whether a capability is selected, and where it lands in the already chosen architecture.
@@ -131,6 +134,7 @@ project's incident into a universal rule. Keep these instructions in this reposi
 Keep in `using-vadmin`:
 
 - Whether a runtime adapter is selected, and where it lands in the application.
+- Who owns identity: VAdmin or the host.
 - What the project must not reinvent: the shell, theme, system pages, route registration,
   permission catalog, and composite translations.
 - Version-aware routing to the selected VAdmin release documentation.
@@ -142,12 +146,18 @@ Keep in `using-vadmin`:
 Do not keep in `using-vadmin`:
 
 - Maven coordinates, BOM versions, or starter lists.
+- Sign-in modes, database products, and schema-migration mechanics.
 - Configuration property keys, default values, or auto-configuration class names.
 - Method signatures, API call sequences, or Vaadin component internals.
 - A project-local incident, investigation, or workaround, unless it has become a stable
   downstream contract that every affected project must follow.
 - A consumer appearance or visual-language choice. VAdmin ships Aura; business modules
   do not restyle it.
+
+A VAdmin release does not by itself require a skill change. Update `using-vadmin` only
+when a consumption rule becomes false or a new anti-reinvention rule appears.
+`maintain-vadmin` reports `downstream contract: review` for that case. A release or
+`downstream contract: none` is not a sync trigger.
 
 Stable VAdmin type names may appear when they identify a landing or an anti-reinvention rule
 (`AdminModule`, `AdminPage`, `AdminHostLayout`). Route their exact semantics and

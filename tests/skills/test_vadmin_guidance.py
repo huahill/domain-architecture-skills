@@ -9,7 +9,7 @@ class VAdminGuidanceTests(unittest.TestCase):
     def test_self_provided_identity_lands_in_outbound_adapters(self):
         text = (USING_VADMIN / "references" / "identity.md").read_text(encoding="utf-8")
         for required in (
-            "Self-Provided Identity",
+            "Host-supplied identity",
             "secondary adapters",
             "composition-root types",
             "outbound adapter package",
@@ -17,6 +17,20 @@ class VAdminGuidanceTests(unittest.TestCase):
             "aggregate repositories",
         ):
             self.assertIn(required, text)
+        for absent in ("PostgreSQL", "pre-existing local account", "APP_BOOTSTRAP_PASSWORD"):
+            self.assertNotIn(absent, text)
+
+    def test_identity_ownership_is_not_a_sign_in_catalog(self):
+        skill = (USING_VADMIN / "SKILL.md").read_text(encoding="utf-8")
+        result = (USING_VADMIN / "references" / "implementation-guidance-result.md").read_text(encoding="utf-8")
+        agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        self.assertIn("who owns identity", skill)
+        self.assertNotIn("three strategies", skill)
+        self.assertIn("identity: vadmin-owned | host-supplied | undecided", result)
+        self.assertNotIn("local-iam | oidc | self-provided", result)
+        self.assertIn("Who owns identity: VAdmin or the host.", agents)
+        self.assertIn("Sign-in modes, database products, and schema-migration mechanics.", agents)
+        self.assertIn("A VAdmin release does not by itself require a skill change.", agents)
 
     def test_skill_forbids_identity_implementations_in_the_composition_root(self):
         text = (USING_VADMIN / "SKILL.md").read_text(encoding="utf-8")

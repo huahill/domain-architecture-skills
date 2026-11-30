@@ -219,6 +219,7 @@ class JFoundryGuidanceTests(unittest.TestCase):
             self.assertIn(required, text)
         self.assertNotIn("runUnchecked", text)
         self.assertNotIn("callUnchecked", text)
+        self.assertNotIn("JobRunr", text)
 
     def test_repository_reference_distinguishes_tracked_loads_from_lookups(self):
         text = REPOSITORIES.read_text(encoding="utf-8")

@@ -5,4 +5,4 @@ interface:
     Use $using-vadmin to add or modify VAdmin administration capabilities.
     Base package: PACKAGE_NAME
     Runtime: Spring Boot, undecided
-    Identity: local IAM, OIDC, self-provided, or undecided
+    Identity: VAdmin-owned, host-supplied, or undecided
