@@ -58,6 +58,7 @@ Read each row that matches the current task. Skip every row that does not match.
 | Reviewing or changing package granularity, domain type semantics, model naming, port or adapter naming, or marker-based architecture tests | `references/package-and-type-semantics.md`, including its Package And Type Semantics Preflight |
 | Returning an architecture decision, review, or boundary-affecting recommendation | `references/architecture-result.md` |
 | Selected or proposed Hexagonal / Ports and Adapters work, including port roles, adapter direction, or application-service naming | `references/hexagonal-architecture.md` in addition to the constraints reference when a boundary is also in scope |
+| Several business capabilities or bounded contexts share one process and need unit boundaries, cross-unit contracts, callbacks, or a cycle policy | `references/in-process-unit-boundaries.md` |
 | Selecting, implementing, or reviewing architecture validation | `references/architecture-testing.md`, using the one section for the stack chosen above |
 | Confirmed jfoundry landing for a Java project | `using-jfoundry`, instead of treating the Java example as a jfoundry template |
 

@@ -28,6 +28,29 @@ class ArchitectureGuidanceTests(unittest.TestCase):
         self.assertIn("state-changing domain behavior", text)
         self.assertIn("Bounded Context Crossings", text)
 
+    def test_guidance_routes_in_process_unit_decisions(self):
+        text = SKILL.read_text(encoding="utf-8")
+        self.assertIn("references/in-process-unit-boundaries.md", text)
+        self.assertIn("callbacks", text)
+        self.assertIn("cycle policy", text)
+
+    def test_in_process_units_keep_ownership_and_verification_distinct(self):
+        text = " ".join((CONSTRAINTS.parent / "in-process-unit-boundaries.md").read_text(encoding="utf-8").split())
+        for required in (
+            "project decision, not a default",
+            "business capability before",
+            "request direction and callbacks separately",
+            "Each unit owns the",
+            "composition root outside",
+            "cycles within each unit",
+            "stored-state ownership",
+            "semantic coupling",
+            "Java And Kotlin Translation Sketch",
+            "jmolecules-integrations/issues/418",
+            "docs.spring.io/spring-modulith",
+        ):
+            self.assertIn(required, text)
+
     def test_guidance_reads_only_matching_references(self):
         text = SKILL.read_text(encoding="utf-8")
         self.assertIn("Do not read the skill directory recursively", text)

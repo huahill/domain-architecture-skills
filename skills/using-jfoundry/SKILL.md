@@ -37,7 +37,7 @@ Use this skill for downstream business projects, not for changing jfoundry itsel
 | Any Java change in the business project | `references/java-baseline.md` |
 | Result format, assumptions, and unresolved choices | `references/implementation-guidance-result.md` |
 | Version, BOM, and capability composition | `references/version-selection.md`, `references/dependencies.md` |
-| Architecture landing and package roles | `references/architecture.md` |
+| Architecture landing, package roles, and in-process architectural units | `references/architecture.md` |
 | Aggregate repositories and read-side contracts | `references/repository-and-read-contracts.md` |
 | JPA, MyBatis-Plus, mappers, and optimistic locking | `references/persistence-data-mappers.md` |
 | Spring Framework or Spring Boot | `references/spring-runtime.md` |

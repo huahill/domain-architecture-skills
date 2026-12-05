@@ -12,6 +12,45 @@ TESTING = USING_JFOUNDRY / "references" / "testing.md"
 
 
 class JFoundryGuidanceTests(unittest.TestCase):
+    def test_architectural_unit_landing_keeps_calling_policy_explicit(self):
+        text = " ".join((USING_JFOUNDRY / "references" / "architecture.md").read_text(encoding="utf-8").split())
+        for required in (
+            "In-Process Architectural Units",
+            "native jMolecules",
+            "split verification recipe",
+            "calling unit's application code",
+            "explicitly permits its application role",
+            "composition root outside every business unit",
+            "Each unit owns the contract models",
+            "selected release's architecture-rule guide",
+        ):
+            self.assertIn(required, text)
+
+    def test_architectural_unit_testing_keeps_exclusions_narrow(self):
+        text = " ".join(TESTING.read_text(encoding="utf-8").split())
+        for required in (
+            "unit declarations exist",
+            "project allowlist rule",
+            "unit boundary check only",
+            "remain under role rules",
+            "boundary violation are still reported",
+            "cycles within each unit",
+            "stored-state ownership",
+        ):
+            self.assertIn(required, text)
+        lookup = (USING_JFOUNDRY / "references" / "upstream-documentation.md").read_text(encoding="utf-8")
+        self.assertIn("separate role/boundary verification", lookup)
+
+    def test_skills_route_versioned_rule_apis_and_coordinates_upstream(self):
+        for path in (ROOT / "skills").rglob("*"):
+            if not path.is_file() or path.suffix not in (".md", ".txt"):
+                continue
+            with self.subTest(path=str(path.relative_to(ROOT))):
+                text = path.read_text(encoding="utf-8")
+                self.assertNotIn("withScope", text)
+                self.assertNotIn("JFoundryRules", text)
+                self.assertNotRegex(text, r"\b(?:io|org|com|net)\.[A-Za-z][\w.-]*:[A-Za-z][\w.-]*")
+
     def test_persistence_reference_requires_preflight(self):
         text = PERSISTENCE.read_text(encoding="utf-8")
         self.assertIn("Aggregate Persistence Preflight", text)

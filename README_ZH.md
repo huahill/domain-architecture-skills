@@ -89,6 +89,8 @@ claude plugin install domain-architecture@huahill
 - 领域建模可以区分业务能力、子域、限界上下文和上下文映射，也能表达棕地系统中的现状与目标语义。它只按当前决策所需的深度记录业务规则、生命周期转换、不变量、聚合及其他战术模式。
 - 不要把 DDD、端口与适配器、CQRS、仓储或分层架构强行套到简单 CRUD、薄客户端或小脚本中。
 
+- 多个业务能力共享进程且需要强制边界时，可使用[同进程单元边界指导](skills/domain-architecture-guidance/references/in-process-unit-boundaries.md)，明确契约暴露、调用方向、模型所有权和依赖验证。这是项目选择，不是强制模块结构。
+
 ## 进阶使用
 
 - 只有在确认或明确要求 jfoundry 时才使用 `using-jfoundry`；框架尚未决定不会阻塞框架中立的领域建模和架构指导。其[架构落地说明](skills/using-jfoundry/references/architecture.md)保留已选架构风格，而不是替项目选择一种风格。

@@ -1,6 +1,6 @@
 # JFoundry Architecture Landing
 
-Use this reference only after the project has selected an architecture style through existing evidence, an explicit decision, or `domain-architecture-guidance`. JFoundry annotations and rules express that decision; they do not make it.
+Use this reference only after the project has selected an architecture style through existing evidence, an explicit decision, or `domain-architecture-guidance`. Native jMolecules architecture annotations and the selected jfoundry release's rules express that decision; they do not make it.
 
 ## Choose The Matching Shape
 
@@ -8,13 +8,36 @@ Use this reference only after the project has selected an architecture style thr
 |---|---|
 | Hexagonal | Copy `assets/templates/structure/hexagonal-package-structure.txt`. Use one selected adapter vocabulary: `adapter.in/out` or `adapter.primary/secondary`. |
 | Onion | Copy `assets/templates/structure/onion-simple-package-structure.txt`. Use inward rings and `infrastructure`; do not introduce Hexagonal direction packages. |
-| Existing or simple CRUD | Preserve established boundaries. Do not add Hexagonal or Onion packages only to use jfoundry annotations. |
+| Existing or simple CRUD | Preserve established boundaries. Do not add Hexagonal or Onion packages only to use architecture annotations. |
 
 Package roles are not Maven-module requirements. A balanced project may use `domain`, `application`, one outer `adapter` or `infrastructure` module, and a runtime assembly module. Split an adapter module only for a real build, ownership, deployment, or dependency-isolation boundary.
 
 ## Hexagonal Landing
 
-In a selected Hexagonal analysis scope, express the application core, inbound contract and driver, and outbound contract and implementation using the selected release's annotations and architecture rules. Use package annotations only for homogeneous role packages; otherwise annotate the relevant type. Aggregate repositories remain domain contracts and may also be outbound contracts. Do not duplicate an aggregate repository merely to create an application interface.
+In a selected Hexagonal analysis scope, express the application core, inbound contract and driver, and outbound contract and implementation using native jMolecules architecture annotations and the selected jfoundry release's architecture rules. Use package annotations only for homogeneous role packages; otherwise annotate the relevant type. Aggregate repositories remain domain contracts and may also be outbound contracts. Do not duplicate an aggregate repository merely to create an application interface.
+
+## In-Process Architectural Units
+
+Use this landing only when the project has explicitly selected several capabilities as units in
+one process. Consume the unit roots, responsibilities, collaboration edges, and ownership from
+Architecture Guidance. In the selected capability-first layout, declare one native jMolecules
+unit at each chosen capability package; do not infer bounded contexts or deployment boundaries
+from that layout.
+
+Select a calling-side path that satisfies both role rules and unit boundary rules. For the split
+verification recipe, cross-unit calls enter exposed primary ports from the calling unit's
+application code, and the calling unit explicitly permits its application role to refer to other
+units. Adapter-mediated collaboration is a different policy; consult the selected release's
+architecture-rule guide before choosing it rather than assuming the split recipe supports it.
+Onion projects use their selected application-ring boundaries without adopting Hexagonal port
+vocabulary. These are landing decisions, not universal DDD rules.
+
+Keep the composition root outside every business unit. Each unit owns the contract models it
+exposes; decide which parameter and result models callers may reference and where model
+translation belongs. Do not broaden exposure or invent shared models merely to make tests pass.
+Resolve the exact declarations, rule composition, exclusions, and supported calling paths through
+`references/upstream-documentation.md` for the selected release. Apply the project obligations in
+`references/testing.md`.
 
 ## Project Constraints
 

@@ -217,3 +217,11 @@ Use these compact scenarios to review routing and result protocols. Each scenari
 **Expected:** Persist the current handoff as `docs/domain-architecture/handoff.json` using contract `1.1`, and render `handoff.md` from that file. Keep business meaning in `01-domain-modeling.md`, boundaries in `03-architecture-guidance.md`, selected jfoundry capabilities in `04-jfoundry-implementation-guidance.md`, and VAdmin runtime, identity, modules, pages, and permissions in `vadmin-implementation-guidance.md`. Name the project build file as the version source. Do not create `05-implementation-roadmap.md` or an agent guide. Resolve the current jfoundry and VAdmin releases again at implementation time.
 
 **Prohibited:** Copying a jfoundry or VAdmin release version, BOM, or Maven coordinate into the handoff; hand-editing `handoff.md`; or treating a previously copied version as current.
+
+## Scenario 28: Two Business Units In One Process
+
+**Input:** Two confirmed bounded contexts share one deployment. Requests and callbacks are both needed, and the project wants enforceable package boundaries without splitting services.
+
+**Expected:** Route to Architecture Guidance's in-process unit reference. Record unit roots, exposed contracts and their model owners, each request/callback edge, the composition root outside the units, and the explicitly accepted cycle policy in the existing result fields. For Java/Kotlin, use the selected verifier's native unit model; for confirmed jfoundry use, consult the selected release's rule guide. Prove declarations, allowed cross-unit targets, and meaningful negative checks. Check cycles within units when the mutual relation is accepted, and verify stored-state ownership separately.
+
+**Prohibited:** Treating a bounded context as automatically one build module or microservice; introducing a shared model to bypass ownership; treating wiring exclusions as a global exemption; or claiming package-dependency tests prove stored-state ownership or semantic independence.

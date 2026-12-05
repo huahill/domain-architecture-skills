@@ -10,6 +10,29 @@ mvn -pl <module> -am test
 
 Use `mvn test` for a single-module project or when the change crosses modules. Add focused runtime tests for selected persistence, transaction, broker, Outbox, Inbox, or WebMVC behavior.
 
+## Architectural Unit Verification
+
+For a project that declares in-process units:
+
+- Assert that all intended unit declarations exist and cover the expected capability packages.
+- Add a project allowlist rule for cross-unit targets: exposed application contracts and explicitly
+  selected contract models. Prove that references to non-exposed internals fail.
+- Verify that the selected calling path satisfies both role rules and unit boundary rules. Use the
+  selected release's guide to choose the split recipe or a native collaboration policy; do not
+  assume they have identical semantics.
+- Keep the composition root and selected port API models excluded from the unit boundary check
+  only, while they remain under role rules. If a native recipe removes them from additional
+  checks, supply project rules preserving the intended role coverage. Prove that an excluded
+  type's role violation and a remaining unit's boundary violation are still reported.
+- When mutual calls are an accepted project decision, record the unit dependency edges and check
+  cycles within each unit. Do not substitute a global package-cycle ban for that chosen policy,
+  or disable the checks against additional unapproved edges.
+- Verify stored-state ownership and semantic coupling separately; package-dependency tests do not
+  establish either property.
+
+Exact annotation and verification mechanics belong in the selected release's architecture-rule
+guide, reached through `references/upstream-documentation.md`.
+
 ## Repository naming and aggregate adapter rules
 
 When aggregate persistence is selected, record a project-local aggregate inventory first. Translate that inventory into narrow architecture rules for the project's chosen package layout:
