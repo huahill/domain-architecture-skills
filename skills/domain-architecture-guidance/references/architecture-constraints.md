@@ -14,7 +14,7 @@ Use strong language only after identifying the source of the rule:
 
 - **DDD core discipline**: strong once the project chooses DDD. Keep ubiquitous language, bounded-context meaning, invariant-protecting aggregates, identity/value distinction, and domain behavior placement coherent.
 - **Architecture constraints**: strong only inside the chosen architecture. Layered, Onion, Hexagonal / Ports and Adapters, and CQRS each add their own dependency and responsibility rules.
-- **Framework conventions**: strong only for projects using that framework or rule set, such as jfoundry annotations, starter placement, or ArchUnit rule groups.
+- **Framework conventions**: strong only for projects using that framework or rule set, such as jfoundry starter placement or ArchUnit rule groups; architecture annotations themselves belong to jMolecules.
 - **Heuristics**: default recommendations that need context, such as keeping aggregates small, preferring one aggregate per transaction, or splitting read ports by responsibility.
 - **Project policy**: strong inside that codebase when documented, but do not present it as a universal DDD rule.
 

@@ -89,6 +89,8 @@ The handoff preserves specialist results, decisions, constraints, open questions
 - Domain modeling can distinguish business capabilities, Subdomains, Bounded Contexts, and Context Maps, including current and target meaning in brownfield systems. It records business rules, lifecycle transitions, invariants, aggregates, and other tactical patterns only to the depth needed by the selected decision.
 - Do not force DDD, Ports and Adapters, CQRS, repositories, or layered structures into simple CRUD applications, thin clients, or small scripts.
 
+- When several business capabilities share a process, [in-process unit boundaries](skills/domain-architecture-guidance/references/in-process-unit-boundaries.md) guide explicit contract exposure, call direction, model ownership, and dependency verification. This is a project choice, not a mandatory modular layout.
+
 ## Advanced Use
 
 - `using-jfoundry` applies only after jfoundry is confirmed or explicitly requested. An undecided framework does not block framework-neutral modeling and architecture guidance. Its [architecture landing](skills/using-jfoundry/references/architecture.md) preserves the selected style rather than choosing one.
