@@ -266,6 +266,8 @@ Before publishing, check:
 - `domain-modeling` contains modeling workflow and output protocol guidance without framework assumptions.
 - `domain-architecture-guidance/references/source-policy.md` explains source hierarchy and cautions around Explicit Architecture and Clean Architecture.
 - `domain-architecture-guidance/references/architecture-constraints.md` separates DDD modeling concepts from Layered, Onion, Hexagonal / Ports and Adapters, and CQRS structural rules.
+- `domain-architecture-guidance/references/architecture-testing.md` requires every architecture rule to be proven live: a matched production scope and a failing counterexample.
+- `domain-architecture-guidance/references/hexagonal-architecture.md` records one inbound access policy for all primary adapter kinds, and `package-and-type-semantics.md` keeps `*Lookup`, `*Gateway`, and `*Port` distinct.
 - `using-jfoundry` remains a downstream business project skill, not a framework-maintenance skill.
 - This `AGENTS.md` forbids `using-jfoundry` from duplicating versioned JFoundry implementation facts and requires routing them to the selected release.
 - `using-jfoundry/references/exception-handling.md` distinguishes expected remote outcomes from technical access failures and keeps business protocol interpretation out of jfoundry core.

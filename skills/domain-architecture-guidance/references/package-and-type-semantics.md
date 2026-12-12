@@ -8,7 +8,7 @@ Before implementation, record a project-local inventory and package decision for
 
 1. List business capabilities, aggregates, child entities, identifiers, value objects, domain events, domain policies/services, history records, enums, and exceptions.
 2. List use cases and their application-owned commands, queries, results, expected failures, and any proposed neutral input model.
-3. List secondary contracts by responsibility: aggregate repository, lookup, query, store, lease/CAS/history, external gateway, technical port, and adapter-local protocol/client model.
+3. List secondary contracts by target and responsibility: aggregate repository, lookup, query, store, lease/CAS/history, external gateway, technical port, and adapter-local protocol/client model. Group them by target system or stored state; see Port Granularity in `hexagonal-architecture.md`.
 4. Choose the smallest navigable package tree. Prefer business capability, aggregate, or use case before technical role; introduce `shared` or `common` only as a narrowly documented exception.
 5. Convert the decisions into architecture tests before moving or adding production types.
 
@@ -81,14 +81,15 @@ A Java `record` is syntax, not a domain classification. A record can be an ident
 | `*Request`, `*Response` | Inbound adapter only | Transport/protocol DTO |
 | `*Repository` | Domain aggregate boundary | Aggregate lifecycle and command-side loading |
 | `*Store` | Application secondary contract | Non-aggregate persistence or state access |
-| `*QueryPort` | Application secondary contract | Read/read-model access |
-| `*Gateway` | Application secondary contract | External business-system contract |
-| `*Port` | Application secondary contract | Technical or abstract capability contract |
+| `*Lookup` | Application secondary contract | Command-side fact read for a command workflow or domain decision |
+| `*QueryPort` | Application secondary contract | Caller-facing read or read-model access |
+| `*Gateway` | Application secondary contract | Contract with a system outside the owning unit: a remote business system, a platform service, or another bounded context |
+| `*Port` | Application secondary contract | Technical capability with no business counterpart, such as a clock, an idempotency reservation, or a lease; the exception, not the default |
 | `*Adapter` | Outer adapter | Concrete port implementation |
 | `*Client` | Outer adapter | Concrete HTTP/SDK/protocol client |
 | `*Controller` | Inbound adapter | Transport entry point |
 
-These are defaults, not universal industry rules. A project may choose different names, but it must use one vocabulary consistently and guard it with architecture tests. In particular, `Gateway` should not name both an application contract and its concrete adapter implementation; `Client` must not leak into domain or application packages.
+These are defaults, not universal industry rules. A project may choose different names, but it must use one vocabulary consistently and guard it with architecture tests. In particular, `Gateway` should not name both an application contract and its concrete adapter implementation; `Client` must not leak into domain or application packages. `Port` is not a fallback for a contract that fits no other row: name the contract for what is on the other side. A callback or handler contract that the application core defines and an adapter fulfils may keep its business name, such as `TaskHandlerRegistry`, when no row describes it; record that choice.
 
 ## Architecture Test Conversion
 
@@ -101,10 +102,10 @@ Convert the inventory into narrow project-local rules, typically:
 - top-level `*Command`, `*Query`, and `*Result` models keep their selected contract packages;
 - `Request` / `Response` models stay in inbound adapters; application code must not own `*Request` / `*Response` models;
 - application primary-port roots contain only `*UseCase` interfaces when the project selected the strict contract layout;
-- `Repository`, `Store`, `QueryPort`, `Gateway`, `Port`, `Adapter`, and `Client` keep their selected meanings;
+- `Repository`, `Store`, `Lookup`, `QueryPort`, `Gateway`, `Port`, `Adapter`, and `Client` keep their selected meanings;
 - classes in a capability depend only on the models and ports owned by that capability;
 - bounded contexts cross only through their selected application contracts, including when the crossing is stored state rather than a Java type;
 - secondary adapters outside persistence translation do not depend on aggregate types or aggregate repositories, and do not invoke state-changing domain behavior;
 - a context's storage model names only stored state owned by that context.
 
-Add a marker-coverage guard when using marker-based framework rules. An empty matched set can otherwise create a vacuous pass. Keep explicit migration exceptions in the project test with a reason and remove them after cleanup.
+Add a marker-coverage guard when using marker-based framework rules. An empty matched set can otherwise create a vacuous pass. Keep explicit migration exceptions in the project test with a reason and remove them after cleanup. Package-based and annotation-based rules need the same proof; see Prove That A Rule Is Live in `architecture-testing.md`.

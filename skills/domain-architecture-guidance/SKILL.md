@@ -40,6 +40,8 @@ DDD is a domain modeling methodology and language for business concepts, boundar
 - Keep a use-case transaction around local aggregate load, domain behavior, and save only. Do not leave it open across outbound HTTP, client-SDK, or broker calls; reload and recheck in a later short transaction. See Transaction Boundaries in `references/architecture-constraints.md`.
 - A secondary adapter translates an outbound contract. It does not load an aggregate and invoke state-changing domain behavior; an application service owns that orchestration. A persistence adapter may depend on the aggregate only to translate its state. See the Hexagonal constraints in `references/architecture-constraints.md`.
 - A bounded-context crossing includes another context's stored state, not only a Java type dependency. See Bounded Context Crossings in `references/architecture-constraints.md`.
+- Prove every architecture rule live: it matches the production classes it protects, and a counterexample fails. A package-level role annotation covers only the types declared in its own package. See Prove That A Rule Is Live in `references/architecture-testing.md`.
+- In a Hexagonal project, one recorded inbound access policy applies to every kind of primary adapter. See Inbound Access Policy in `references/hexagonal-architecture.md`.
 - Treat CQRS as a targeted pattern for asymmetric read/write needs, complex queries, scalability differences, or task-based write models. Do not make every use case CQRS by default.
 - Treat Event Sourcing as separate from CQRS. Do not introduce it unless auditability, temporal reconstruction, or event replay is a real requirement.
 - Persist an architecture decision only when it passes the Durable Decision Gate in `references/architecture-result.md`.

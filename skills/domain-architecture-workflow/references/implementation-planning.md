@@ -89,6 +89,10 @@ decisions into exception, ProblemMapper, runtime-mapping, and diagnostic-logging
 implementation proceeds. The preflight must say whether each translated technical failure reaches
 the HTTP exception handler or must be logged at the outbound translation boundary.
 
+When a task renames or moves a package, adds an adapter kind, or changes where roles are declared,
+the plan re-proves the architecture rules that depend on those names and lists the counterexample
+each rule must still reject.
+
 ## Planning-Ready Handoff
 
 Before detailed planning, the handoff must identify:

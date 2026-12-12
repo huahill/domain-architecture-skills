@@ -102,6 +102,51 @@ class JFoundryGuidanceTests(unittest.TestCase):
         ):
             self.assertIn(required, text)
 
+    def test_naming_contract_keeps_lookup_gateway_and_port_distinct(self):
+        text = PACKAGE_SEMANTICS.read_text(encoding="utf-8")
+        for required in (
+            "| `*Lookup` |",
+            "Command-side fact read",
+            "| `*Gateway` |",
+            "another bounded context",
+            "| `*Port` |",
+            "the exception, not the default",
+            "`Port` is not a fallback",
+            "`Repository`, `Store`, `Lookup`, `QueryPort`, `Gateway`, `Port`, `Adapter`, and `Client`",
+            "Group them by target system or stored state",
+        ):
+            self.assertIn(required, text)
+
+    def test_jfoundry_landing_uses_the_recorded_inbound_access_policy_and_role_coverage(self):
+        text = " ".join((USING_JFOUNDRY / "references" / "architecture.md").read_text(encoding="utf-8").split())
+        for required in (
+            "recorded inbound access policy",
+            "do not assume a native rule enforces it",
+            "not its sub-packages",
+            "marks no business type",
+            "role coverage assertions",
+        ):
+            self.assertIn(required, text)
+        template = (USING_JFOUNDRY / "assets/templates/structure/hexagonal-package-structure.txt").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("recorded inbound access policy", template)
+        self.assertIn("applies only to the types declared in that package", template)
+        first_use = (USING_JFOUNDRY / "references" / "first-use.md").read_text(encoding="utf-8")
+        self.assertIn("A package annotation covers only that package", first_use)
+
+    def test_jfoundry_testing_requires_rule_coverage(self):
+        text = " ".join(TESTING.read_text(encoding="utf-8").split())
+        for required in (
+            "## Rule Coverage",
+            "A count of zero means the role rules check nothing there",
+            "re-prove the rules after a package rename",
+            "not only the technology-annotated ones",
+            "negative fixture for the policy",
+            "`Store`, `Lookup`, `QueryPort`",
+        ):
+            self.assertIn(required, text)
+
     def test_jfoundry_java_edit_reads_baseline_plus_one_concern(self):
         text = (USING_JFOUNDRY / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("references/java-baseline.md", text)

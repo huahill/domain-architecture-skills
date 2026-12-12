@@ -135,7 +135,7 @@ Secondary adapters -> secondary ports/application contracts
 
 Typical constraints:
 
-- Primary adapters such as controllers, CLI commands, or message consumers should drive the application through primary ports or application services.
+- Primary adapters such as controllers, UI views, CLI commands, message consumers, schedulers, or polling workers should enter the application through the project's recorded inbound access policy: through primary ports only, or also through application services. Choose one policy and apply it to every kind of primary adapter. See Inbound Access Policy in `hexagonal-architecture.md`.
 - Primary adapters should not call secondary adapters or repositories directly when that bypasses application rules.
 - Application or domain core code should express outbound needs through secondary ports owned near the consumer.
 - Secondary adapters implement ports for databases, message brokers, external APIs, file systems, email, and other outside technologies.
@@ -145,7 +145,7 @@ Typical constraints:
 - When direction packages are used, a primary port should not depend on models owned by `port.out`, and a secondary port should not depend on models owned by `port.in`. Put shared application models in a neutral capability package.
 - For a command-oriented use case, a business-named `*UseCase` primary port is usually the clearest inbound contract. Its command handler or application service implements that contract; a primary adapter calls the use case directly.
 
-Ports should represent meaningful boundaries. Avoid creating an interface for every class when no boundary value exists.
+Ports should represent meaningful boundaries. Avoid creating an interface for every class when no boundary value exists, and an interface for every operation against the same target.
 
 ## CQRS
 

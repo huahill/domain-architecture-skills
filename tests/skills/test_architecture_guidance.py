@@ -66,6 +66,62 @@ class ArchitectureGuidanceTests(unittest.TestCase):
             text,
         )
 
+    def test_hexagonal_guidance_records_one_inbound_access_policy(self):
+        text = " ".join((CONSTRAINTS.parent / "hexagonal-architecture.md").read_text(encoding="utf-8").split())
+        for required in (
+            "## Inbound Access Policy",
+            "**Port-only**",
+            "**Direct application**",
+            "applies to every kind of primary adapter",
+            "polling workers",
+            "a port-only policy needs a project rule",
+            "Under the port-only policy, the primary adapter depends on the primary port",
+        ):
+            self.assertIn(required, text)
+        for path in list(CONSTRAINTS.parent.glob("*.md")) + list(
+            (ROOT / "skills/using-jfoundry").rglob("*.md")
+        ) + list((ROOT / "skills/using-jfoundry").rglob("*.txt")):
+            with self.subTest(path=str(path.relative_to(ROOT))):
+                self.assertNotIn("primary ports or application services", path.read_text(encoding="utf-8"))
+                self.assertNotIn("call a primary port or application service", path.read_text(encoding="utf-8"))
+
+    def test_architecture_testing_requires_proof_that_a_rule_is_live(self):
+        text = " ".join((CONSTRAINTS.parent / "architecture-testing.md").read_text(encoding="utf-8").split())
+        for required in (
+            "## Prove That A Rule Is Live",
+            "**Matched scope**",
+            "**A failing counterexample**",
+            "not only in test fixtures",
+            "does not cover other adapters of the same role",
+            "reaches only the types declared in that package",
+        ):
+            self.assertIn(required, text)
+        skill = SKILL.read_text(encoding="utf-8")
+        self.assertIn("Prove every architecture rule live", skill)
+        self.assertIn("Prove That A Rule Is Live in `references/architecture-testing.md`", skill)
+
+    def test_hexagonal_guidance_covers_port_granularity_and_capability_collaboration(self):
+        text = " ".join((CONSTRAINTS.parent / "hexagonal-architecture.md").read_text(encoding="utf-8").split())
+        for required in (
+            "## Port Granularity",
+            "One port per operation adds no boundary",
+            "no implementer or no consumer is dead code",
+            "## Capability Collaboration",
+            "through that capability's primary port",
+            "cycles at capability granularity",
+            "more than about seven dependencies",
+            "When a second capability needs the same contract",
+        ):
+            self.assertIn(required, text)
+
+    def test_package_annotation_reach_and_composition_root_direction_are_explicit(self):
+        backend = " ".join((CONSTRAINTS.parent / "backend-guidance.md").read_text(encoding="utf-8").split())
+        self.assertIn("does not extend to sub-packages", backend)
+        self.assertIn("no business unit may depend on it", backend)
+        units = " ".join((CONSTRAINTS.parent / "in-process-unit-boundaries.md").read_text(encoding="utf-8").split())
+        self.assertIn("dependency from a business unit to the composition root", units)
+        self.assertIn("A package annotation covers only its own package", units)
+
 
 if __name__ == "__main__":
     unittest.main()

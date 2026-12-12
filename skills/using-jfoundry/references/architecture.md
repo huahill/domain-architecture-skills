@@ -14,7 +14,7 @@ Package roles are not Maven-module requirements. A balanced project may use `dom
 
 ## Hexagonal Landing
 
-In a selected Hexagonal analysis scope, express the application core, inbound contract and driver, and outbound contract and implementation using native jMolecules architecture annotations and the selected jfoundry release's architecture rules. Use package annotations only for homogeneous role packages; otherwise annotate the relevant type. Aggregate repositories remain domain contracts and may also be outbound contracts. Do not duplicate an aggregate repository merely to create an application interface.
+In a selected Hexagonal analysis scope, express the application core, inbound contract and driver, and outbound contract and implementation using native jMolecules architecture annotations and the selected jfoundry release's architecture rules. Use package annotations only for homogeneous role packages; otherwise annotate the relevant type. A package annotation reaches only the types declared in that package, not its sub-packages. In the capability-first layout an annotation on the `application` root package marks no business type, so declare the application role on each capability package that holds application code. Resolve the exact annotation and lookup semantics through `references/upstream-documentation.md`, and add the role coverage assertions from `references/testing.md`. Aggregate repositories remain domain contracts and may also be outbound contracts. Do not duplicate an aggregate repository merely to create an application interface.
 
 ## In-Process Architectural Units
 
@@ -41,7 +41,7 @@ Resolve the exact declarations, rule composition, exclusions, and supported call
 
 ## Project Constraints
 
-- Primary adapters call a primary port or application service, never a repository, mapper, or secondary adapter directly.
+- Primary adapters enter the application through the project's recorded inbound access policy and never call a repository, mapper, or secondary adapter directly. A port-only policy is a project decision: do not assume a native rule enforces it, and add a project rule that covers every adapter kind.
 - Keep HTTP request/response DTOs in primary adapters and application command/result models at the application boundary.
 - Keep lookup facts for commands separate from caller-facing queries when their responsibility or result shape differs. Add projections only for event- or state-driven read-model materialization.
 - Keep global runtime configuration and selected starters in the runtime assembly module/package.

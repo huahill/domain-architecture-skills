@@ -51,6 +51,8 @@ The shared envelope fields are required. Include only applicable Architecture An
 
 The architecture specialist owns the `Architecture Analysis` payload. The coordinator may combine the result with other phase results but should not reinterpret its decisions. Record only the domain decisions needed for this architecture result, preserving their meaning and specialist ownership rather than rewriting the Domain Modeling payload. Trace each affected architecture choice and practical consequence back to a consumed domain decision or explicit project constraint.
 
+For **Validation rules**, record for each rule the production scope it matches and the counterexample that must fail. When Hexagonal is selected, record the inbound access policy under **Responsibility boundaries**.
+
 An accepted assumption must record its acceptance source/evidence. The architecture agent must not accept an assumption itself or promote its own inference or proposal. Without explicit acceptance, preserve an `inferred` or `proposed` item only as uncertainty in **Open Questions** or **Handoff Notes**.
 
 If a dependent architecture decision cannot responsibly be completed without that item, set only the dependent Architecture Guidance result to `needs-input`, preserve unaffected architecture conclusions, and route the smallest blocking business question to Domain Modeling. Do not change the Domain Modeling result or treat unrelated work as blocked.
