@@ -37,8 +37,10 @@ Classify by scope and reason to change, not merely by framework annotations or H
 - A global exception component may remain in a protocol adapter when it is deliberately owned and
   versioned as that protocol's local contract. Record that exception rather than treating either
   placement as universal.
-- Keep domain and application code independent of the composition root. The composition root may
-  depend outward on adapters and application services; no inner package may depend on it.
+- Keep business code independent of the composition root, including the adapters of a business
+  unit. The composition root may depend outward on adapters and application services; no business
+  unit may depend on it, directly or through a static helper defined there. A helper that an
+  adapter needs belongs to that adapter or to the adapter's own technology package.
 
 Do not introduce a distinct composition-root package for one trivial configuration class unless
 the project already has that convention or the separation makes a real dependency boundary clearer.
@@ -59,6 +61,8 @@ Appropriate uses:
 Do not add jMolecules annotations mechanically. Use them when they improve readability, validation, documentation, or integration.
 
 Prefer package-level annotations where the whole package has a stable architectural role. Prefer class-level annotations when packages are mixed or migration is incremental.
+
+A package-level annotation applies only to the types declared in that package; it does not extend to sub-packages. In a capability-first layout, declare the role on each package that holds role types, or on the types themselves: an annotation on a root package that contains only its package declaration marks no business type. Check the selected jMolecules integration version for a parent-package lookup option rather than assuming one applies.
 
 Use ArchUnit, https://www.archunit.org/ and https://github.com/TNG/ArchUnit, for architecture unit tests when Java/Kotlin boundaries should be enforced continuously. Good targets include dependency direction, forbidden framework dependencies in the domain, package access rules, adapter isolation, and consistency between jMolecules annotations and package structure.
 

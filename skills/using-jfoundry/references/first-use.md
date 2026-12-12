@@ -25,7 +25,7 @@ The agent should:
 5. Copy a package structure from `assets/templates/structure/` only when it matches the resolved architecture; otherwise preserve the established project structure.
 6. Resolve the selected release's architecture-test rule entrypoints only when the corresponding architecture is selected.
 7. Pin only the selected exact version, then replace the other placeholders.
-8. Create package-level architecture annotations where package roles are stable.
+8. Create package-level architecture annotations where package roles are stable. A package annotation covers only that package, so each capability package that holds role types declares its own role; add the role coverage assertions from `references/testing.md`.
 9. Add only required optional capabilities.
 10. Run Maven verification.
 

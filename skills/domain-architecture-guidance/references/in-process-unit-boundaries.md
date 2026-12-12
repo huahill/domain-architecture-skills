@@ -46,6 +46,10 @@ For Onion projects, use the selected ring boundaries without importing Hexagonal
   exposed contracts and selected contract models. Add a negative fixture for an internal target.
 - Keep wiring and model exclusions narrow. Prove that excluded types retain their intended role
   checks and that a forbidden reference between the remaining units still fails.
+- Reject every dependency from a business unit to the composition root, including a call to a
+  static helper defined there. Move a helper that a unit's adapter needs into that adapter.
+- Declare roles so that they reach the types they describe. A package annotation covers only its
+  own package; see the backend guidance for Java and jMolecules.
 - Choose a unit dependency policy. If mutual calls are accepted, record the allowed package cycle
   and check cycles within each unit; a global acyclicity rule would reject that chosen relation.
   Continue rejecting additional, unapproved edges rather than disabling dependency verification.

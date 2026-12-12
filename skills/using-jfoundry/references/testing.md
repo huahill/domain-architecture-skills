@@ -10,6 +10,14 @@ mvn -pl <module> -am test
 
 Use `mvn test` for a single-module project or when the change crosses modules. Add focused runtime tests for selected persistence, transaction, broker, Outbox, Inbox, or WebMVC behavior.
 
+## Rule Coverage
+
+Prove every architecture rule live, as the Architecture Guidance testing reference requires:
+
+- For each role the project expresses with annotations, assert that the classes expected to carry it do. Count the application-core classes with the application role, the use-case interfaces with the primary-port role, and the adapter implementations with their adapter role. A count of zero means the role rules check nothing there.
+- For each package-based rule, assert that its scope matches production classes, and re-prove the rules after a package rename.
+- For the inbound access policy, make the matched scope cover every primary adapter kind the project has, not only the technology-annotated ones, and keep a negative fixture for the policy.
+
 ## Architectural Unit Verification
 
 For a project that declares in-process units:
@@ -53,7 +61,7 @@ These rules restate Architecture Guidance. They do not name business operations.
 
 ## Domain type semantics and naming rules
 
-Record a project-local semantic inventory before writing marker or naming rules. At minimum, guard the selected meaning of `Identifier`, `ValueObject`, `BaseAggregateRoot`, `BaseEntity`, `DomainEvent`, `Request`, `Response`, `Repository`, `Store`, `QueryPort`, `Gateway`, `Port`, `Adapter`, and `Client` for the packages being changed.
+Record a project-local semantic inventory before writing marker or naming rules. At minimum, guard the selected meaning of `Identifier`, `ValueObject`, `BaseAggregateRoot`, `BaseEntity`, `DomainEvent`, `Request`, `Response`, `Repository`, `Store`, `Lookup`, `QueryPort`, `Gateway`, `Port`, `Adapter`, and `Client` for the packages being changed.
 
 Marker-based rules can pass vacuously when no type carries the marker. Add a marker coverage assertion for the semantics the project actually uses, and record narrowly scoped migration exceptions with reasons. For example, non-ID, non-event domain records should implement `ValueObject` unless the inventory explicitly classifies them otherwise; `Gateway` should be an application outbound contract, while `Adapter` and `Client` remain outer-adapter implementation names.
 

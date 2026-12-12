@@ -9,7 +9,7 @@ Primary Adapter -> Primary Port / Application Service -> Domain
 Application or Domain Core -> Secondary Port -> Secondary Adapter
 ```
 
-Inside/core code should not depend on adapter implementations. Adapters depend on ports or application services, not the other way around.
+Inside/core code should not depend on adapter implementations. Adapters depend on the application core, never the other way around. How a primary adapter may enter the application core is a project decision; see Inbound Access Policy.
 
 Hexagonal Architecture defines port direction and inside/outside boundaries; it does not prescribe
 one package tree. For non-trivial business applications, prefer business capability as the first
@@ -36,6 +36,19 @@ locatable, not a structure mandated by Cockburn.
 - Application Service: use-case implementation and orchestration boundary; loads aggregates, invokes domain behavior, coordinates transactions, and calls secondary ports.
 - Secondary Port: outbound need expressed by application or domain core.
 - Secondary Adapter: implementation of a secondary port, such as persistence, external API client, broker sender, cache, file storage, or SDK adapter. It translates that contract. Implementing the port does not let it load aggregates and invoke state-changing domain behavior.
+
+## Inbound Access Policy
+
+Decide once how a primary adapter may enter the application core, and record the choice with the other Hexagonal decisions:
+
+- **Port-only**: every primary adapter depends on primary-port contracts and on the models those contracts expose. It does not depend on application services, their implementation classes, or application internals.
+- **Direct application**: a primary adapter may also call application services directly.
+
+Port-only is usual when the project uses business-named `*UseCase` contracts, because the port is then the only inbound contract a primary adapter compiles against. Direct application access is a valid project choice; do not present it as a Hexagonal violation. Native jMolecules Hexagonal rules accept both, so a port-only policy needs a project rule. Check the selected release's rule guide before assuming a rule covers it.
+
+Whichever policy is chosen applies to every kind of primary adapter the project has, not only to HTTP controllers. Enumerate them before writing the rule: REST or RPC controllers, UI or administration views, message listeners, schedulers, polling workers, and CLI commands. An adapter kind left outside the rule is a second, undocumented policy.
+
+Under port-only, the failure types that a contract names as expected outcomes belong to that contract and may cross the boundary with it. Helpers that only build, classify, or render failures stay behind the contract.
 
 ## Adapter Package Direction
 
@@ -134,7 +147,7 @@ final class SubmitOrderService implements SubmitOrderUseCase {
 }
 ```
 
-The primary adapter depends on the primary port, not on the concrete service:
+Under the port-only policy, the primary adapter depends on the primary port, not on the concrete service:
 
 ```text
 OrderController -> SubmitOrderUseCase -> SubmitOrderService
@@ -160,6 +173,13 @@ Do not create a primary or secondary port for each step. A collaborator is an ap
 
 Dependency direction and architecture tests do not prove this cohesion. A service can depend only inward and still be a procedural script. Review the entry type when its constructor lists collaborators that belong to different steps.
 
+Two signals usually show that an entry has become a container for steps:
+
+- its constructor lists more than about seven dependencies, or dependencies that belong to different steps;
+- its public methods fall into groups that use disjoint sets of those dependencies, for example one short method per workflow task that each needs one or two ports.
+
+Group the methods by the dependencies they use. Each group is one step: give it a named collaborator that owns those ports, so that a constructor states what its class needs instead of the union of a whole flow. When a workflow schedules each step as its own retryable task, each step is usually its own inbound use case with its own primary port and implementation. Do not implement the steps as methods of one application service that task handlers call directly; that service needs every port of every step, and the step list then lives in the workflow definition, the handler registration, and the service. The number is a review trigger, not a limit.
+
 ## Secondary Port Ownership
 
 Place a secondary port by consumer ownership:
@@ -170,6 +190,22 @@ Place a secondary port by consumer ownership:
 - Do not move broad page, reporting, or integration ports into the domain just because one domain service needs one method. Split a narrow domain-facing port instead.
 
 Aggregate repositories are DDD repository contracts for aggregate lifecycle and command-side loading. In Hexagonal implementations they are outbound contracts implemented by infrastructure, but do not duplicate them as generic application `port.out` interfaces.
+
+Count the application capabilities that use a secondary port. A port with one consumer stays in that capability. When a second capability needs the same contract, move the port to the capability that owns the relationship with the target system or stored state, or to a narrowly named integration capability when no business capability owns it. Leaving it under the first consumer makes every other capability depend on that consumer's package. Do not collect such ports in a broad `shared` or `common` package.
+
+## Port Granularity
+
+Open a secondary port for a target system or a stored state, and give it the operations the application needs from that target. Split it only when a part must be replaced, faked, retried, or owned separately, or when it protects a model. One port per operation adds no boundary: a caller then needs several ports for one piece of work, and a use case that touches many targets ends up with a constructor listing all of them. Do not merge unrelated targets into one wide port to avoid that; group by target.
+
+Keep a port census when reviewing. A port with no implementer or no consumer is dead code. A port with several implementers should be a recorded decision.
+
+## Capability Collaboration
+
+Organizing the application layer by capability helps only while capabilities can be read and changed separately.
+
+- A capability uses a business operation of another capability through that capability's primary port, not through its service class or step collaborators.
+- A capability uses another capability's secondary port only when that capability owns the relationship with the target (see Secondary Port Ownership). Otherwise ask the owning capability through its primary port.
+- Check dependencies between application capabilities for cycles at capability granularity, not only between `domain`, `application`, and `adapter`. A cycle between two capabilities usually means a responsibility sits in the wrong one or that a third capability is missing.
 
 ## Port Model Ownership
 
@@ -190,5 +226,5 @@ views into the domain merely to make them reusable.
 - Secondary adapters should translate external DTOs, status codes, and persistence models before returning to core code.
 - Implementing a secondary port is not use-case orchestration. The adapter translates the outbound contract into technology, or into another context's application contract. Loading an aggregate and invoking state-changing domain behavior stays in an application service of the owning context.
 - A persistence adapter may depend on an aggregate only to translate between its state and stored state. Other secondary adapters must not depend on aggregate types or aggregate repositories. Do not encode business operation names in this rule.
-- Ports should represent meaningful variability, external dependency, test boundary, or model protection. Avoid one-interface-per-class abstractions.
+- Ports should represent meaningful variability, external dependency, test boundary, or model protection. Avoid one-interface-per-class abstractions and one-interface-per-operation ports; see Port Granularity.
 - Primary and Secondary Ports should depend on application- or domain-owned models, not on models owned by the opposite port direction.

@@ -6,13 +6,27 @@ Use tests for boundaries that matter and are likely to erode:
 
 - domain should not depend on web, persistence, or framework packages
 - application should not depend on concrete infrastructure adapters
-- adapters should depend on ports/application contracts
+- adapters should enter the application only through the boundary that the project's inbound access policy selects
 - bounded contexts or modules should not form cycles
 - outbound adapters outside persistence translation should not depend on aggregate types or aggregate repositories
 - a context's storage model should name only stored state that context owns
 - jMolecules annotations should align with package or project structure
 
 Import-graph and package-dependency tests cannot see stored-state ownership. Keep a project-local inventory of which context owns each stored state, and fail when a persistence mapping or statement names state owned by another context. Compare storage identifiers. Do not encode business operation names, and do not make one persistence annotation the architecture rule.
+
+## Prove That A Rule Is Live
+
+An architecture rule that matches no production class passes without protecting anything. Record two proofs for every rule the project adds, whatever its kind: package rule, annotation or marker rule, unit boundary rule, or naming rule.
+
+- **Matched scope**: the rule matches the production classes it is meant to protect. A package pattern names packages that exist in production code, not only in test fixtures. After a package is renamed or reorganized, re-check every rule that names it. Do not silence an empty match with an allow-empty option unless the emptiness is asserted elsewhere.
+- **A failing counterexample**: a test-scope class or fixture that the rule rejects, kept with the test, or the recorded red result from when the rule was introduced. Prove it once by disabling the rule and seeing the counterexample pass.
+
+Two gaps are easy to miss:
+
+- A rule restricted to one technology annotation, such as HTTP controllers, does not cover other adapters of the same role. Enumerate the adapter kinds the project has and make the matched scope include all of them.
+- A package-level role annotation reaches only the types declared in that package. Assert that the classes expected to carry each role actually do; otherwise the role rules check nothing in that layer.
+
+Record each validation rule with these proofs in the Architecture Guidance Result.
 
 ## Java / Kotlin with ArchUnit
 

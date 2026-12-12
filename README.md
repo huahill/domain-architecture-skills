@@ -90,6 +90,7 @@ The handoff preserves specialist results, decisions, constraints, open questions
 - Do not force DDD, Ports and Adapters, CQRS, repositories, or layered structures into simple CRUD applications, thin clients, or small scripts.
 
 - When several business capabilities share a process, [in-process unit boundaries](skills/domain-architecture-guidance/references/in-process-unit-boundaries.md) guide explicit contract exposure, call direction, model ownership, and dependency verification. This is a project choice, not a mandatory modular layout.
+- An architecture rule is only as good as its proof. The [architecture testing guidance](skills/domain-architecture-guidance/references/architecture-testing.md) requires each rule to match the production classes it protects and to reject a counterexample. The [Hexagonal guidance](skills/domain-architecture-guidance/references/hexagonal-architecture.md) records one inbound access policy for every kind of adapter and covers port granularity and collaboration between application capabilities.
 
 ## Advanced Use
 
