@@ -198,6 +198,18 @@ class JFoundryGuidanceTests(unittest.TestCase):
         ):
             self.assertIn(required, text)
 
+    def test_jfoundry_exception_guidance_locates_structured_invalid_input(self):
+        text = (USING_JFOUNDRY / "references" / "exception-handling.md").read_text(encoding="utf-8")
+        for required in (
+                "client-visible detail is the only diagnostic",
+                "section, the rule identity when the item has one, and the field",
+                "Do not include the rejected value",
+                "Catch a JDK exception only at the call that throws it",
+                "Do not catch `IllegalArgumentException` around an entire validation method",
+                "names its section, rule identity, and field",
+        ):
+            self.assertIn(required, text)
+
     def test_jfoundry_testing_requires_exception_and_problem_rules(self):
         text = TESTING.read_text(encoding="utf-8")
         self.assertIn("Exception and problem mapping rules", text)

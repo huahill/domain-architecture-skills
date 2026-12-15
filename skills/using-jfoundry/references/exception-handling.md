@@ -56,6 +56,8 @@ Transport parsing and bean validation belong to the primary adapter. Use the sel
 - Let expected domain and application exceptions pass through without indiscriminate wrapping.
 - Apply passthrough only where the selected behavior is to translate or propagate a failure. A polling, reconciliation, or recovery loop whose selected semantics are log-and-continue must continue to the next item for both framework-classified failures and unrelated runtime failures; do not turn passthrough guidance into an unselected batch abort.
 - Leave unexpected programming and configuration defects unexpected so runtime handling can produce a server error and diagnostic logging. Do not disguise them as business, invalid-input, or technical-access outcomes.
+- When the selected runtime does not log an expected invalid-input failure, the client-visible detail is the only diagnostic. For a structured document or rule list, name the section, the rule identity when the item has one, and the field. Do not include the rejected value.
+- Catch a JDK exception only at the call that throws it, and translate that known case into the located invalid-input detail. Do not catch `IllegalArgumentException` around an entire validation method and relabel every such exception as invalid input.
 - Do not put credentials, tokens, connection strings, personal data, or other secrets in exception messages.
 
 ## Spring MVC Boundary
@@ -72,6 +74,7 @@ The HTTP handler is not a general diagnostic bus. If an outbound translation is 
 - Test that a remote business-rejection code is interpreted per endpoint — the same raw code mapping to absence in one adapter and conflict in another — that the translated message quotes the remote reason, and that deterministic rejections are not retryable.
 - Test that a translated technical failure which will not reach the HTTP exception handler still records the original cause at the translation boundary, for example through an ERROR log or an explicit diagnostic-logger contract.
 - Test that expected domain/application exceptions pass through and unrelated programming defects remain unwrapped.
+- Test that a structured invalid-input rejection names its section, rule identity, and field, and does not include the rejected value. Test that an unexpected failure inside validation is not rewritten into that rejection.
 - Test polling, reconciliation, and recovery loops for their selected recovery semantics, including a framework-classified failure and an unrelated runtime failure.
 - Convert the inventory to an architecture test that prevents a parallel business-exception hierarchy and unapproved advice.
 - Test the selected runtime's documented HTTP mappings, verify raw external details are absent where the mapper promises that protection, and keep client-visible exception messages safe.
