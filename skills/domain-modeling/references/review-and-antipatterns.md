@@ -12,6 +12,11 @@ Use this to review a proposed model or to check work before implementation.
   Aggregates that protect them?
 - Are lifecycle transitions complete and mutually consistent, including preconditions, invalid
   transitions, and rejection outcomes?
+- Which rules describe a legal transition, and which describe a separate decision such as
+  access to a resource? If several rules can fail together, agree on rejection priority and
+  distinguish a failed condition from missing facts. Name the evidence needed to retry.
+- Can two operations reuse a specification while assigning different explanations to its
+  failure? Keep the business meaning independent of button labels and transport codes.
 - When work can overlap, which operation may still change the object? Specify what happens
   to a repeated request or a late result after a retry, cancellation, or replacement.
 - Does each aggregate protect a real invariant?

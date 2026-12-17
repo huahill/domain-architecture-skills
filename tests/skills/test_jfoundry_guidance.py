@@ -24,6 +24,19 @@ class JFoundryGuidanceTests(unittest.TestCase):
         for api in ("StateMachineBuilder.", ".tryFire(", ".availableEvents("):
             self.assertNotIn(api, guidance)
 
+    def test_action_decisions_separate_rules_from_application_and_client_responsibilities(self):
+        architecture = (ARCHITECTURE_GUIDANCE / "references" / "backend-guidance.md").read_text()
+        modeling = (ROOT / "skills/domain-modeling/references/review-and-antipatterns.md").read_text()
+        landing = (USING_JFOUNDRY / "references" / "architecture.md").read_text()
+        self.assertIn("Application decisions", architecture)
+        for concept in ("authorized facts", "missing evidence", "command execution", "stale"):
+            self.assertIn(concept, architecture)
+        self.assertIn("rejection priority", modeling)
+        self.assertNotIn("jfoundry", modeling.lower())
+        self.assertIn("ordered specifications", landing)
+        self.assertIn("selected release", landing)
+        self.assertNotIn(".firstRejection(", landing)
+
     def test_architectural_unit_landing_keeps_calling_policy_explicit(self):
         text = " ".join((USING_JFOUNDRY / "references" / "architecture.md").read_text(encoding="utf-8").split())
         for required in (

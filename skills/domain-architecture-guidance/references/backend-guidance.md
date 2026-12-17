@@ -19,6 +19,31 @@ Use `architecture-constraints.md` for architecture-style dependency and call-pat
 `hexagonal-architecture.md` for Hexagonal roles, port ownership, and adapter direction. This file
 translates confirmed decisions into ecosystem idioms; it does not define those rules.
 
+## Application decisions
+
+When several clients or use cases expose the same business operation, consider sharing the
+decision between the query preview and command execution. This is an implementation choice
+within the selected architecture. It does not require a separate module or a workflow engine.
+
+1. The domain owns state changes and invariant checks. A pure specification evaluates a
+   candidate. Give each use of the rule its rejection meaning and define evaluation order
+   when more than one rule can fail. A read-only action may need no state transition.
+2. The application assembles authorized facts, checks ownership and distinguishes missing evidence
+   from a negative answer. Batch related reads for collections. A decision may identify an action,
+   whether it is enabled, a safe reason and a target identity. Omit actions that would disclose
+   an inaccessible resource.
+3. A preview can become stale. Reload the current facts and verify authority, target and
+   concurrency conditions on command execution. Check operation identity before side effects,
+   reject obsolete callbacks and distinguish a cancellation request from a terminal result.
+4. Adapters translate the contract. A client may localize a reason and refresh a snapshot.
+   It cannot authorize a command or infer permission from a status label. Treat an unknown
+   contract version conservatively.
+
+**Sketch.** A shipment can be packed while its payment evidence is unavailable. The shipment
+retains its state. A dispatch preview may report missing payment evidence. On submission the
+application checks the current payment and shipment identities before invoking dispatch.
+Test a passing preview followed by a revoked permission, a changed target and a competing action.
+
 ## Runtime Integration Boundary
 
 When a selected runtime introduces manual assembly or global cross-cutting behavior, record an

@@ -12,7 +12,7 @@ Read `references/version-selection.md`. For an existing project, inspect its eff
 |---|---|
 | Maven BOM and artifacts | Release dependency-management POMs and the matching runtime assembly guide |
 | Application Java language baseline | Selected release compatibility documentation |
-| Lifecycle transitions and specifications | Selected release modeling guide (`modeling/state-machine.md` when available) and matching domain source |
+| Lifecycle transitions, specifications and ordered rejection rules | Selected release modeling guide (`modeling/state-machine.md` when available) and matching domain source |
 | Aggregate repository contract and persistence boundary | Aggregate-persistence and selected persistence implementation guides |
 | Reliable publication and consumption | Reliable-messaging guide and selected store/transport implementation guide |
 | Spring, Quarkus, or Helidon assembly | Matching runtime implementation and configuration guide |
