@@ -12,6 +12,8 @@ Use this to review a proposed model or to check work before implementation.
   Aggregates that protect them?
 - Are lifecycle transitions complete and mutually consistent, including preconditions, invalid
   transitions, and rejection outcomes?
+- When work can overlap, which operation may still change the object? Specify what happens
+  to a repeated request or a late result after a retry, cancellation, or replacement.
 - Does each aggregate protect a real invariant?
 - Are commands named as business tasks rather than CRUD operations?
 - Are events meaningful business facts in past tense?

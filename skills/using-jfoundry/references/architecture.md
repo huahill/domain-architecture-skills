@@ -12,6 +12,20 @@ Use this reference only after the project has selected an architecture style thr
 
 Package roles are not Maven-module requirements. A balanced project may use `domain`, `application`, one outer `adapter` or `infrastructure` module, and a runtime assembly module. Split an adapter module only for a real build, ownership, deployment, or dependency-isolation boundary.
 
+## Lifecycle Transitions
+
+Start with the confirmed legal transitions and rejection rules. Keep simple checks local.
+When multiple behaviors need a transition table, check whether the selected release provides
+`StateMachine` and `Specification`. Prefer the supported domain primitives over a parallel
+engine or predicate hierarchy. Keep the current state and its mutation in the aggregate.
+Evaluate guards against in-memory facts. The application coordinates loading, concurrency
+checks and persistence. Recheck a preview when executing a command.
+
+Test invalid transitions, competing commands and repeated or stale callbacks. Separate an
+event that requests a transition from a business fact the aggregate chooses to publish.
+Consult the selected release through `references/upstream-documentation.md` for supported
+features and failure semantics. Do not assume a capability exists in an older project.
+
 ## Hexagonal Landing
 
 In a selected Hexagonal analysis scope, express the application core, inbound contract and driver, and outbound contract and implementation using native jMolecules architecture annotations and the selected jfoundry release's architecture rules. Use package annotations only for homogeneous role packages; otherwise annotate the relevant type. A package annotation reaches only the types declared in that package, not its sub-packages. In the capability-first layout an annotation on the `application` root package marks no business type, so declare the application role on each capability package that holds application code. Resolve the exact annotation and lookup semantics through `references/upstream-documentation.md`, and add the role coverage assertions from `references/testing.md`. Aggregate repositories remain domain contracts and may also be outbound contracts. Do not duplicate an aggregate repository merely to create an application interface.
