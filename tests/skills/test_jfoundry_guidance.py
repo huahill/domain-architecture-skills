@@ -12,6 +12,29 @@ TESTING = USING_JFOUNDRY / "references" / "testing.md"
 
 
 class JFoundryGuidanceTests(unittest.TestCase):
+    def test_shared_rules_cross_all_three_phases_with_framework_choices_in_landing(self):
+        modeling = ROOT / "skills/domain-modeling"
+        for skill, reference in (
+            (modeling, "modeling-output.md"),
+            (ARCHITECTURE_GUIDANCE, "backend-guidance.md"),
+            (USING_JFOUNDRY, "architecture.md"),
+        ):
+            with self.subTest(skill=skill.name):
+                routing = (skill / "SKILL.md").read_text().lower()
+                self.assertIn("shared rule", routing)
+                self.assertIn(f"references/{reference}", routing)
+        for reference in (
+            modeling / "references/modeling-output.md",
+            ARCHITECTURE_GUIDANCE / "references/architecture-result.md",
+            USING_JFOUNDRY / "references/implementation-guidance-result.md",
+        ):
+            with self.subTest(reference=reference.name):
+                text = reference.read_text()
+                self.assertIn("shared rule", text.lower())
+                if USING_JFOUNDRY not in reference.parents:
+                    for term in ("`Specification`", "`Requirement`", "`StateMachine`"):
+                        self.assertNotIn(term, text)
+
     def test_lifecycle_rules_stay_with_the_aggregate_and_route_to_the_selected_release(self):
         references = USING_JFOUNDRY / "references"
         routing = (USING_JFOUNDRY / "SKILL.md").read_text()
@@ -34,6 +57,9 @@ class JFoundryGuidanceTests(unittest.TestCase):
         self.assertIn("rejection priority", modeling)
         self.assertNotIn("jfoundry", modeling.lower())
         self.assertIn("ordered specifications", landing)
+        decisions = landing.partition("### Application decisions and reusable rules")[2].split("\n## ", 1)[0]
+        for capability in ("`Specification`", "`Requirement`", "`StateMachine`"):
+            self.assertIn(capability, decisions)
         self.assertIn("selected release", landing)
         self.assertNotIn(".firstRejection(", landing)
 

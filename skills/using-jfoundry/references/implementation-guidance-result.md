@@ -47,6 +47,12 @@ The specialist owns the `JFoundry Landing` payload. Select its fields from the c
 
 `Version source` names the project build file that selects the current jfoundry release. `Selected capabilities` names the capabilities this landing uses. Do not record a jfoundry release version, BOM version, or Maven coordinate in the result or in `docs/domain-architecture/`. Those products keep releasing. Implementation resolves coordinates and mechanics again from the project build and the selected release documentation.
 
+For each shared rule, use its domain name or existing ID under `Selected capabilities` to identify
+the project code that evaluates it, the callers and the chosen capability or reason to keep a
+local check. For high-risk rules, link that same name or ID under `Verification commands` to
+specific tests and how to run them. Include the expected rejection or prevented side effect when
+facts change between selection and execution. Distinguish planned checks from passing tests.
+
 It is an input to detailed planning, not the detailed plan itself. When a process companion is selected,
 that companion owns its specification, plan, tasks, files, and execution state. Otherwise, detailed plans
 belong under the workflow's default `docs/domain-architecture/plans/` directory. Do not duplicate a

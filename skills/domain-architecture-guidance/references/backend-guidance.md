@@ -21,28 +21,44 @@ translates confirmed decisions into ecosystem idioms; it does not define those r
 
 ## Application decisions
 
-When several clients or use cases expose the same business operation, consider sharing the
-decision between the query preview and command execution. This is an implementation choice
-within the selected architecture. It does not require a separate module or a workflow engine.
+Trace each shared rule through the relevant previews, commands, transition guards, scheduled
+actions and batch queries. Compare outcomes for the same facts. Keep additional restrictions,
+such as a scheduler's due time, specific to their use. A shared rule needs no separate module.
 
-1. The domain owns state changes and invariant checks. A pure specification evaluates a
-   candidate. Give each use of the rule its rejection meaning and define evaluation order
-   when more than one rule can fail. A read-only action may need no state transition.
+1. The domain owns state changes and invariant checks. A pure specification evaluates supplied
+   facts, including the decision time when relevant. Give each use its rejection meaning and
+   define evaluation order when more than one rule can fail. A read-only action may need no
+   state transition.
 2. The application assembles authorized facts, checks ownership and distinguishes missing evidence
    from a negative answer. Batch related reads for collections. A decision may identify an action,
    whether it is enabled, a safe reason and a target identity. Omit actions that would disclose
    an inaccessible resource.
-3. A preview can become stale. Reload the current facts and verify authority, target and
-   concurrency conditions on command execution. Check operation identity before side effects,
+3. A preview or a scheduled job's candidate list can become stale. On command execution,
+   refresh facts and verify authority and target even for automated work. Protect the check
+   and write with the chosen concurrency mechanism. Check operation identity before side effects,
    reject obsolete callbacks and distinguish a cancellation request from a terminal result.
 4. Adapters translate the contract. A client may localize a reason and refresh a snapshot.
    It cannot authorize a command or infer permission from a status label. Treat an unknown
    contract version conservatively.
 
-**Sketch.** A shipment can be packed while its payment evidence is unavailable. The shipment
-retains its state. A dispatch preview may report missing payment evidence. On submission the
-application checks the current payment and shipment identities before invoking dispatch.
-Test a passing preview followed by a revoked permission, a changed target and a competing action.
+**Sketch.** For a packed shipment, a hold takes priority over missing payment evidence or
+nonpayment. An authorized user may dispatch before the scheduled time. For shipments already
+due, the job's eligibility filter should match the same dispatch decision.
+
+| Payment | Hold | Preview | Submit | Due batch |
+| --- | --- | --- | --- | --- |
+| paid | no | allow | allow | include |
+| unpaid | no | unpaid | unpaid | exclude |
+| unknown | no | missing | missing | exclude |
+| paid | yes | held | held | exclude |
+| unpaid | yes | held | held | exclude |
+| unknown | yes | held | held | exclude |
+
+Keep indexed filtering where useful. Test an exact filter against the shared decision, including
+missing values. For a broader candidate query, verify that it includes every eligible item in
+scope. In both cases the job must recheck eligibility and due time before dispatch. Test that a
+new hold, a revoked permission, a changed target or a competing dispatch after selection prevents
+the original action. Verify separately that an authorized user can still release the hold.
 
 ## Runtime Integration Boundary
 

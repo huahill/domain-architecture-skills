@@ -208,6 +208,13 @@ terms, classifications, rules, states, events, services, or relationships to com
 Use stable local IDs only when another item must reference an entry, such as an Aggregate referring
 to the invariants it protects. Every reference must resolve to an ID present in the scoped result.
 
+Record a shared rule once in `Business Rules / Invariants`. Name the business owner and subject
+in `Scope/subject`. List the affected behaviors under `Trigger`, including manual and automated
+uses. In `Required condition`, identify the minimum facts and when they must be true. Under
+`Rejection/outcome`, distinguish unavailable facts from a failed condition and note differences
+in reason or priority by use. Keep additional conditions and exceptions with the behavior they
+apply to. Cite evidence for the shared meaning and flag any unconfirmed use separately.
+
 Use `Domain Landscape` and `Subdomains` only for applicable strategic decisions. Include
 `Bounded Contexts` at the level needed by the declared scope, `Context Relationships` when
 interacting contexts affect the decision, and `Semantic Conflicts` when current and target meanings

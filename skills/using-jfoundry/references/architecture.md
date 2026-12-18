@@ -28,17 +28,23 @@ features and failure semantics. Do not assume a capability exists in an older pr
 
 ### Application decisions and reusable rules
 
-Use the selected release documentation to check for ordered specifications with rejection
-codes when several rules can fail. Reuse the supported evaluation contract for guards and
-other decisions. Keep simple boolean specifications usable on their own. A rule can have a
-different explanation for each business operation. Do not introduce a synthetic transition
-just to explain a decision, or duplicate the evaluation engine in each application service.
+For each shared rule, check the selected release documentation for the capabilities below.
+Keep a simple one-off check local. Avoid a class per condition or a second evaluation engine.
+
+- Use a `Specification` for a reusable yes-or-no question over supplied facts. A method reference
+  or lambda can suffice. Combine conditions when they share one rejection meaning.
+- Use a `Requirement` to pair a condition with a rejection code for a particular operation.
+  When reasons differ, keep separate ordered specifications so the first failure determines
+  the reason. Share the order across preview and execution of that operation.
+- Use a `StateMachine` for legal transitions when a table is justified. Reuse a specification
+  as a guard where the same condition applies. A read-only decision needs no synthetic transition.
 
 Keep the choice of facts, authorization scope, target identity and operation vocabulary in
 the business project. Use its chosen transaction and concurrency mechanisms to recheck the
-decision before mutation. Check both query and command paths with simultaneous failures,
-unavailable evidence and a stale preview. When upgrading a snapshot, verify the actual
-resolved artifact before relying on a newly documented capability.
+decision before mutation, including scheduled execution. Test simultaneous failures, unavailable
+evidence and stale previews. Compare final batch eligibility with the same decision on identical
+facts. When upgrading a snapshot, verify the actual resolved artifact before relying on a newly
+documented capability.
 
 ## Hexagonal Landing
 

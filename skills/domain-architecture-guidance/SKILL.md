@@ -56,7 +56,7 @@ Read each row that matches the current task. Skip every row that does not match.
 | Conceptual explanation or documentation answer | No reference |
 | Judging a dependency or call path, or changing a boundary | `references/architecture-constraints.md` |
 | Making a normative claim, choosing a source, or handling Explicit Architecture or Clean Architecture terminology | `references/source-policy.md` |
-| Changing code or recommending structure | `references/backend-guidance.md`, using the shared sections and the one section for the stack chosen above. Retrieve current upstream documentation before using an exact framework or library API. |
+| Changing code or recommending structure, or reviewing shared rules across entry points | `references/backend-guidance.md`, using the shared sections and the one section for the stack chosen above. Retrieve current upstream documentation before using an exact framework or library API. |
 | Reviewing or changing package granularity, domain type semantics, model naming, port or adapter naming, or marker-based architecture tests | `references/package-and-type-semantics.md`, including its Package And Type Semantics Preflight |
 | Returning an architecture decision, review, or boundary-affecting recommendation | `references/architecture-result.md` |
 | Selected or proposed Hexagonal / Ports and Adapters work, including port roles, adapter direction, or application-service naming | `references/hexagonal-architecture.md` in addition to the constraints reference when a boundary is also in scope |

@@ -53,6 +53,12 @@ The architecture specialist owns the `Architecture Analysis` payload. The coordi
 
 For **Validation rules**, record for each rule the production scope it matches and the counterexample that must fail. When Hexagonal is selected, record the inbound access policy under **Responsibility boundaries**.
 
+For a shared rule, use its domain name or existing ID to connect **Responsibility boundaries**
+(who owns the condition and supplies the facts) to **Command/query implications** (which paths
+apply it, any extra conditions and where execution refreshes the facts). Under **Validation rules**,
+name the cases that prove agreement for the same facts and prevent a stale decision from authorizing
+a write or side effect.
+
 An accepted assumption must record its acceptance source/evidence. The architecture agent must not accept an assumption itself or promote its own inference or proposal. Without explicit acceptance, preserve an `inferred` or `proposed` item only as uncertainty in **Open Questions** or **Handoff Notes**.
 
 If a dependent architecture decision cannot responsibly be completed without that item, set only the dependent Architecture Guidance result to `needs-input`, preserve unaffected architecture conclusions, and route the smallest blocking business question to Domain Modeling. Do not change the Domain Modeling result or treat unrelated work as blocked.
