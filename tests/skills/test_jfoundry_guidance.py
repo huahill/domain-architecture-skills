@@ -12,6 +12,18 @@ TESTING = USING_JFOUNDRY / "references" / "testing.md"
 
 
 class JFoundryGuidanceTests(unittest.TestCase):
+    def test_lifecycle_rules_stay_with_the_aggregate_and_route_to_the_selected_release(self):
+        references = USING_JFOUNDRY / "references"
+        routing = (USING_JFOUNDRY / "SKILL.md").read_text()
+        guidance = (references / "architecture.md").read_text()
+        lookup = (references / "upstream-documentation.md").read_text()
+        self.assertIn("Lifecycle transitions", routing)
+        for concept in ("StateMachine", "Specification", "aggregate", "selected release"):
+            self.assertIn(concept, guidance)
+        self.assertIn("modeling/state-machine.md", lookup)
+        for api in ("StateMachineBuilder.", ".tryFire(", ".availableEvents("):
+            self.assertNotIn(api, guidance)
+
     def test_architectural_unit_landing_keeps_calling_policy_explicit(self):
         text = " ".join((USING_JFOUNDRY / "references" / "architecture.md").read_text(encoding="utf-8").split())
         for required in (
