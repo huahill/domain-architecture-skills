@@ -258,8 +258,9 @@ Do not treat Clean Architecture as a wholly new, standalone architecture. Use it
   be used instead of a SemVer increment.
 - Refresh the Codex cachebuster whenever changed plugin content or metadata is prepared for Codex
   installation. Do not change the canonical release version solely to refresh a local cache.
-- Tag releases as `domain-architecture--v<release-version>` after manifests validate and the
-  release commit is finalized. Do not include the Codex cachebuster in the tag.
+- After validating the manifests and finalizing the release commit, tag it as `v<version>`
+  using the canonical SemVer version (for example, `v0.12.2`). Omit the plugin name and the
+  Codex cachebuster.
 
 ## Validation
 
