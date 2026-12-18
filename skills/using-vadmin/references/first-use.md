@@ -15,9 +15,9 @@ Identity: VAdmin-owned, host-supplied, or undecided
 
 The agent should:
 
-1. Confirm or infer the base package and Java version (25 required).
+1. Confirm the base package and check the application's Java version against the selected VAdmin release.
 2. Resolve the runtime. Spring Boot is currently the only supported runtime. For an undecided runtime, proceed with framework-neutral module declaration and record the pending adapter choice.
-3. Read `spring-boot-runtime.md` for the confirmed runtime, then import `vadmin-bom`, add the versionless starter, and configure Vaadin package discovery. Follow `production-anchor.md` for the production frontend plugin version.
+3. For Spring Boot, use `spring-boot-runtime.md` to check compatibility and package discovery. Follow the selected release's getting-started guide for dependencies and `production-anchor.md` for the production frontend plugin.
 4. Resolve identity ownership. Read `identity.md`. VAdmin-owned IAM uses the selected release's database and sign-in setup. When identity is host-supplied, implement VAdmin identity contracts as outbound adapters and wire them from the composition root.
 5. Declare each business `AdminModule` bean. Read `module-declaration.md` for the required metadata.
 6. Implement each business view from `page-interactions.md`.
@@ -28,7 +28,7 @@ The agent should:
 
 Use these defaults when the user asks for scaffolding and the choice is independent of architecture:
 
-- Java 25
+- A Java version supported by the selected VAdmin release
 - Spring Boot runtime (the only currently supported runtime)
 - VAdmin-owned IAM, using the selected release's default sign-in and database
 - No additional external sign-in unless explicitly requested

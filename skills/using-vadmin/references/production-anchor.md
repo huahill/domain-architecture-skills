@@ -2,15 +2,10 @@
 
 ## Production Frontend Plugin
 
-`vadmin-bom` manages `flow-server-production-mode`. A Maven BOM cannot manage
-`flow-maven-plugin`, so the plugin needs an explicit version.
-
-That version must equal the Flow version managed by the Vaadin platform BOM
-imported by the selected `vadmin-bom` release. It can be a newer patch than the
-platform number. Do not use the platform number as the plugin version.
-
-Read the version from the selected VAdmin release deployment guide. This skill
-does not record it.
+Follow the selected VAdmin release's deployment guide to inspect the application's
+dependency tree. Match the production frontend plugin to the resolved Flow server version
+managed by VAdmin. A Maven BOM cannot set a plugin version. The Vaadin platform
+and Flow server can have different patch versions.
 
 ## Why An Anchor Is Needed
 

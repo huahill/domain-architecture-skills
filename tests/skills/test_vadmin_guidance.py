@@ -6,6 +6,19 @@ USING_VADMIN = ROOT / "skills" / "using-vadmin"
 
 
 class VAdminGuidanceTests(unittest.TestCase):
+    def test_runtime_compatibility_comes_from_the_release_and_host_build(self):
+        runtime = (USING_VADMIN / "references" / "spring-boot-runtime.md").read_text(encoding="utf-8")
+        anchor = (USING_VADMIN / "references" / "production-anchor.md").read_text(encoding="utf-8")
+        self.assertIn("application owns Spring Boot", runtime)
+        self.assertIn("compatibility matrix", runtime)
+        self.assertIn("untested", runtime)
+        self.assertIn("resolved Flow server version", anchor)
+        for file in USING_VADMIN.rglob("*.md"):
+            text = file.read_text(encoding="utf-8")
+            self.assertNotRegex(text, r"(?:Java|Vaadin Flow|Spring Boot) \d+")
+            for coordinate in ("vadmin-bom", "vadmin-spring-boot-starter", "vaadin-bom"):
+                self.assertNotIn(coordinate, text, str(file))
+
     def test_self_provided_identity_lands_in_outbound_adapters(self):
         text = (USING_VADMIN / "references" / "identity.md").read_text(encoding="utf-8")
         for required in (

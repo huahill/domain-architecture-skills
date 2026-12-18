@@ -99,7 +99,8 @@ claude plugin install domain-architecture@huahill
 - 当多个入口共用操作决策时，[后端指引](skills/domain-architecture-guidance/references/backend-guidance.md#application-decisions)区分领域规约、授权范围内的事实、查询预览和命令执行时的复验。
 - 对于聚合生命周期，[jfoundry 指引](skills/using-jfoundry/references/architecture.md#lifecycle-transitions)会核对所选版本的状态机与规约能力，明确转换规则由聚合维护，并检查延迟回调和并发命令。
 - 实施聚合持久化前，`using-jfoundry` 要求完成项目局部的 **Aggregate Persistence Preflight**，并建立仓储语义架构规则。该预检把聚合生命周期仓储与非聚合的读取、存储、CAS、租约和历史契约区分开；参见[持久化指导](skills/using-jfoundry/references/persistence-data-mappers.md)、[仓储契约](skills/using-jfoundry/references/repository-and-read-contracts.md)和[测试指导](skills/using-jfoundry/references/testing.md)。
-- `using-vadmin` 同时约束业务管理页面。这些页面使用 VAdmin 的共享页面模式和产品自带的 Aura 外观，不另选外观，不为业务模块添加 CSS，也不用手搭布局替换共享模式。见[页面交互](skills/using-vadmin/references/page-interactions.md)。
+- `using-vadmin` 按所选发行版的[兼容性指引](skills/using-vadmin/references/spring-boot-runtime.md)核对宿主应用的依赖。宿主应用管理 Spring Boot，VAdmin 统一 Vaadin 版本。
+- 业务管理页面使用 VAdmin 的共享页面模式和产品自带的 Aura 外观，不另选外观，不为业务模块添加 CSS，也不用手搭布局替换共享模式。见[页面交互](skills/using-vadmin/references/page-interactions.md)。
 - Superpowers、SpecKit、OpenSpec 等流程伴侣是可选且由用户选择的。它们拥有自身的规格、规划、任务、实施、评审、文件和命令；本插件拥有专业结果和交接。[首次使用指南](skills/domain-architecture-workflow/references/first-use.md)定义了输入、责任归属、状态和返回规则。
 - 结构化交接契约以增量方式加入，不改变专业结果的所有权，也不要求工作流引擎。仓库在 `scripts/` 中提供基于标准库的交接校验、阻塞项解决后生成新修订版本，以及摘要/完整 Markdown 投影工具；数据库持久化和分布式恢复仍不在当前阶段。当前契约见 [handoff-contract.md](skills/domain-architecture-workflow/references/handoff-contract.md)，其 JSON Schema 见[这里](schemas/domain-architecture-handoff.schema.json)。
 - 交接消费方可以请求摘要或完整投影。持久化产物可以声明敏感性分类和脱敏要求；流程伴侣消费契约和引用，但仍然拥有自己的规划与执行状态。

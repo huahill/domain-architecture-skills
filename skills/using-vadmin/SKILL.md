@@ -9,9 +9,9 @@ Use this skill for downstream applications that adopt VAdmin, not for changing V
 
 ## Decision Flow
 
-1. Confirm the application runs on Java 25 with Vaadin Flow 25.x on the classpath. If Vaadin Flow is not yet present, the starter brings it in transitively.
+1. Identify the VAdmin release selected by the application build. Check its getting-started guide for Java requirements and tested runtime combinations.
 2. Confirm the runtime. VAdmin currently supports Spring Boot as the only runtime; other runtimes (Helidon, Quarkus) are future adapters. Record an undecided runtime as a pending choice and do not block framework-neutral module declaration.
-3. Read the runtime adapter reference for the confirmed runtime. Currently `references/spring-boot-runtime.md` is the only runtime reference. Import `vadmin-bom`, add the versionless starter, configure Vaadin package discovery, and follow `references/production-anchor.md` for the production frontend plugin version.
+3. For Spring Boot, read `references/spring-boot-runtime.md`. Keep the application's Spring dependency management, check the resolved versions and package discovery, and follow `references/production-anchor.md` for the production frontend plugin.
 4. Confirm who owns identity. Read `references/identity.md`. VAdmin-owned IAM keeps VAdmin's accounts, grants, and system pages; resolve its database and sign-in from the selected release. Host-supplied identity implementations belong in outbound adapters; the composition root only wires them.
 5. Read `references/module-declaration.md` and declare each business `AdminModule` bean with module ID, pages, permissions, icon keys, and bilingual translation bundles. Read `references/production-anchor.md` and subclass `AdminModuleViewAnchor`, adding one `@Uses` on that subclass for each dynamic view.
 6. When adding or changing a business administration view, read `references/page-interactions.md` and compose that view from the shared pattern for its workflow.
