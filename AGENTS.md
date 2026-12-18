@@ -193,10 +193,13 @@ Do not treat Clean Architecture as a wholly new, standalone architecture. Use it
 - Verify that `git merge-base --is-ancestor origin/main HEAD` succeeds, inspect
   `git log --oneline origin/main..HEAD` for the intended commits, and require
   `git rev-list --merges origin/main..HEAD` to be empty. Review the diff as well.
-- Keep `main` linear. Use rebase followed by a fast-forward only, or GitHub's **Rebase and
-  merge** for pull requests. Do not use `git merge`, merge commits, or squash merging.
-  If `origin/main` advances, fetch, rebase, and verify again. Never rewrite published
-  `main` history without explicit user authorization.
+- After rebasing, prefer GitHub's **Squash and merge** for pull requests so each PR lands
+  as one logical commit. Use **Rebase and merge** when individual commits should be preserved.
+  For direct pushes, advance `main` by fast-forward only. Never create a merge commit.
+- If `origin/main` advances before integration, fetch, rebase, and verify again. Never rewrite
+  published `main` history without explicit user authorization.
+- After integration, retire the topic branch and start the next task from a freshly fetched
+  `origin/main`. A squash commit does not preserve the original commits as ancestors.
 
 ## Editing Rules
 
