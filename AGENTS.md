@@ -201,6 +201,21 @@ Do not treat Clean Architecture as a wholly new, standalone architecture. Use it
 - After integration, retire the topic branch and start the next task from a freshly fetched
   `origin/main`. A squash commit does not preserve the original commits as ancestors.
 
+### Commit Messages
+
+- Follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
+  for every new commit, including the final squash commit. Use `<type>[optional scope][!]: <description>`,
+  for example `docs(workflow): clarify release tagging`.
+- Use `feat` for new features and `fix` for bug fixes. Choose a descriptive type such as
+  `docs`, `test`, or `refactor` for other changes. Put an optional scope in parentheses.
+- Separate the subject, optional body, and optional footers with blank lines. Mark breaking
+  changes with `!` immediately before the colon or a `BREAKING CHANGE: <description>` footer.
+- This repository requires English only for commit subjects, bodies, and footer prose.
+  Preserve names, identifiers, paths, and URLs verbatim. Do not append translations.
+- Write PR titles and descriptions, annotated tag messages, and release notes in English.
+  Use a Conventional Commit subject for the PR title. Before merging, review the full
+  generated squash message, including any text copied from the PR or individual commits.
+
 ## Editing Rules
 
 - Keep each skill's `SKILL.md` concise. Put detailed guidance in that skill's `references/`.
