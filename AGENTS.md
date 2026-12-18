@@ -181,6 +181,23 @@ Do not treat Herberto Graca's "Explicit Architecture" as an authoritative model.
 
 Do not treat Clean Architecture as a wholly new, standalone architecture. Use it cautiously as a synthesis and terminology bridge for dependency direction and independence principles.
 
+## Git Workflow
+
+- Before starting each task, run `git fetch origin` and create its branch explicitly from the
+  updated `origin/main` with `git switch --no-track -c huangxiao/<topic> origin/main`. Never
+  branch from another feature branch, an implicit `HEAD`, or a potentially stale local `main`.
+- Before integrating, fetch again and run `git rebase origin/main` on the topic branch. If the
+  branch inherited unrelated commits, identify the last inherited commit and use
+  `git rebase --onto origin/main <last-inherited-commit>` to replay only the intended work.
+  Resolve conflicts during rebase and rerun the relevant checks.
+- Verify that `git merge-base --is-ancestor origin/main HEAD` succeeds, inspect
+  `git log --oneline origin/main..HEAD` for the intended commits, and require
+  `git rev-list --merges origin/main..HEAD` to be empty. Review the diff as well.
+- Keep `main` linear. Use rebase followed by a fast-forward only, or GitHub's **Rebase and
+  merge** for pull requests. Do not use `git merge`, merge commits, or squash merging.
+  If `origin/main` advances, fetch, rebase, and verify again. Never rewrite published
+  `main` history without explicit user authorization.
+
 ## Editing Rules
 
 - Keep each skill's `SKILL.md` concise. Put detailed guidance in that skill's `references/`.
