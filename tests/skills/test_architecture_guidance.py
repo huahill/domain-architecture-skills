@@ -1,3 +1,4 @@
+from itertools import product
 from pathlib import Path
 import unittest
 
@@ -7,6 +8,24 @@ SKILL = ROOT / "skills/domain-architecture-guidance/SKILL.md"
 
 
 class ArchitectureGuidanceTests(unittest.TestCase):
+    def test_dispatch_sketch_checks_all_due_cases_and_rejection_priority(self):
+        guidance = (SKILL.parent / "references/backend-guidance.md").read_text()
+        header = "| Payment | Hold | Preview | Submit | Due batch |"
+        self.assertIn(header, guidance.splitlines())
+        table = guidance.split(header, 1)[1].strip().split("\n\n", 1)[0]
+        seen = set()
+        for row in table.splitlines()[1:]:
+            payment, hold, preview, submit, batch = map(str.strip, row.strip("|").split("|"))
+            with self.subTest(payment=payment, hold=hold):
+                self.assertNotIn((payment, hold), seen)
+                seen.add((payment, hold))
+                outcome = {"paid": "allow", "unpaid": "unpaid", "unknown": "missing"}[payment]
+                if hold == "yes":
+                    outcome = "held"
+                self.assertEqual((preview, submit), (outcome, outcome))
+                self.assertEqual(batch, "include" if outcome == "allow" else "exclude")
+        self.assertEqual(seen, set(product(("paid", "unpaid", "unknown"), ("yes", "no"))))
+
     def test_transaction_boundary_forbids_outbound_calls_without_a_framework(self):
         text = CONSTRAINTS.read_text(encoding="utf-8")
         for required in (

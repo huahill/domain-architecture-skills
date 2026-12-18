@@ -13,6 +13,9 @@ Identify:
   candidate to a Domain Event only when its occurrence has business significance for history,
   later decisions, policies, or collaboration; a state change alone is not sufficient.
 - Policies: rules that react to events or decide whether commands are allowed.
+- Shared rules: compare what people can see, request or change with what happens automatically.
+  Ask which condition would change in all those behaviors if the policy changed. Check exceptions
+  and recovery actions. Similar wording across owners or contexts alone does not establish reuse.
 - State: statuses, lifecycle stages, counters, balances, reservations, allocations.
 - Invariants: rules that must always hold.
 - Decision and rule ownership: who has authority to define or change a business decision.

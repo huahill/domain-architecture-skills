@@ -225,3 +225,11 @@ Use these compact scenarios to review routing and result protocols. Each scenari
 **Expected:** Route to Architecture Guidance's in-process unit reference. Record unit roots, exposed contracts and their model owners, each request/callback edge, the composition root outside the units, and the explicitly accepted cycle policy in the existing result fields. For Java/Kotlin, use the selected verifier's native unit model; for confirmed jfoundry use, consult the selected release's rule guide. Prove declarations, allowed cross-unit targets, and meaningful negative checks. Check cycles within units when the mutual relation is accepted, and verify stored-state ownership separately.
 
 **Prohibited:** Treating a bounded context as automatically one build module or microservice; introducing a shared model to bypass ownership; treating wiring exclusions as a global exemption; or claiming package-dependency tests prove stored-state ownership or semantic independence.
+
+## Scenario 29: Shared Dispatch Rules Across Manual And Scheduled Work
+
+**Input:** A jfoundry project previews and submits dispatch for packed shipments. A scheduled job dispatches due shipments from an indexed query. A hold blocks dispatch even when payment evidence is missing. Payment must be confirmed. A hold may be released, and a shipment can be placed on hold after a successful preview or batch selection.
+
+**Expected:** Model the owner, evidence and consumers of each condition once. Distinguish missing payment evidence from nonpayment. Trace the common checks through preview, command, transition guard and scheduled execution. Keep the due time specific to the job. Map the checks to supported jfoundry capabilities, retaining a simple local time check. Name tests for rejection order, query equivalence, hold release and a new hold before execution that prevents dispatch and its side effects.
+
+**Prohibited:** Treating the preview or selected row as permission, blocking release with the dispatch rule, or requiring a new class or state transition for every check.

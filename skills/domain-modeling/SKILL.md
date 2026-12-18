@@ -17,7 +17,7 @@ Do not treat domain modeling notes as ceremony for simple CRUD changes. Use them
 2. Start from business workflows, not tables or controllers.
 3. Extract language, commands, events, rules, states, exceptions, and external actors. Sharpen conflicting terms before treating a language item as confirmed.
 4. When strategic depth applies, identify capabilities, Subdomains, Bounded Contexts, and relevant context relationships.
-5. When tactical depth applies, design aggregates around invariants and consistency boundaries.
+5. When tactical depth applies, identify shared rules across behaviors, their owners and the facts each needs. Design aggregates around invariants and consistency boundaries.
 6. Produce the modeling output protocol before coding.
 7. Review for table-driven modeling, anemic behavior, oversized aggregates, and misplaced orchestration.
 
