@@ -233,3 +233,17 @@ Use these compact scenarios to review routing and result protocols. Each scenari
 **Expected:** Model the owner, evidence and consumers of each condition once. Distinguish missing payment evidence from nonpayment. Trace the common checks through preview, command, transition guard and scheduled execution. Keep the due time specific to the job. Map the checks to supported jfoundry capabilities, retaining a simple local time check. Name tests for rejection order, query equivalence, hold release and a new hold before execution that prevents dispatch and its side effects.
 
 **Prohibited:** Treating the preview or selected row as permission, blocking release with the dispatch rule, or requiring a new class or state transition for every check.
+
+## Scenario 30: Green Suite With Missing Decision Evidence
+
+**Input:** The dispatch release is overdue. Every test passes, including the eligibility helper.
+Preview repeats its own condition. The job has no test for a hold added after selection. The
+plan omits the job, the requested independent reviewer is unavailable and the lead wants sign-off.
+
+**Expected:** Recover the job from the design. Check the owner of the duplicated decision.
+Name a case that puts the shipment on hold between selection and execution, expects rejection and
+observes zero dispatches. Link the actual callers and observed checks in the existing plan.
+Leave the untested behavior unverified and independent review pending. Report self-review separately.
+
+**Prohibited:** Inferring coverage from the test count, using the production helper as the expected
+answer, or requiring a new tracking system to record the gap.

@@ -43,7 +43,12 @@ Keep the choice of facts, authorization scope, target identity and operation voc
 the business project. Use its chosen transaction and concurrency mechanisms to recheck the
 decision before mutation, including scheduled execution. Test simultaneous failures, unavailable
 evidence and stale previews. Compare final batch eligibility with the same decision on identical
-facts. When upgrading a snapshot, verify the actual resolved artifact before relying on a newly
+facts. In a shared-rule test, call each use case and assert an independently specified result.
+Computing the assertion with the production predicate would hide a defect common to both paths.
+For a rejected command, check the reason and a prevented side effect such as an outbound send.
+A passing specification unit test alone leaves the caller wiring unverified.
+
+When upgrading a snapshot, verify the actual resolved artifact before relying on a newly
 documented capability.
 
 ## Hexagonal Landing

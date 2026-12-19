@@ -93,6 +93,28 @@ When a task renames or moves a package, adds an adapter kind, or changes where r
 the plan re-proves the architecture rules that depend on those names and lists the counterexample
 each rule must still reject.
 
+## Verifying shared rules and architecture changes
+
+Use the existing plan and review format. These checks require no separate report, rule numbering
+or new workflow stage. Keep routine local edits proportional to their risk.
+
+- **Plan.** Start from the approved design. For each shared rule, name the owner, each affected
+  entry point and any intentional differences. Link the consuming task to a concrete test and
+  expected outcome. Map structural constraints to architecture checks with a production match
+  and a failing counterexample. Assign questions of business meaning to review.
+- **Implement.** Look for an existing domain method, specification, transition guard or
+  application decision before adding another check. Exercise the callers with the same facts.
+  For a known defect, reproduce the failure first. For a behavior-preserving move, capture
+  the existing behavior first.
+- **Review.** At task completion, compare the implementation and test against the rule. At
+  increment completion, walk the original design again, including entries missing from the plan.
+  Check ownership, duplicated decisions, unnecessary abstractions and retired paths. Record
+  the code location, named check and observed result, or a justified exclusion.
+- **Report.** Mark a requirement unverified if required evidence is missing, even when the full
+  suite passes. Report a failing check as failed. If independent review was requested but is
+  unavailable, label self-review separately and leave independent review pending. Continue
+  unaffected work. A planning-ready handoff says nothing about implementation completion.
+
 ## Planning-Ready Handoff
 
 Before detailed planning, the handoff must identify:

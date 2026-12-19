@@ -8,6 +8,34 @@ SKILL = ROOT / "skills/domain-architecture-guidance/SKILL.md"
 
 
 class ArchitectureGuidanceTests(unittest.TestCase):
+    def test_shared_rule_review_is_reachable_from_workflow(self):
+        workflow = ROOT / "skills/domain-architecture-workflow"
+        route = next(line for line in (workflow / "SKILL.md").read_text().splitlines()
+                     if "references/implementation-planning.md" in line)
+        self.assertIn("reviewing implementation evidence", route)
+        plan = (workflow / "references/implementation-planning.md").read_text()
+        for requirement in ("existing plan", "each affected entry point", "implementation and test",
+                            "independent review", "unverified", "no separate report"):
+            with self.subTest(requirement=requirement):
+                self.assertIn(requirement, " ".join(plan.split()))
+
+    def test_real_entry_points_and_expected_results_are_independent(self):
+        checks = {
+            "domain-modeling/references/modeling-output.md":
+                ["boundary case", "observable outcome"],
+            "domain-architecture-guidance/references/backend-guidance.md":
+                ["expected outcome from the business rule", "real entry points", "semantic review"],
+            "using-jfoundry/references/architecture.md":
+                ["production predicate", "prevented side effect"],
+            "domain-architecture-workflow/references/implementation-planning.md":
+                ["counterexample", "self-review", "required evidence"],
+        }
+        for path, phrases in checks.items():
+            text = " ".join((ROOT / "skills" / path).read_text().split())
+            for phrase in phrases:
+                with self.subTest(path=path, phrase=phrase):
+                    self.assertIn(phrase, text)
+
     def test_dispatch_sketch_checks_all_due_cases_and_rejection_priority(self):
         guidance = (SKILL.parent / "references/backend-guidance.md").read_text()
         header = "| Payment | Hold | Preview | Submit | Due batch |"

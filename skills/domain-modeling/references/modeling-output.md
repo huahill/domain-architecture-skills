@@ -214,6 +214,9 @@ uses. In `Required condition`, identify the minimum facts and when they must be 
 `Rejection/outcome`, distinguish unavailable facts from a failed condition and note differences
 in reason or priority by use. Keep additional conditions and exceptions with the behavior they
 apply to. Cite evidence for the shared meaning and flag any unconfirmed use separately.
+For a consequential rule, give a boundary case and its observable outcome in business terms.
+Include what must remain unchanged on rejection. This gives reviewers a check independent of
+how the rule is implemented.
 
 Use `Domain Landscape` and `Subdomains` only for applicable strategic decisions. Include
 `Bounded Contexts` at the level needed by the declared scope, `Context Relationships` when

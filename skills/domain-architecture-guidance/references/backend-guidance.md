@@ -25,6 +25,12 @@ Trace each shared rule through the relevant previews, commands, transition guard
 actions and batch queries. Compare outcomes for the same facts. Keep additional restrictions,
 such as a scheduler's due time, specific to their use. A shared rule needs no separate module.
 
+Derive the expected outcome from the business rule before looking at the implementation.
+Exercise real entry points with equivalent facts, substituting external dependencies where
+needed. Test the intentional differences as well. Two callers can agree on the same mistake.
+Use automated checks for dependency boundaries and observable behavior. Reserve semantic review
+for ownership, redundant decisions and whether an abstraction serves an actual use.
+
 1. The domain owns state changes and invariant checks. A pure specification evaluates supplied
    facts, including the decision time when relevant. Give each use its rejection meaning and
    define evaluation order when more than one rule can fail. A read-only action may need no
