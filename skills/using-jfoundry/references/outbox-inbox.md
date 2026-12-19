@@ -32,9 +32,13 @@ Outbox does not imply a broker. If production Outbox dispatch is enabled, provid
 
 Verify the selected runtime sender rather than only checking the dependency graph. A context or smoke test should assert that the runtime uses the intended broker adapter. Follow the selected release's broker serialization and test-startup guidance; enable listeners and automatic dispatch explicitly only in a profile that starts the broker.
 
-## JPA Inbox Database Decision
+## Store Database Decision
 
-Confirm the selected release's atomic-claim database support before choosing a JPA Inbox store. When the database product is unknown, do not select the store yet; record the database choice as `needs-input` instead of assuming a portable claim algorithm.
+Verify the selected release supports the actual database product and runtime for each Outbox
+or Inbox store. ORM support alone does not establish support for atomic claims, locking or
+pagination. If the product is unknown, mark the database choice as `needs-input`. Confirm the
+transaction connection is shared with local business writes. Prove joint rollback and stale
+claim rejection on the selected database.
 
 ## Runtime And Operational Ownership
 

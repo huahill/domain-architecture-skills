@@ -12,6 +12,13 @@ TESTING = USING_JFOUNDRY / "references" / "testing.md"
 
 
 class JFoundryGuidanceTests(unittest.TestCase):
+    def test_framework_stores_check_database_support_and_transaction_ownership(self):
+        for name in ("outbox-inbox.md", "workflow.md"):
+            with self.subTest(reference=name):
+                text = " ".join((USING_JFOUNDRY / "references" / name).read_text().lower().split())
+                for requirement in ("database product", "transaction connection", "joint rollback"):
+                    self.assertIn(requirement, text)
+
     def test_workflow_replacement_is_checked_across_specialists(self):
         modeling = ROOT / "skills/domain-modeling"
         for skill, reference, evidence in [

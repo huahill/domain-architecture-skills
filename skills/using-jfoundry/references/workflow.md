@@ -1,7 +1,8 @@
 # Workflow engine adoption
 
-Read the selected release's workflow guide and verify that its runtime and persistence adapter
-are supported together. Resolve actual coordinates, properties, schemas and APIs from that release.
+Read the selected release's workflow guide. Verify the runtime, persistence adapter and database
+product together. Check migration, row locking and pagination support. Verify the transaction
+connection is shared with local business writes and prove joint rollback. Resolve actual coordinates, properties, schemas and APIs from that release.
 Preserve the architecture handoff's business boundary. Translate a frozen plan in an adapter and
 register handlers using stable identifiers. Keep inputs and shared outputs explicitly encoded.
 Confirm old persisted identifiers can still be read during the transition.
