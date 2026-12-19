@@ -33,7 +33,7 @@ If another planning, TDD, or review workflow is already active, use this skill o
 
 Read [references/first-use.md](references/first-use.md) when the user asks how to start an end-to-end project, combine this workflow with an optional process companion, or implement from an existing handoff. Persisted artifacts are decision memory, not a substitute for specialist skills.
 
-Read [references/implementation-planning.md](references/implementation-planning.md) when handing a completed analysis to detailed planning, selecting the smallest independently verifiable increment, later introducing a process companion to an existing handoff, or reviewing implementation evidence for shared rules and architecture changes.
+Read [references/implementation-planning.md](references/implementation-planning.md) when handing a completed analysis to detailed planning, selecting the smallest independently verifiable increment, later introducing a process companion to an existing handoff, planning a workflow engine replacement, or reviewing implementation evidence for shared rules and architecture changes.
 
 Read [references/workflow-results.md](references/workflow-results.md) before coordinating phases. Require each specialist to return its own phase-specific payload in the shared result envelope. Check phase status and combine results without rewriting specialist guidance. When a phase reports `needs-input`, pause only dependent progression, preserve completed results, produce an interim handoff with blockers, and ask one Blocking Question Round. Treat process companions as optional and user-selected; never make this workflow depend on one.
 

@@ -145,3 +145,14 @@ questions explicitly.
 Symptom: many aggregates, repositories, factories, and services for simple data maintenance.
 
 Fix: use a simpler transaction script or CRUD model until real invariants appear.
+
+## Long-running business decisions
+
+- Which business outcome is observable independently of an execution attempt? Who may withdraw,
+  retry or abandon work and what evidence permits it?
+- Distinguish waiting for input, waiting for an external action and an unknown result when they
+  change business decisions. Losing contact alone does not establish that the action failed.
+- Identify the original request, the business scope that stays fixed and any inputs allowed to
+  change on a new attempt. Keep earlier completed effects and their evidence traceable.
+- Reuse a specification within the model that owns its meaning. Similar status names across two
+  models do not establish common rules.

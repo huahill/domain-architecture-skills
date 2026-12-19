@@ -37,6 +37,7 @@ Use this skill for downstream business projects, not for changing jfoundry itsel
 | Any Java change in the business project | `references/java-baseline.md` |
 | Result format, assumptions, and unresolved choices | `references/implementation-guidance-result.md` |
 | Version, BOM, and capability composition | `references/version-selection.md`, `references/dependencies.md` |
+| Adopting or replacing a workflow engine, asynchronous waits and recovery | `references/workflow.md` |
 | Lifecycle transitions, shared rules, reusable domain specifications and application decisions | `references/architecture.md` |
 | Architecture landing, package roles, and in-process architectural units | `references/architecture.md` |
 | Aggregate repositories and read-side contracts | `references/repository-and-read-contracts.md` |

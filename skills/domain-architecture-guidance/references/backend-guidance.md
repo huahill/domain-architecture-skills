@@ -154,3 +154,17 @@ Apply the same domain-modeling and architecture decision discipline only when th
 meaningful local business behavior. Keep UI state management, rendering, transport integration, and
 platform framework concerns outside the domain model. Prefer the host platform's conventions and
 retrieve current platform documentation when an implementation decision depends on a framework API.
+
+## Replaceable workflow execution
+
+For a business application using a workflow engine, keep eligibility, remote evidence, recovery
+decisions and user-facing progress with the business owner. Use the selected architecture's
+dependency direction. In a ports and adapters design, express the required business operations
+in application-owned ports. Translate execution plans and results in secondary adapters. Enter
+business handlers and callbacks through inbound application contracts. Keep vendor task types,
+lease owners and table layouts outside the business core.
+
+Use a replacement test. Substitute the execution port, exercise a business decision and prove the
+same externally visible result. Show that an engine dependency in the business core would fail
+the selected boundary check. Avoid creating a second general-purpose engine API or implementing
+a second runtime solely to demonstrate replaceability.

@@ -186,3 +186,12 @@ decided persistence, messaging, or runtime adapter: execute `using-jfoundry`
 against the existing decisions, and write back only newly confirmed project-specific choices.
 Preserve unaffected completed results. The planning owner updates its own artifacts after the
 revised handoff is available.
+
+## Workflow engine replacement
+
+Route lifecycle and recovery meaning to modeling, replacement boundaries and counterexamples to
+architecture guidance, and supported runtime capabilities to the applicable implementation skill.
+For a persistent engine, identify one active writer at cutover, prove the target can read the
+required histories and waiting identities, and rehearse how incomplete evidence is handled.
+Record the point after which restoring an old snapshot would lose new effects. Verify the business
+contracts and retire the replaced writers and schedules together. Keep evidence for each decision.

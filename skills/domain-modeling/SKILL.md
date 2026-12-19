@@ -29,7 +29,7 @@ Do not treat domain modeling notes as ceremony for simple CRUD changes. Use them
 - Read `references/bounded-contexts.md` when terms, ownership, data, or rules may differ across teams or subdomains.
 - Read `references/aggregate-design.md` when choosing aggregate roots, entities, value objects, invariants, repositories, or domain services.
 - Read `references/modeling-output.md` before producing the modeling note or asking for domain review.
-- Read `references/review-and-antipatterns.md` when reviewing a proposed model or checking for table-driven/anemic designs.
+- Read `references/review-and-antipatterns.md` when separating a business lifecycle from a workflow engine, when reviewing a proposed model or checking for table-driven/anemic designs.
 
 ## Ground Rules
 

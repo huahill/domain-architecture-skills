@@ -12,6 +12,23 @@ TESTING = USING_JFOUNDRY / "references" / "testing.md"
 
 
 class JFoundryGuidanceTests(unittest.TestCase):
+    def test_workflow_replacement_is_checked_across_specialists(self):
+        modeling = ROOT / "skills/domain-modeling"
+        for skill, reference, evidence in [
+            (modeling, "review-and-antipatterns.md", "business outcome"),
+            (ARCHITECTURE_GUIDANCE, "backend-guidance.md", "replacement test"),
+            (WORKFLOW, "implementation-planning.md", "one active writer"),
+            (USING_JFOUNDRY, "workflow.md", "unknown outcome"),
+        ]:
+            with self.subTest(skill=skill.name):
+                routing = (skill / "SKILL.md").read_text()
+                self.assertIn(f"references/{reference}", routing)
+                self.assertIn("workflow engine", routing.lower())
+                detail = (skill / "references" / reference).read_text()
+                self.assertIn(evidence, detail.lower())
+        lookup = (USING_JFOUNDRY / "references/upstream-documentation.md").read_text()
+        self.assertIn("capabilities/workflow.md", lookup)
+
     def test_shared_rules_cross_all_three_phases_with_framework_choices_in_landing(self):
         modeling = ROOT / "skills/domain-modeling"
         for skill, reference in (
