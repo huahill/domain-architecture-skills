@@ -16,6 +16,8 @@ Prove every architecture rule live, as the Architecture Guidance testing referen
 
 - For each role the project expresses with annotations, assert that the classes expected to carry it do. Count the application-core classes with the application role, the use-case interfaces with the primary-port role, and the adapter implementations with their adapter role. A count of zero means the role rules check nothing there.
 - For each package-based rule, assert that its scope matches production classes, and re-prove the rules after a package rename.
+- Count directly annotated port interfaces separately from models covered by package roles. Check that the outbound adapter can use its port's snapshot. A passing rule with no matching port interfaces gives no evidence about their shape.
+- For a contract-owned vocabulary, reject a port returning a domain identifier even without a caller. For shared views, reject a field type owned by just one port direction. Exercise both failures with fixtures.
 - For the inbound access policy, make the matched scope cover every primary adapter kind the project has, not only the technology-annotated ones, and keep a negative fixture for the policy.
 
 ## Architectural Unit Verification

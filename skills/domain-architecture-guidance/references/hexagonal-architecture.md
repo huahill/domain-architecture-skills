@@ -46,6 +46,12 @@ Decide once how a primary adapter may enter the application core, and record the
 
 Port-only is usual when the project uses business-named `*UseCase` contracts, because the port is then the only inbound contract a primary adapter compiles against. Direct application access is a valid project choice; do not present it as a Hexagonal violation. Native jMolecules Hexagonal rules accept both, so a port-only policy needs a project rule. Check the selected release's rule guide before assuming a rule covers it.
 
+Record model ownership separately from the access policy. A port-only project may deliberately share
+stable domain values with callers if the selected rules permit it. Name those values explicitly.
+When the contract owns its vocabulary, give it its own identifiers, enums and results. Translate
+them in the application core. Check the port and its models for domain dependencies even when no
+adapter calls the port yet. Confirm that the selected rules enforce the chosen combination.
+
 Whichever policy is chosen applies to every kind of primary adapter the project has, not only to HTTP controllers. Enumerate them before writing the rule: REST or RPC controllers, UI or administration views, message listeners, schedulers, polling workers, and CLI commands. An adapter kind left outside the rule is a second, undocumented policy.
 
 Under port-only, the failure types that a contract names as expected outcomes belong to that contract and may cross the boundary with it. Helpers that only build, classify, or render failures stay behind the contract.
@@ -214,10 +220,19 @@ should not import models owned by a Primary Port package. That creates a hidden 
 two independently directed boundaries and makes whichever port owns the model accidentally more
 fundamental than the other.
 
+Keep a model used by just one direction with its owning port. For example, a snapshot returned
+only by a secondary port belongs with that port. Its adapter translates the stored representation
+into the snapshot. Keep the snapshot separate from application services and persistence entities.
+
 If both contracts share a query or view model, place it in a neutral application capability package,
 such as `application.claim.query.view`. Keep transport request/response DTOs in the primary adapter,
 and keep persistence/remote-system data models in the secondary adapter. Do not move application
 views into the domain merely to make them reusable.
+
+Follow the field types as well. A shared view containing a primary-port identifier still makes
+the secondary adapter depend on the primary contract. Move a genuinely shared identifier to the
+owning capability's neutral vocabulary, or map a secondary result to the primary result in the
+application core when the two have different meanings.
 
 ## Boundary Checks
 

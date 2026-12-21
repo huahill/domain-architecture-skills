@@ -55,6 +55,17 @@ documented capability.
 
 In a selected Hexagonal analysis scope, express the application core, inbound contract and driver, and outbound contract and implementation using native jMolecules architecture annotations and the selected jfoundry release's architecture rules. Use package annotations only for homogeneous role packages; otherwise annotate the relevant type. A package annotation reaches only the types declared in that package, not its sub-packages. In the capability-first layout an annotation on the `application` root package marks no business type, so declare the application role on each capability package that holds application code. Resolve the exact annotation and lookup semantics through `references/upstream-documentation.md`, and add the role coverage assertions from `references/testing.md`. Aggregate repositories remain domain contracts and may also be outbound contracts. Do not duplicate an aggregate repository merely to create an application interface.
 
+Keep port roles on the interfaces so that checks for directly annotated ports still see them.
+Where the selected release supports package roles, also annotate a homogeneous port package to
+cover its dedicated models. Check the release's interface requirements before applying a port
+annotation directly to a record. Check nested model types for opposite-direction dependencies
+before assigning the whole package a role.
+
+Match the recorded inbound policy and vocabulary ownership to the selected release's rule guide.
+When a rule set requires an independent contract vocabulary, translate domain identifiers and
+enums behind the port. For a project sharing selected domain values, choose compatible individual
+checks and verify the allowed types explicitly.
+
 ## In-Process Architectural Units
 
 Use this landing only when the project has explicitly selected several capabilities as units in

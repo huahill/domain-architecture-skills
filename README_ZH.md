@@ -90,7 +90,7 @@ claude plugin install domain-architecture@huahill
 - 不要把 DDD、端口与适配器、CQRS、仓储或分层架构强行套到简单 CRUD、薄客户端或小脚本中。
 
 - 多个业务能力共享进程且需要强制边界时，可使用[同进程单元边界指导](skills/domain-architecture-guidance/references/in-process-unit-boundaries.md)，明确契约暴露、调用方向、模型所有权和依赖验证。这是项目选择，不是强制模块结构。
-- 架构规则的价值取决于它的证明。[架构测试指导](skills/domain-architecture-guidance/references/architecture-testing.md)要求每条规则都匹配它要保护的生产代码，并能拒绝一个反例。[六边形架构指导](skills/domain-architecture-guidance/references/hexagonal-architecture.md)要求为所有入站适配器统一记录一种入站访问策略，并说明端口粒度和应用能力之间的协作规则。
+- 架构规则的价值取决于它的证明。[架构测试指导](skills/domain-architecture-guidance/references/architecture-testing.md)要求每条规则都匹配它要保护的生产代码，并能拒绝一个反例。[六边形架构指导](skills/domain-architecture-guidance/references/hexagonal-architecture.md)要求为所有入站适配器统一记录一种入站访问策略，并说明契约词汇、共享模型与端口专属模型的归属、端口粒度和应用能力之间的协作规则。
 
 ## 进阶使用
 
