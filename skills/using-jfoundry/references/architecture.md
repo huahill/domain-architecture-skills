@@ -63,8 +63,10 @@ before assigning the whole package a role.
 
 Match the recorded inbound policy and vocabulary ownership to the selected release's rule guide.
 When a rule set requires an independent contract vocabulary, translate domain identifiers and
-enums behind the port. For a project sharing selected domain values, choose compatible individual
-checks and verify the allowed types explicitly.
+enums behind the port. For selected local domain values, use the release's supported
+options or independent rules. Verify the exact allowed types and prove that a driver still
+cannot name them directly. Check cross-unit public models separately. Keep an executable
+counterexample for an outbound port model used in an inbound signature.
 
 ## In-Process Architectural Units
 

@@ -19,6 +19,8 @@ Do not assemble the page from layout, grid, and dialog primitives when one of th
 
 ## Interaction Contract
 
+Apply the [presentation architecture guidance](../../domain-architecture-guidance/references/presentation-architecture.md) to server-rendered administration pages too. Keep the business fact separate from permission to edit it. An unknown stored value must not silently select the first valid option. A successful save followed by a failed refresh calls for one accurate outcome and a way to reload. Preserve the administration shell's existing feedback and authorization boundaries.
+
 A collection page has one translated title, one translated intent, and at most one primary action. Put that action in the page header. Put query fields in the toolbar and pair them with reset. Show the toolbar as busy while the query runs.
 
 `DataWorkspace` covers four observable conditions:

@@ -85,7 +85,8 @@ The handoff preserves specialist results, decisions, constraints, open questions
 ## Scope And Limits
 
 - The core modeling and architecture methods are language and framework neutral, but implementation guidance is deepest for Java/Kotlin. C#/.NET, Go, and Python receive ecosystem mapping rather than code templates; `using-jfoundry` is Java-only. An agent reads a skill entry and the references selected for the current task, not the whole plugin. After the stack is known, backend and architecture-test guidance uses that stack's section rather than another language's section.
-- The primary target is business backend software. Client applications are a conditional fit when they own substantial domain behavior, offline workflows, synchronization conflicts, or local persistence boundaries; this plugin does not provide platform-specific mobile or frontend implementation templates.
+- Evaluate abstractions by the problem they solve, the changes they isolate and the cost of a simpler design. In Hexagonal projects, decide separately which domain values an inbound contract may reuse and which types a driver may access.
+- [Presentation architecture](skills/domain-architecture-guidance/references/presentation-architecture.md) covers ordinary business clients and server-rendered views. It separates facts, allowed actions, local interaction and user feedback without prescribing a framework. Apply backend patterns to a client only when local behavior justifies them.
 - Domain modeling can distinguish business capabilities, Subdomains, Bounded Contexts, and Context Maps, including current and target meaning in brownfield systems. It records business rules, lifecycle transitions, invariants, aggregates, and other tactical patterns only to the depth needed by the selected decision.
 - Do not force DDD, Ports and Adapters, CQRS, repositories, or layered structures into simple CRUD applications, thin clients, or small scripts.
 
