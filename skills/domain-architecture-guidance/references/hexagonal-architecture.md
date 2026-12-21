@@ -46,11 +46,22 @@ Decide once how a primary adapter may enter the application core, and record the
 
 Port-only is usual when the project uses business-named `*UseCase` contracts, because the port is then the only inbound contract a primary adapter compiles against. Direct application access is a valid project choice; do not present it as a Hexagonal violation. Native jMolecules Hexagonal rules accept both, so a port-only policy needs a project rule. Check the selected release's rule guide before assuming a rule covers it.
 
-Record model ownership separately from the access policy. A port-only project may deliberately share
-stable domain values with callers if the selected rules permit it. Name those values explicitly.
-When the contract owns its vocabulary, give it its own identifiers, enums and results. Translate
-them in the application core. Check the port and its models for domain dependencies even when no
-adapter calls the port yet. Confirm that the selected rules enforce the chosen combination.
+Record model ownership separately from the access policy. Decide what a contract may reference
+and what a driver may reference directly. With port-only access, an application command or result
+may reuse explicitly selected stable identifiers, value objects or enums within its own unit when
+meaning and evolution coincide. This does not grant the driver direct access to those values.
+Keep entities, aggregate roots, repositories, domain services and specifications internal under
+this policy. A value containing an entity or a service reference needs the same scrutiny.
+
+Compare the cost of converting a value with the cost of coupling independently evolving models.
+For cross-unit contracts, external APIs and persisted messages, check compatibility and ownership
+before sharing. With independent vocabulary, translate behind the port. Check the port and its
+models even before a caller exists. Verify that a permitted contract passes, direct driver access
+still fails and outbound models cannot enter the inbound contract.
+
+Sketch: a local command factory accepts an order number and constructs the approved identifier.
+A controller supplies the number. A queued job keeps its own payload so a provider SDK upgrade
+cannot silently change the data needed for replay.
 
 Whichever policy is chosen applies to every kind of primary adapter the project has, not only to HTTP controllers. Enumerate them before writing the rule: REST or RPC controllers, UI or administration views, message listeners, schedulers, polling workers, and CLI commands. An adapter kind left outside the rule is a second, undocumented policy.
 

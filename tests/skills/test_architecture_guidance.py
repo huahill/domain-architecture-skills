@@ -8,6 +8,35 @@ SKILL = ROOT / "skills/domain-architecture-guidance/SKILL.md"
 
 
 class ArchitectureGuidanceTests(unittest.TestCase):
+    def test_contract_reuse_is_separate_from_driver_access(self):
+        rules = (SKILL.parent / "references/hexagonal-architecture.md").read_text()
+        self.assertIn("what a driver may reference directly", rules)
+        self.assertIn("identifiers, value objects or enums within its own unit", rules)
+        self.assertIn("outbound models cannot enter the inbound contract", rules)
+        self.assertIn("risk of omitting it and a simpler alternative", SKILL.read_text())
+        landing = (ROOT / "skills/using-jfoundry/references/architecture.md").read_text()
+        self.assertIn("Check cross-unit public models separately", landing)
+
+    def test_presentation_only_route_and_acceptance_examples(self):
+        coordinator = (ROOT / "skills/domain-architecture-workflow/SKILL.md").read_text()
+        entry = SKILL.read_text()
+        self.assertIn("presentation-only", coordinator)
+        self.assertIn("presentation architecture", entry.split("---")[1])
+        self.assertNotIn("Apply this skill to client applications only", entry)
+        row = next(line for line in entry.splitlines() if line.startswith("| Presentation "))
+        self.assertNotIn("backend-guidance", row)
+        reference = SKILL.parent / row.split("`")[1]
+        guide = reference.read_text()
+        self.assertNotRegex(guide, r"\b(Vue|React|Angular|Vaadin|jFoundry|RDC)\b")
+        cases = [line.split("|")[1:-1] for line in guide.splitlines()
+                 if line.startswith("| Example ")]
+        self.assertGreaterEqual(len(cases), 2)
+        for _, facts, display, action, counterexample in cases:
+            self.assertTrue(all(field.strip() for field in (facts, display, action, counterexample)))
+        self.assertIn("read-only", cases[0][1])
+        self.assertIn("waiting", cases[0][2])
+        self.assertIn("duplicate", cases[1][4])
+
     def test_shared_rule_review_is_reachable_from_workflow(self):
         workflow = ROOT / "skills/domain-architecture-workflow"
         route = next(line for line in (workflow / "SKILL.md").read_text().splitlines()

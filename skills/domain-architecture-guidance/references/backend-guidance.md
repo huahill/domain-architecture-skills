@@ -2,9 +2,7 @@
 
 ## Scope
 
-This skill targets backend business systems first. It can guide client applications when they own
-substantial business rules, offline workflows, synchronization conflicts, or local persistence
-boundaries. It does not provide platform-specific mobile or frontend implementation templates.
+This reference covers backend responsibilities. For presentation decisions in any client or server-rendered view, use [Presentation architecture](presentation-architecture.md).
 
 Primary backend targets:
 
@@ -150,7 +148,7 @@ Use DDD and ports/adapters selectively because Python frameworks often encourage
 
 ## Client Applications
 
-Apply the same domain-modeling and architecture decision discipline only when the client owns
+Apply backend guidance and the same domain-modeling and architecture decision discipline only when the client owns
 meaningful local business behavior. Keep UI state management, rendering, transport integration, and
 platform framework concerns outside the domain model. Prefer the host platform's conventions and
 retrieve current platform documentation when an implementation decision depends on a framework API.

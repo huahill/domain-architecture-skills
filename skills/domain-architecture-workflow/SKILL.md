@@ -13,9 +13,11 @@ If another planning, TDD, or review workflow is already active, use this skill o
 
 ## Workflow
 
+For a presentation-only decision, route directly to `domain-architecture-guidance` for presentation architecture, even for a thin client. Skip the full multi-phase handoff when only presentation is involved. Resume the relevant phases if business meaning, ownership or a service contract must change. Leave cosmetic changes to the project.
+
 1. Understand the business goal, acceptance expectations, actors, workflows, constraints, and uncertainty; select the decision scope and strategic, tactical, or combined modeling depth required by the requested outcome.
 2. Use `domain-modeling` for non-trivial business behavior or strategic domain decisions and consume its `Domain Modeling Result`. The coordinator selects the required depth; it does not perform or rewrite the specialist's modeling method.
-3. Use `domain-architecture-guidance` to choose appropriate boundaries and consume its `Architecture Guidance Result`.
+3. Use `domain-architecture-guidance` to choose appropriate boundaries and consume its `Architecture Guidance Result`. Justify new abstractions by the concrete problem, change they isolate, cost of omission and simplest viable alternative. Reuse that reasoning during implementation and review.
 4. Use `using-jfoundry` only when the project uses jfoundry or the user asks for that landing, and only after domain and architecture assumptions are clear. If jfoundry is unused or undecided, do not invoke it.
 5. Use `using-vadmin` only when the project adopts VAdmin or the user asks for that landing. If VAdmin is unused or undecided, do not invoke it. Neither unused nor undecided framework choice blocks framework-neutral modeling or architecture guidance.
 6. Produce a composite `Domain Architecture Handoff` that makes planning readiness, dependent blockers, and the next owner explicit. Record both optional landings as `not-applicable` or pending, with the reason, without invoking a specialist only to fill that phase.
