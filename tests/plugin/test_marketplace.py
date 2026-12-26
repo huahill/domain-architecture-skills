@@ -1,4 +1,5 @@
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -44,6 +45,35 @@ class MarketplaceManifestTests(unittest.TestCase):
                 text.index("codex plugin marketplace add huahill/domain-architecture-skills"),
                 text.index("codex plugin add domain-architecture@huahill"),
             )
+
+    def test_all_shipped_skills_are_documented_and_have_no_broken_reference_links(self):
+        skills = sorted(p.name for p in (ROOT / "skills").iterdir() if p.is_dir())
+        self.assertEqual(
+            skills,
+            [
+                "domain-architecture-guidance",
+                "domain-architecture-workflow",
+                "domain-modeling",
+                "using-flowkit",
+                "using-jfoundry",
+            ],
+        )
+        for doc_name in ("README.md", "README_ZH.md", "AGENTS.md"):
+            text = (ROOT / doc_name).read_text(encoding="utf-8")
+            for skill in skills:
+                self.assertIn(skill, text, f"{skill} missing from {doc_name}")
+            self.assertNotIn("using-vadmin", text, f"stale using-vadmin in {doc_name}")
+
+        ref_pattern = re.compile(r"(?:(?P<other>[a-z0-9-]+)/)?(?P<rel>references/[A-Za-z0-9_.-]+\.md)")
+        for skill in skills:
+            skill_dir = ROOT / "skills" / skill
+            skill_md = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn(f"name: {skill}", skill_md)
+            for match in ref_pattern.finditer(skill_md):
+                target_dir = (ROOT / "skills" / match.group("other")) if match.group("other") else skill_dir
+                rel = match.group("rel")
+                self.assertTrue((target_dir / rel).is_file(), f"broken link {match.group(0)} in {skill}/SKILL.md")
+            self.assertNotIn("using-vadmin", skill_md)
 
 
 if __name__ == "__main__":

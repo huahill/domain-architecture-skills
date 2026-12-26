@@ -1,6 +1,6 @@
 {
   "name": "domain-architecture",
-  "version": "0.14.0+codex.20261221145322",
+  "version": "0.15.0+codex.20261226132904",
   "description": "Domain modeling and architecture workflow plugin for business software systems.",
   "author": {
     "name": "Huang Xiao",
@@ -17,13 +17,14 @@
     "hexagonal-architecture",
     "onion-architecture",
     "cqrs",
-    "jfoundry"
+    "jfoundry",
+    "flowkit"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Domain Architecture",
     "shortDescription": "Domain modeling and architecture workflow skills",
-    "longDescription": "A business-domain architecture plugin that coordinates domain modeling, source-aware architecture guidance, and optional jfoundry implementation guidance without depending on any external workflow plugin.",
+    "longDescription": "A business-domain architecture plugin that coordinates domain modeling, source-aware architecture guidance, and optional jfoundry and FlowKit implementation guidance without depending on any external workflow plugin.",
     "developerName": "Huang Xiao",
     "category": "Developer Tools",
     "capabilities": [

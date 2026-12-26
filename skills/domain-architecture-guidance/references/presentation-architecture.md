@@ -18,12 +18,20 @@ Use this for a business-facing view on any platform. A simple read-only client a
 - Distinguish loading, unknown state, rejected commands, lost responses and failed refresh. Preserve last known facts only for the same scope and mark stale data. Ignore late responses. Prevent writes that need uncertain facts. Reconcile an ambiguous submission before repeating it.
 - Keep sensitive details within the permitted audience. Do not infer current actions from a historical snapshot.
 
+## Command intent and replay
+
+- Fix the command intent (idempotency) key at the interaction boundary before the user confirms or triggers submission, and keep that same key across retries or fault replays of the same intent. Rotate the key only after the command reaches a terminal outcome or the user explicitly starts a new action.
+- Pass the fixed intent key unchanged through to the application layer. Never generate a fresh UUID inside the submit callback or retry handler; minting a key at submit time defeats deduplication and turns a fault replay into a second command.
+- Do not rely on UI-only guards (such as disabling buttons, local pending flags, or transport sequence numbers) to prevent duplicate execution across lost responses or session failover; authoritative idempotency belongs to the application layer.
+- Distinguish commands whose effects commit in a local transaction (safe to replay with the same intent key) from commands that invoke external remote side effects. When an external call returns an ambiguous or unknown outcome (`OUTCOME_UNKNOWN`), forbid automatic replay; show the uncertain outcome truthfully and require reconciliation or user verification before issuing a new command.
+
 ## Verify with examples
 
 | Scenario | Facts | Expected display | Permitted action | Counterexample to reject |
 |---|---|---|---|---|
 | Example A, read-only list | A reviewer and a read-only observer can see a pending request | Both see waiting for review | Only the reviewer may approve | Observer sees completed because the button is absent |
 | Example B, server-rendered form | Save succeeded and the returned page includes the new address | Updated address | Edit if permitted | A duplicate success banner obscures a later refresh error |
+| Example C, retried command | A submit response is lost after a remote side-effect call leaves the outcome unknown | Outcome unknown; verification required | Reconcile or inspect current state | The submit handler generates a new UUID and automatically replays the remote call |
 
 For each affected entry point, record the source of facts, expected display, enabled actions and a test that would fail for a plausible wrong result. Vary permissions with facts held constant, then vary facts with permissions held constant. Exercise submission, lost response, refresh, failure and history where applicable. Include a rendered interaction check alongside any mapping tests. Use the local test framework.
 

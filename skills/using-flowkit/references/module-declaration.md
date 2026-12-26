@@ -3,8 +3,8 @@
 ## What A Module Declares
 
 A business module is a Spring `@Configuration` class that exposes an `AdminModule` bean.
-It tells VAdmin the module's navigation group, pages, permissions, and translation
-bundles. VAdmin assembles all modules at startup into one permission catalog, one
+It tells FlowKit the module's navigation group, pages, permissions, and translation
+bundles. FlowKit assembles all modules at startup into one permission catalog, one
 navigation tree, and one composite `I18NProvider`.
 
 ## Required Metadata
@@ -16,7 +16,7 @@ navigation tree, and one composite `I18NProvider`.
 - **Permissions**: declared in both the page and the module's permission set. Format
   is `domain:resource:action`, for example `inventory:item:read`.
 - **Translation bundles**: two message bundles on the classpath — `en_US` and `zh_CN`.
-- **View bean**: a Spring bean, normally prototype scope, with no `@Route`. VAdmin
+- **View bean**: a Spring bean, normally prototype scope, with no `@Route`. FlowKit
   registers the route from the page metadata and checks the permission before the
   view is constructed.
 
@@ -59,5 +59,5 @@ application startup.
 ## Using Shared Page Patterns
 
 Declare the page metadata here, then implement the view from `page-interactions.md`.
-Standard list, detail, and edit workflows use VAdmin's shared patterns instead of
+Standard list, detail, and edit workflows use FlowKit's shared patterns instead of
 layout primitives. Route exact type semantics to the selected release documentation.

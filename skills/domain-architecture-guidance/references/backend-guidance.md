@@ -64,6 +64,34 @@ scope. In both cases the job must recheck eligibility and due time before dispat
 new hold, a revoked permission, a changed target or a competing dispatch after selection prevents
 the original action. Verify separately that an authorized user can still release the hold.
 
+### Command Intent And Idempotent Replay
+
+When a state-changing command can be retried after a lost response, network failure, or
+stateful-view failover, protect it with an explicit intent (idempotency) key across the
+interaction and application boundaries:
+
+- **Fix the intent key before confirmation and pass it unchanged**: The interaction boundary
+  (or upstream caller) fixes the intent/idempotency key before user confirmation and forwards
+  the exact same key on retry or fault replay. Never generate a fresh UUID inside a submit
+  callback, controller, or retry wrapper; generating a key during submission turns a replay
+  into a duplicate command.
+- **Verify scope, semantic fingerprint, and authorization on replay**: Scope each idempotency
+  record by logical operation and intent key. Reject key reuse with mismatched command
+  parameters as a conflict rather than silently returning an unrelated receipt, and re-verify
+  caller authorization whenever returning a recorded outcome.
+- **Local-transaction commands (idempotent replay allowed)**: When a command's entire effect
+  lives in one local database transaction (including local aggregate writes, workflow start,
+  or outbox insertion), record the idempotency entry in the same local transaction as the
+  business write. A failure before commit rolls back both together; a failure after commit
+  allows a replay with the same intent key to return the stored lightweight result summary
+  without repeating the write.
+- **External remote side effects (`OUTCOME_UNKNOWN` forbids automatic replay)**: Never hold
+  a local database transaction open across an outbound HTTP, RPC, or broker call (see
+  Transaction Boundaries in `architecture-constraints.md`). Persist an in-progress intent
+  record before the remote call and settle it afterward. If the remote call times out, fails
+  ambiguously, or crashes mid-flight, record `OUTCOME_UNKNOWN` and forbid automatic replay;
+  require explicit remote reconciliation or manual verification before allowing a new intent.
+
 ## Runtime Integration Boundary
 
 When a selected runtime introduces manual assembly or global cross-cutting behavior, record an

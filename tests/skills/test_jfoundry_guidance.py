@@ -13,7 +13,7 @@ TESTING = USING_JFOUNDRY / "references" / "testing.md"
 
 class JFoundryGuidanceTests(unittest.TestCase):
     def test_framework_stores_check_database_support_and_transaction_ownership(self):
-        for name in ("outbox-inbox.md", "workflow.md"):
+        for name in ("outbox-inbox.md", "workflow.md", "idempotency.md"):
             with self.subTest(reference=name):
                 text = " ".join((USING_JFOUNDRY / "references" / name).read_text().lower().split())
                 for requirement in ("database product", "transaction connection", "joint rollback"):
@@ -414,6 +414,86 @@ class JFoundryGuidanceTests(unittest.TestCase):
         ):
             self.assertIn(required, text)
         self.assertFalse((USING_JFOUNDRY / "AGENTS.md").exists())
+
+    def test_workflow_requires_fail_fast_startup_config_validation_across_runtimes(self):
+        text = (USING_JFOUNDRY / "references" / "workflow.md").read_text(encoding="utf-8")
+        for required in (
+            "Spring Boot",
+            "Quarkus",
+            "Helidon MP",
+            "fail-fast at startup",
+            "unknown or flattened keys",
+            "silently falling back to defaults",
+        ):
+            self.assertIn(required, text)
+
+    def test_idempotency_guidance_covers_modes_reconciler_migrations_and_problem_details(self):
+        skill = (USING_JFOUNDRY / "SKILL.md").read_text(encoding="utf-8")
+        guide = (USING_JFOUNDRY / "references" / "idempotency.md").read_text(encoding="utf-8")
+        lookup = (USING_JFOUNDRY / "references" / "upstream-documentation.md").read_text(encoding="utf-8")
+        exceptions = (USING_JFOUNDRY / "references" / "exception-handling.md").read_text(encoding="utf-8")
+        testing = TESTING.read_text(encoding="utf-8")
+
+        self.assertIn("references/idempotency.md", skill)
+        self.assertIn("capabilities/idempotency.md", lookup)
+        self.assertIn("IdempotencyOutcomeUnknownException", exceptions)
+        self.assertIn("command idempotency", testing.lower())
+
+        for required in (
+            "IdempotencyExecutor",
+            "CommandFingerprint",
+            "JSON result summary",
+            "never use Java native serialization",
+            "Mode A: Local Transactional Writes",
+            "transaction connection",
+            "joint rollback",
+            "IdempotencyConflictException",
+            "Mode B: External Remote Side-Effect Writes",
+            "Never wrap outbound remote calls inside a local database transaction",
+            "`IN_PROGRESS`",
+            "`FAILED_RETRYABLE`",
+            "`OUTCOME_UNKNOWN`",
+            "Forbid blind automatic replay",
+            "IdempotencyInProgressException",
+            "IdempotencyOutcomeUnknownException",
+            "IdempotencyReconciler",
+            "does not auto-create database tables",
+            "(scope, idempotency_key)",
+            "Spring Boot",
+            "Quarkus",
+            "Helidon MP",
+            "fail-fast at startup",
+            "unknown or flattened keys",
+            "RFC 9457",
+            "`409`",
+        ):
+            self.assertIn(required, " ".join(guide.split()))
+
+        for forbidden in (
+            "jfoundry-idempotency-core",
+            "jfoundry-idempotency-jdbc",
+            "jfoundry-idempotency-jpa-spring-boot-starter",
+            "jfoundry-idempotency-mybatis-plus-spring-boot-starter",
+            "jfoundry-dependencies",
+            "jfoundry.idempotency.table-name",
+            "DevCloud",
+            "Element UI",
+        ):
+            self.assertNotIn(forbidden, guide)
+
+    def test_using_jfoundry_does_not_hardcode_upstream_framework_versions(self):
+        for file in USING_JFOUNDRY.rglob("*.md"):
+            text = file.read_text(encoding="utf-8")
+            self.assertNotRegex(
+                text,
+                r"(?i)\bjfoundry\s+v?\d+\.\d+(?:\.\d+)?(?:-SNAPSHOT)?\b",
+                str(file),
+            )
+            self.assertNotRegex(
+                text,
+                r"\b\d+\.\d+\.\d+(?:-SNAPSHOT)?\b",
+                str(file),
+            )
 
 
 

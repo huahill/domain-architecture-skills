@@ -102,6 +102,23 @@ def valid_contract_11():
     return document
 
 
+def valid_contract_12():
+    document = valid_interim()
+    document["contract_version"] = "1.2"
+    document["phases"][2]["reason"] = "jfoundry use is undecided"
+    document["phases"].append(
+        {
+            "phase": "flowkit-implementation-guidance",
+            "applicability": "not-applicable",
+            "status": "not-applicable",
+            "result_ref": None,
+            "affects": ["planning"],
+            "reason": "project does not adopt FlowKit",
+        }
+    )
+    return document
+
+
 class ValidateHandoffTests(unittest.TestCase):
     def test_accepts_valid_interim_handoff(self):
         self.assertEqual(validate_document(valid_interim()), [])
@@ -215,6 +232,41 @@ class ValidateHandoffTests(unittest.TestCase):
             }
         )
         self.assertEqual(validate_document(document), [])
+
+    def test_accepts_contract_12_with_explicit_flowkit_landing(self):
+        self.assertEqual(validate_document(valid_contract_12()), [])
+
+    def test_contract_12_requires_flowkit_phase_and_rejects_vadmin_phase(self):
+        document = valid_contract_12()
+        document["phases"][3]["phase"] = "vadmin-implementation-guidance"
+        errors = validate_document(document)
+        self.assertTrue(any("requires phase flowkit-implementation-guidance" in error for error in errors))
+        self.assertTrue(any("instead of vadmin-implementation-guidance" in error for error in errors))
+
+    def test_contract_11_rejects_flowkit_phase(self):
+        document = valid_contract_11()
+        document["phases"][3]["phase"] = "flowkit-implementation-guidance"
+        errors = validate_document(document)
+        self.assertTrue(any("flowkit-implementation-guidance requires contract 1.2" in error for error in errors))
+
+    def test_contract_12_rejects_pinned_flowkit_release_or_starter(self):
+        for statement in (
+            "Use FlowKit 1.0.0 for this console.",
+            "Import flowkit-bom and flowkit-admin-spring-boot-starter.",
+        ):
+            with self.subTest(statement=statement):
+                document = valid_contract_12()
+                document["decisions"]["confirmed"].append(
+                    {
+                        "decision_ref": "flowkit:VERSION-001",
+                        "statement": statement,
+                        "original_status": "confirmed",
+                        "evidence_refs": ["E-012"],
+                        "acceptance": {"status": "not-required", "source_ref": None},
+                    }
+                )
+                errors = validate_document(document)
+                self.assertTrue(any("framework release version" in error for error in errors))
 
 
 if __name__ == "__main__":

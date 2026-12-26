@@ -8,7 +8,7 @@ Place the test in the module or test aggregate that can see the packages being a
 mvn -pl <module> -am test
 ```
 
-Use `mvn test` for a single-module project or when the change crosses modules. Add focused runtime tests for selected persistence, transaction, broker, Outbox, Inbox, or WebMVC behavior.
+Use `mvn test` for a single-module project or when the change crosses modules. Add focused runtime tests for selected persistence, transaction, broker, Outbox, Inbox, command idempotency (Mode A joint rollback, Mode B non-transactional remote execution and `OUTCOME_UNKNOWN` non-replay, and `409` Problem Details mappings), workflow/idempotency fail-fast startup config validation, or WebMVC behavior.
 
 ## Rule Coverage
 

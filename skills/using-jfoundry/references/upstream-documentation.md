@@ -16,6 +16,7 @@ Read `references/version-selection.md`. For an existing project, inspect its eff
 | Lifecycle transitions, specifications and ordered rejection rules | Selected release modeling guide (`modeling/state-machine.md` when available) and matching domain source |
 | Aggregate repository contract and persistence boundary | Aggregate-persistence and selected persistence implementation guides |
 | Reliable publication and consumption | Reliable-messaging guide and selected store/transport implementation guide |
+| Command idempotency and failure replay (Mode A/B, reconcilers, SQL templates, and Problem Details mappings) | Selected release idempotency guide (`capabilities/idempotency.md` when available), matching runtime documentation and tests |
 | Spring, Quarkus, or Helidon assembly | Matching runtime implementation and configuration guide |
 | Properties, auto-configuration, APIs, and Native Image behavior | Matching release documentation and source |
 | Spring Boot AOT + GraalVM Native Image optional capability | Matching Spring implementation guide, compatibility evidence, and the selected profile's consumer test for the persistence, lock, or scheduler combination |
