@@ -20,9 +20,10 @@ Use this skill for downstream applications that adopt VAdmin, not for changing V
 ## Non-Negotiable Boundaries
 
 - Do not copy or recreate the default shell, theme, system administration pages, or `AppShellConfigurator`. VAdmin owns them.
-- Do not put `@Route` on a consumer view. VAdmin registers routes from `AdminModule` page metadata.
+- Do not put `@Route` on a business administration view. VAdmin registers admin routes from `AdminModule` page metadata. Coexisting standalone or embedded business routes opt out of the admin shell with `@Route(autoLayout = false)` and stay isolated from its styles and session; see `references/shell-boundaries.md`.
 - Do not bypass the service-level permission check. Navigation visibility and route guards improve the experience; the authoritative boundary is in the application or platform use case.
-- Do not add business-module CSS, register a stylesheet, mutate theme properties, or target Vaadin component internals. Business views use shared page patterns and documented Vaadin component variants.
+- Do not add business-module CSS, register a stylesheet, mutate theme properties, or target Vaadin component internals from an administration module. Under Vaadin's Aura theme, never use Lumo tokens, utilities, or variants (`--lumo-*`, `LumoUtility`, `ButtonVariant.LUMO_*`, `RadioGroupVariant.LUMO_*`); use shared page patterns, Aura-native component variants, and `--vaadin-*` tokens where custom styling is permitted.
+- Keep stateful Flow views session-safe: mark injected services and cached read snapshots `transient`, reload missing snapshots on demand after deserialization, and never store plaintext credentials or tokens in Vaadin component `StateNode` state.
 - Do not add `@Uses` for VAdmin's built-in system views. VAdmin owns those production anchors.
 - Do not put `@Uses` on the Spring Boot application class. Flow does not visit that class while building the production bundle. Subclass `AdminModuleViewAnchor` instead.
 - Do not partially replace the shell. A custom shell is an explicit complete replacement.
@@ -37,8 +38,9 @@ Use this skill for downstream applications that adopt VAdmin, not for changing V
 | AdminModule declaration: ID, pages, permissions, translations | `references/module-declaration.md` |
 | `@Uses` production frontend anchors | `references/production-anchor.md` |
 | Identity ownership: VAdmin-owned IAM or host-supplied contracts | `references/identity.md` |
-| Shell ownership and full-replacement boundary | `references/shell-boundaries.md` |
-| Spring Boot runtime adapter setup | `references/spring-boot-runtime.md` |
+| Shell ownership, Aura zero-Lumo rule, full replacement, and coexisting standalone/embedded routes | `references/shell-boundaries.md` |
+| Spring Boot runtime adapter setup, AOT standalone `@Route` beans, and session isolation | `references/spring-boot-runtime.md` |
+| Stateful Flow view session serialization and sensitive-state safety | `references/spring-boot-runtime.md` |
 | Business administration view interaction | `references/page-interactions.md` |
 | Result format, assumptions, and unresolved choices | `references/implementation-guidance-result.md` |
 

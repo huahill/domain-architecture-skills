@@ -32,13 +32,13 @@ A collection page has one translated title, one translated intent, and at most o
 
 Use multi-select and bulk actions only when a real bulk command exists. Hide the selection bar otherwise.
 
-Row commands use a Vaadin tertiary button variant. A destructive or hard-to-reverse command opens `ConfirmationDialog` and states the consequence before it runs. Validation belongs to the editor dialog. Success, warning, and other outcomes use `OperationFeedback`, not a notification constructed in the view.
+Row commands use an Aura-native tertiary button variant, not `ButtonVariant.LUMO_*`. A destructive or hard-to-reverse command opens `ConfirmationDialog` and states the consequence before it runs. Validation belongs to the editor dialog. Success, warning, and other outcomes use `OperationFeedback`, not a notification constructed in the view.
 
 Hide or disable a command when the current user lacks its permission. Check that same permission in the service before changing state. Every visible string is a translation whose key starts with the module ID. Take icons from the VAdmin icon catalog.
 
 ## Boundaries
 
-Do not add business-module CSS. Do not copy the Users, Roles, Permissions, or Audit views; follow the same pattern choices without recreating system pages. Do not change the shell or theme to make one business page look different.
+Do not add business-module CSS. Under Vaadin's Aura theme, never use `--lumo-*` CSS variables, `LumoUtility`, `ButtonVariant.LUMO_*`, `RadioGroupVariant.LUMO_*`, or other `LUMO_*` variants — they silently fail or diverge under Aura. Use Aura-native component variants (and `--vaadin-*` tokens only where custom styling is permitted outside business administration modules). Do not copy the Users, Roles, Permissions, or Audit views; follow the same pattern choices without recreating system pages. Do not change the shell or theme to make one business page look different.
 
 When the same missing workflow appears in more than one module and no shared pattern can express it, extend VAdmin with that pattern. A local layout or stylesheet is not the substitute.
 

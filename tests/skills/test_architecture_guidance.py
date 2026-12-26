@@ -198,6 +198,51 @@ class ArchitectureGuidanceTests(unittest.TestCase):
         self.assertIn("dependency from a business unit to the composition root", units)
         self.assertIn("A package annotation covers only its own package", units)
 
+    def test_command_intent_and_idempotent_replay_cross_boundary_rules(self):
+        presentation = " ".join(
+            (CONSTRAINTS.parent / "presentation-architecture.md").read_text(encoding="utf-8").split()
+        )
+        backend = " ".join(
+            (CONSTRAINTS.parent / "backend-guidance.md").read_text(encoding="utf-8").split()
+        )
+        skill = SKILL.read_text(encoding="utf-8")
+        self.assertIn("command intent keys", skill)
+        self.assertIn("command idempotency and replay", skill)
+        for required in (
+            "## Command intent and replay",
+            "before the user confirms",
+            "Pass the fixed intent key unchanged",
+            "Never generate a fresh UUID inside the submit callback",
+            "local transaction",
+            "`OUTCOME_UNKNOWN`",
+            "forbid automatic replay",
+        ):
+            self.assertIn(required, presentation)
+        for required in (
+            "### Command Intent And Idempotent Replay",
+            "before user confirmation",
+            "Never generate a fresh UUID inside a submit callback",
+            "semantic fingerprint",
+            "re-verify caller authorization",
+            "same local transaction as the business write",
+            "`OUTCOME_UNKNOWN`",
+            "forbid automatic replay",
+        ):
+            self.assertIn(required, backend)
+        for text in (presentation, backend, skill):
+            for forbidden in (
+                "DevCloud",
+                "Element UI",
+                "postMessage",
+                "FlowKit",
+                "flowkit-",
+                "flowkit.",
+                "jfoundry-idempotency",
+                "IdempotencyExecutor",
+                "FlowCommandIntentRegistry",
+            ):
+                self.assertNotIn(forbidden, text)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -33,12 +33,25 @@ public final class InventoryFrontendAnchor extends AdminModuleViewAnchor {
 Place the subclass with the module's inbound adapter. One subclass can anchor every
 dynamic view. Flow discovers it by subtype scan.
 
+## Standalone Or Embedded `@Route` Views
+
+Coexisting non-admin business routes that opt out of the shell with
+`@Route(autoLayout = false)` still depend on Vaadin's production frontend bundle scan.
+Ensure every such route class and any dynamically or conditionally constructed views,
+dialogs, or components it renders remain statically reachable through a Flow-scanned
+entry point (for example, via `@Uses` on an `AdminModuleViewAnchor` subclass or another
+Flow entry point). Never place `@Uses` on the Spring Boot application class.
+
 ## Rules
 
-- Add `@Uses` only for consumer views declared in a business `AdminModule`, and only on the `AdminModuleViewAnchor` subclass.
+- Add `@Uses` for consumer views declared in a business `AdminModule` (and for any
+  dynamically instantiated components used by coexisting `@Route(autoLayout = false)`
+  views that are not statically reachable by Flow) on the `AdminModuleViewAnchor`
+  subclass or another Flow-scanned entry point.
 - Do not put `@Uses` on the Spring Boot application class or any other class that Flow does not visit.
 - Do not register the subclass as a Spring bean or through `META-INF/services`. The inherited `serviceInit` is empty and final.
 - Do not add `@Uses` for VAdmin's built-in system views (Users, Roles, Permissions,
   Audit). VAdmin owns those anchors.
-- Do not put `@Route` on a consumer view. Route registration is driven by module
-  metadata, not by the `@Route` annotation.
+- Do not put `@Route` on a business administration view declared in `AdminModule`.
+  Admin route registration is driven by module metadata, not by `@Route`. Only
+  coexisting standalone or embedded non-admin routes use `@Route(autoLayout = false)`.

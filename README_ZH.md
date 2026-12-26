@@ -86,7 +86,7 @@ claude plugin install domain-architecture@huahill
 
 - 核心领域建模和架构指导方法与语言、框架无关，但 Java/Kotlin 的实现指导最深入。C#/.NET、Go、Python 提供生态映射而非代码模板；`using-jfoundry` 仅适用于 Java。智能体读取技能入口和当前任务选中的参考，而不是把整个插件当作一本手册读完。技术栈确定后，后端指导和架构测试只使用该技术栈的一节，不套用其他语言的写法。
 - 引入抽象前说明实际问题、隔离的变化、缺少抽象的风险和更简单的方案。六边形架构项目分别确定入站契约可复用的领域值以及驱动适配器可访问的类型。
-- [表现层架构](skills/domain-architecture-guidance/references/presentation-architecture.md)适用于普通业务客户端和服务端渲染的界面，区分业务事实、可用操作、局部交互和用户反馈，不绑定具体框架。客户端的本地业务行为确有需要时再引入后端架构模式。
+- [表现层架构](skills/domain-architecture-guidance/references/presentation-architecture.md)适用于普通业务客户端和服务端渲染的界面，区分业务事实、可用操作、局部交互、用户确认前固定的命令意图键、安全重放边界（远端副作用 `OUTCOME_UNKNOWN` 禁止自动重放）和用户反馈，不绑定具体框架。客户端的本地业务行为确有需要时再引入后端架构模式。
 - 领域建模可以区分业务能力、子域、限界上下文和上下文映射，也能表达棕地系统中的现状与目标语义。它只按当前决策所需的深度记录业务规则、生命周期转换、不变量、聚合及其他战术模式。
 - 不要把 DDD、端口与适配器、CQRS、仓储或分层架构强行套到简单 CRUD、薄客户端或小脚本中。
 
@@ -102,7 +102,7 @@ claude plugin install domain-architecture@huahill
 - 对于聚合生命周期，[jfoundry 指引](skills/using-jfoundry/references/architecture.md#lifecycle-transitions)会核对所选版本的状态机与规约能力，明确转换规则由聚合维护，并检查延迟回调和并发命令。
 - 实施聚合持久化前，`using-jfoundry` 要求完成项目局部的 **Aggregate Persistence Preflight**，并建立仓储语义架构规则。该预检把聚合生命周期仓储与非聚合的读取、存储、CAS、租约和历史契约区分开；参见[持久化指导](skills/using-jfoundry/references/persistence-data-mappers.md)、[仓储契约](skills/using-jfoundry/references/repository-and-read-contracts.md)和[测试指导](skills/using-jfoundry/references/testing.md)。
 - `using-vadmin` 按所选发行版的[兼容性指引](skills/using-vadmin/references/spring-boot-runtime.md)核对宿主应用的依赖。宿主应用管理 Spring Boot，VAdmin 统一 Vaadin 版本。
-- 业务管理页面使用 VAdmin 的共享页面模式和产品自带的 Aura 外观，不另选外观，不为业务模块添加 CSS，也不用手搭布局替换共享模式。见[页面交互](skills/using-vadmin/references/page-interactions.md)。
+- 业务管理页面使用 VAdmin 的共享页面模式与 Vaadin 的 Aura 主题，并严格遵守零 Lumo 规则（仅使用 Aura 原生变体和 `--vaadin-*` 令牌），不另选外观，不为业务模块添加 CSS，也不用手搭布局替换共享模式。同进程中并存的独立或嵌入式业务前台通过 `@Route(autoLayout = false)` 显式退出后台壳层，并在样式作用域、会话、Spring Boot AOT `prototype` 装配与生产前端锚点上保持隔离；有状态 Flow 视图同时遵守会话序列化与敏感态安全清单。见[壳层边界](skills/using-vadmin/references/shell-boundaries.md)、[页面交互](skills/using-vadmin/references/page-interactions.md)与 [Spring Boot 运行时](skills/using-vadmin/references/spring-boot-runtime.md)。
 - Superpowers、SpecKit、OpenSpec 等流程伴侣是可选且由用户选择的。它们拥有自身的规格、规划、任务、实施、评审、文件和命令；本插件拥有专业结果和交接。[首次使用指南](skills/domain-architecture-workflow/references/first-use.md)定义了输入、责任归属、状态和返回规则。
 - 结构化交接契约以增量方式加入，不改变专业结果的所有权，也不要求工作流引擎。仓库在 `scripts/` 中提供基于标准库的交接校验、阻塞项解决后生成新修订版本，以及摘要/完整 Markdown 投影工具；数据库持久化和分布式恢复仍不在当前阶段。当前契约见 [handoff-contract.md](skills/domain-architecture-workflow/references/handoff-contract.md)，其 JSON Schema 见[这里](schemas/domain-architecture-handoff.schema.json)。
 - 交接消费方可以请求摘要或完整投影。持久化产物可以声明敏感性分类和脱敏要求；流程伴侣消费契约和引用，但仍然拥有自己的规划与执行状态。

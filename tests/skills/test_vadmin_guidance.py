@@ -94,7 +94,7 @@ class VAdminGuidanceTests(unittest.TestCase):
         ):
             self.assertIn(required, text)
         self.assertNotIn("new AdminPageFrame", text)
-        self.assertNotIn("Lumo", text)
+        self.assertIn("never use `--lumo-*`", text)
 
     def test_consumer_visual_language_choice_is_removed(self):
         first_use = (USING_VADMIN / "references" / "first-use.md").read_text(encoding="utf-8")
@@ -108,8 +108,71 @@ class VAdminGuidanceTests(unittest.TestCase):
             self.assertNotRegex(text, r"\bant\b")
         self.assertIn("Do not add business-module CSS", shell)
         self.assertIn("Do not add business-module CSS", skill)
-        self.assertNotIn("Lumo", shell)
+        self.assertIn("Aura-Only / Zero-Lumo Rule", shell)
         self.assertNotIn("visual-language", shell)
+
+    def test_aura_zero_lumo_rule_is_explicit(self):
+        shell = (USING_VADMIN / "references" / "shell-boundaries.md").read_text(encoding="utf-8")
+        interactions = (USING_VADMIN / "references" / "page-interactions.md").read_text(encoding="utf-8")
+        skill = (USING_VADMIN / "SKILL.md").read_text(encoding="utf-8")
+        for text in (shell, interactions, skill):
+            for required in (
+                "--lumo-*",
+                "LumoUtility",
+                "ButtonVariant.LUMO_*",
+                "RadioGroupVariant.LUMO_*",
+                "Aura-native",
+                "--vaadin-*",
+            ):
+                self.assertIn(required, text)
+
+    def test_admin_views_and_standalone_embedded_routes_are_distinct(self):
+        shell = (USING_VADMIN / "references" / "shell-boundaries.md").read_text(encoding="utf-8")
+        anchor = (USING_VADMIN / "references" / "production-anchor.md").read_text(encoding="utf-8")
+        runtime = (USING_VADMIN / "references" / "spring-boot-runtime.md").read_text(encoding="utf-8")
+        skill = (USING_VADMIN / "SKILL.md").read_text(encoding="utf-8")
+        for text in (shell, anchor, runtime, skill):
+            self.assertIn("@Route(autoLayout = false)", text)
+        for required in ("AdminModule", "no `@Route`", "No business-module CSS", "scoped", "Isolated from the admin shell's session"):
+            self.assertIn(required, shell)
+        for required in ("Spring Boot AOT", "`prototype`", "cookie scope", "production-anchor.md"):
+            self.assertIn(required, runtime)
+        self.assertIn("AdminModuleViewAnchor", anchor)
+        self.assertIn("Spring Boot application class", anchor)
+
+    def test_stateful_flow_view_session_serialization_and_sensitive_state_checklist(self):
+        runtime = (USING_VADMIN / "references" / "spring-boot-runtime.md").read_text(encoding="utf-8")
+        skill = (USING_VADMIN / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("Stateful Flow view session serialization and sensitive-state safety", skill)
+        self.assertIn("StateNode", skill)
+        for required in (
+            "## Stateful Flow View Session Serialization And Sensitive State",
+            "`transient`",
+            "deserialization",
+            "reload",
+            "Secondary dialogs",
+            "plaintext credentials",
+            "`StateNode`",
+            "external session",
+        ):
+            self.assertIn(required, runtime)
+
+    def test_vadmin_guardrails_do_not_leak_host_or_unreleased_framework_details(self):
+        forbidden = (
+            "DevCloud",
+            "Element UI",
+            "postMessage",
+            "FlowKit",
+            "flowkit-",
+            "flowkit.",
+            "jfoundry-idempotency",
+            "IdempotencyExecutor",
+            "FlowCommandIntentRegistry",
+        )
+        for file in USING_VADMIN.rglob("*.md"):
+            text = file.read_text(encoding="utf-8")
+            for term in forbidden:
+                self.assertNotIn(term, text, f"unexpected {term!r} in {file}")
 
 
 if __name__ == "__main__":

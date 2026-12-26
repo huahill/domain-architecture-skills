@@ -18,10 +18,38 @@ theme, `AppShellConfigurator`, or system pages.
 
 ## Business Module Presentation
 
-Do not add business-module CSS. A business view uses the shared patterns in
-`page-interactions.md` and documented Vaadin component variants, such as button
-priority. VAdmin ships Aura for the shell and system pages. There is no consumer
-appearance setting, and a business module does not retarget component internals.
+Do not add business-module CSS. A business administration view uses the shared patterns in
+`page-interactions.md` and Aura-native Vaadin component variants, such as button
+priority. VAdmin ships Vaadin's Aura theme for the shell and system pages. There is no
+consumer appearance setting, and a business module does not retarget component internals.
+
+### Aura-Only / Zero-Lumo Rule
+
+VAdmin runs on Vaadin's Aura theme. Do not use Lumo CSS tokens, utility classes, or
+component variants anywhere in administration views or coexisting Flow routes:
+
+- Never reference `--lumo-*` CSS custom properties.
+- Never use `LumoUtility` classes.
+- Never apply `ButtonVariant.LUMO_*`, `RadioGroupVariant.LUMO_*`, or other `LUMO_*`
+  component variants.
+
+Under Aura, Lumo tokens and variants silently fail to apply or behave inconsistently.
+Use Aura-native component variants everywhere, and use `--vaadin-*` theme tokens only
+where custom styling is explicitly permitted (a full shell replacement or an isolated
+standalone/embedded route).
+
+## Coexisting Standalone Or Embedded Business Routes
+
+Keep administration module views strictly separate from standalone or embedded business
+frontends that share the same process:
+
+| Mode | Route & shell | Styling | Runtime & session |
+|---|---|---|---|
+| **Administration module view** | Declared in `AdminModule`; **no `@Route`**; rendered inside VAdmin's shell | **No business-module CSS**; shared patterns and Aura-native variants only | VAdmin shell session and permission catalog; anchored via `AdminModuleViewAnchor` |
+| **Standalone or embedded business route** | Opts out of the admin shell with **`@Route(autoLayout = false)`**; never partially replaces the admin shell | Styles strictly scoped to the route's own root container so they never leak into or mutate the admin shell or global Aura tokens; still zero-Lumo (`--vaadin-*` tokens and Aura-native variants only) | Isolated from the admin shell's session, authentication state, and cookie scope; explicit Spring `prototype` bean when constructor-injected under Spring Boot AOT; still anchored for production bundles |
+
+See `spring-boot-runtime.md` for Spring Boot AOT `prototype` bean registration and
+session safety, and `production-anchor.md` for production bundle anchoring.
 
 ## Full Shell Replacement
 
