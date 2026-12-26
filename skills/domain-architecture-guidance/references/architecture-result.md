@@ -81,7 +81,7 @@ Write an architecture decision into `docs/domain-architecture/03-architecture-gu
 
 When this result is persisted, `docs/domain-architecture/03-architecture-guidance.md` records the
 selected style, dependency direction, responsibility boundaries, and validation rules that passed the Durable Decision Gate. Do not copy
-starter lists, Maven coordinates, method mechanics, or a jfoundry or VAdmin release version into
+starter lists, Maven coordinates, method mechanics, or a jfoundry or FlowKit release version into
 that file.
 
 ## Decision Discipline

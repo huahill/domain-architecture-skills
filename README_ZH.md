@@ -65,12 +65,12 @@ claude plugin install domain-architecture@huahill
 -> 领域建模
 -> 架构指导
 -> 可选的 jfoundry 落地
--> 可选的 VAdmin 落地
+-> 可选的 FlowKit 落地
 -> Domain Architecture Handoff
 -> 详细规划或用户选定的流程伴侣
 ```
 
-交接会保留专业结果、决策、约束、开放问题和阻塞项，并标明最小的规划就绪增量及其下一步所有者；它是规划输入，不是详细实施计划。持久化的 `docs/domain-architecture/` 产物是目标业务项目的决策记忆：不要把专业技能教程抄进去，也不要用它替代技能本身。实施已决定的能力（例如持久化）时，即使该阶段已经 `completed`，也要重新调用对应的专业技能。工作流支持带版本的机器可读交接契约，其中包含稳定身份、修订版本、按依赖范围划分的阻塞项、产物引用、带接受证据的假设以及规划就绪元数据。Markdown 仍然是便于人工评审的投影，已有只理解文本交接的消费方仍可兼容。新的持久化交接写入 `docs/domain-architecture/handoff.json`，契约为 `1.1`；`handoff.md` 由该文件渲染，不要手工修改。不要再生成实施路线图。不要把 jfoundry 或 VAdmin 的发行版本、BOM 或 Maven 坐标抄进这些产物：项目构建文件选择版本，实施时再解析当前发行版。持久化的工作流产物位于 `docs/domain-architecture/`，独立详细计划位于其 `plans/` 子目录。
+交接会保留专业结果、决策、约束、开放问题和阻塞项，并标明最小的规划就绪增量及其下一步所有者；它是规划输入，不是详细实施计划。持久化的 `docs/domain-architecture/` 产物是目标业务项目的决策记忆：不要把专业技能教程抄进去，也不要用它替代技能本身。实施已决定的能力（例如持久化）时，即使该阶段已经 `completed`，也要重新调用对应的专业技能。工作流支持带版本的机器可读交接契约，其中包含稳定身份、修订版本、按依赖范围划分的阻塞项、产物引用、带接受证据的假设以及规划就绪元数据。Markdown 仍然是便于人工评审的投影，已有只理解文本交接的消费方仍可兼容。新的持久化交接写入 `docs/domain-architecture/handoff.json`，契约为 `1.2`；`handoff.md` 由该文件渲染，不要手工修改。不要再生成实施路线图。不要把 jfoundry 或 FlowKit 的发行版本、BOM 或 Maven 坐标抄进这些产物：项目构建文件选择版本，实施时再解析当前发行版。持久化的工作流产物位于 `docs/domain-architecture/`，独立详细计划位于其 `plans/` 子目录。
 
 | 需求 | 入口 |
 |---|---|
@@ -78,7 +78,7 @@ claude plugin install domain-architecture@huahill
 | 有范围的战略与战术建模：业务能力、子域、限界上下文、上下文映射、现状/目标语义冲突、业务规则、生命周期和战术模式 | `domain-modeling` |
 | 架构决策或边界评审 | `domain-architecture-guidance` |
 | 已确认的 jfoundry 实现落地 | `using-jfoundry` |
-| VAdmin 管理后台接入 | `using-vadmin` |
+| FlowKit 运行时、管理后台与会话故障接管接入 | `using-flowkit` |
 
 `domain-modeling` 仅在待决策问题确实需要时启用战略建模，例如系统拆分、多团队责任归属或跨上下文语义冲突。已建立限界上下文内的增量可以只做战术建模，也可以返回轻量的 `not-applicable` 结果。战略建模描述业务问题空间，不会据此推导团队、模块、微服务、数据库、部署边界或架构风格。
 
@@ -101,8 +101,9 @@ claude plugin install domain-architecture@huahill
 - 涉及共享规则或架构调整时，[规划与评审](skills/domain-architecture-workflow/references/implementation-planning.md#verifying-shared-rules-and-architecture-changes)将已确认的决策与调用入口、测试及实际结果关联起来，分别标明缺失的验证证据和待完成的独立审查。
 - 对于聚合生命周期，[jfoundry 指引](skills/using-jfoundry/references/architecture.md#lifecycle-transitions)会核对所选版本的状态机与规约能力，明确转换规则由聚合维护，并检查延迟回调和并发命令。
 - 实施聚合持久化前，`using-jfoundry` 要求完成项目局部的 **Aggregate Persistence Preflight**，并建立仓储语义架构规则。该预检把聚合生命周期仓储与非聚合的读取、存储、CAS、租约和历史契约区分开；参见[持久化指导](skills/using-jfoundry/references/persistence-data-mappers.md)、[仓储契约](skills/using-jfoundry/references/repository-and-read-contracts.md)和[测试指导](skills/using-jfoundry/references/testing.md)。
-- `using-vadmin` 按所选发行版的[兼容性指引](skills/using-vadmin/references/spring-boot-runtime.md)核对宿主应用的依赖。宿主应用管理 Spring Boot，VAdmin 统一 Vaadin 版本。
-- 业务管理页面使用 VAdmin 的共享页面模式与 Vaadin 的 Aura 主题，并严格遵守零 Lumo 规则（仅使用 Aura 原生变体和 `--vaadin-*` 令牌），不另选外观，不为业务模块添加 CSS，也不用手搭布局替换共享模式。同进程中并存的独立或嵌入式业务前台通过 `@Route(autoLayout = false)` 显式退出后台壳层，并在样式作用域、会话、Spring Boot AOT `prototype` 装配与生产前端锚点上保持隔离；有状态 Flow 视图同时遵守会话序列化与敏感态安全清单。见[壳层边界](skills/using-vadmin/references/shell-boundaries.md)、[页面交互](skills/using-vadmin/references/page-interactions.md)与 [Spring Boot 运行时](skills/using-vadmin/references/spring-boot-runtime.md)。
+- 对于命令幂等与内嵌工作流，`using-jfoundry` 指导应用层显式使用 `IdempotencyExecutor`（模式 A 本地事务共享连接联合提交/回滚与模式 B 事务外远端副作用、`OUTCOME_UNKNOWN` 禁止自动重放及可选 `IdempotencyReconciler`）、由业务迁移管理的 SQL 模板、RFC 9457 `409` Problem Details 映射，以及 Spring Boot、Quarkus 与 Helidon MP 三运行时的启动期快速失败配置校验；见[命令幂等](skills/using-jfoundry/references/idempotency.md)与[工作流](skills/using-jfoundry/references/workflow.md)。
+- `using-flowkit` 按需选择能力形态（纯前台 `runtime`、单副本管理后台 `admin`、多副本 `failover-redis` 或前后台共存 `COEXIST`），并按所选发行版的[运行时指引](skills/using-flowkit/references/spring-boot-runtime.md)核对宿主应用的 Spring Boot 兼容性。宿主应用管理 Spring Boot，FlowKit 统一 Vaadin 版本。
+- 业务管理页面使用 FlowKit 的共享页面模式与 Vaadin 的 Aura 主题，并严格遵守零 Lumo 规则（仅使用 Aura 原生变体和 `--vaadin-*` 令牌），不另选外观，不为业务模块添加 CSS，也不用手搭布局替换共享模式。独立或同进程并存的嵌入式业务前台通过 `@Route(autoLayout = false)` 显式退出后台壳层，在 Spring Boot AOT 下使用 `@FlowRoutePrototype` 装配，并在样式作用域、同域 Cookie 与会话范围（`SessionScopeMatcher`）及生产前端锚点上保持隔离；有状态 Flow 视图同时遵守 `FlowBeanResolver`、`transient` 与 `StateNode` 敏感态安全清单。见[首次使用](skills/using-flowkit/references/first-use.md)、[壳层边界](skills/using-flowkit/references/shell-boundaries.md)、[页面交互](skills/using-flowkit/references/page-interactions.md)、[Spring Boot 运行时](skills/using-flowkit/references/spring-boot-runtime.md)与[会话故障接管](skills/using-flowkit/references/session-failover.md)。
 - Superpowers、SpecKit、OpenSpec 等流程伴侣是可选且由用户选择的。它们拥有自身的规格、规划、任务、实施、评审、文件和命令；本插件拥有专业结果和交接。[首次使用指南](skills/domain-architecture-workflow/references/first-use.md)定义了输入、责任归属、状态和返回规则。
 - 结构化交接契约以增量方式加入，不改变专业结果的所有权，也不要求工作流引擎。仓库在 `scripts/` 中提供基于标准库的交接校验、阻塞项解决后生成新修订版本，以及摘要/完整 Markdown 投影工具；数据库持久化和分布式恢复仍不在当前阶段。当前契约见 [handoff-contract.md](skills/domain-architecture-workflow/references/handoff-contract.md)，其 JSON Schema 见[这里](schemas/domain-architecture-handoff.schema.json)。
 - 交接消费方可以请求摘要或完整投影。持久化产物可以声明敏感性分类和脱敏要求；流程伴侣消费契约和引用，但仍然拥有自己的规划与执行状态。
@@ -135,7 +136,7 @@ skills/
   domain-modeling/
   domain-architecture-guidance/
   using-jfoundry/
-  using-vadmin/
+  using-flowkit/
 ```
 
 ## 更新

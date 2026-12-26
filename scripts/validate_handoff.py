@@ -35,15 +35,17 @@ PHASES = {
     "architecture-guidance",
     "jfoundry-implementation-guidance",
     "vadmin-implementation-guidance",
+    "flowkit-implementation-guidance",
 }
 OPTIONAL_LANDINGS = {
     "jfoundry-implementation-guidance",
     "vadmin-implementation-guidance",
+    "flowkit-implementation-guidance",
 }
 FRAMEWORK_VERSION_PIN = re.compile(
-    r"(?i)(?:\b(?:jfoundry|vadmin)\b(?:\s+|[:-])v?\d+\.\d+(?:\.\d+)?\b"
-    r"|\b(?:jfoundry|vadmin)[-_](?:bom|starter)\b"
-    r"|\b[\w.-]*:(?:jfoundry|vadmin)[\w.-]*:\d+\.\d+)"
+    r"(?i)(?:\b(?:jfoundry|vadmin|flowkit)\b(?:\s+|[:-])v?\d+\.\d+(?:\.\d+)?\b"
+    r"|\b(?:jfoundry|vadmin|flowkit)[-_](?:bom|starter|(?:admin|runtime|failover-redis)-spring-boot-starter)\b"
+    r"|\b[\w.-]*:(?:jfoundry|vadmin|flowkit)[\w.-]*:\d+\.\d+)"
 )
 STATUSES = {"completed", "needs-input", "not-applicable"}
 ID_PATTERN = re.compile(r"^da-handoff-[A-Za-z0-9][A-Za-z0-9._-]*$")
@@ -60,8 +62,8 @@ def _is_non_empty_string(value: Any) -> bool:
 
 
 
-def _check_contract_11_decision(document: dict[str, Any], entry: dict[str, Any], errors: list[str]) -> None:
-    if document.get("contract_version") != "1.1":
+def _check_contract_11_plus_decision(document: dict[str, Any], entry: dict[str, Any], errors: list[str]) -> None:
+    if document.get("contract_version") not in {"1.1", "1.2"}:
         return
     refs = entry.get("evidence_refs")
     if not isinstance(refs, list) or not any(_is_non_empty_string(item) for item in refs):
@@ -82,8 +84,8 @@ def validate_document(document: Any) -> list[str]:
     if errors:
         return errors
 
-    if document["contract_version"] not in {"1.0", "1.1"}:
-        errors.append("contract_version must be 1.0 or 1.1")
+    if document["contract_version"] not in {"1.0", "1.1", "1.2"}:
+        errors.append("contract_version must be 1.0, 1.1, or 1.2")
     if not _is_non_empty_string(document["lineage_id"]) or not LINEAGE_PATTERN.fullmatch(document["lineage_id"]):
         errors.append("lineage_id must match da-lineage-*")
     if not _is_non_empty_string(document["handoff_id"]) or not ID_PATTERN.fullmatch(document["handoff_id"]):
@@ -175,6 +177,10 @@ def validate_document(document: Any) -> list[str]:
         else:
             if document["contract_version"] == "1.0" and name == "vadmin-implementation-guidance":
                 errors.append("vadmin-implementation-guidance requires contract 1.1")
+            if document["contract_version"] in {"1.0", "1.1"} and name == "flowkit-implementation-guidance":
+                errors.append("flowkit-implementation-guidance requires contract 1.2")
+            if document["contract_version"] == "1.2" and name == "vadmin-implementation-guidance":
+                errors.append("contract 1.2 uses flowkit-implementation-guidance instead of vadmin-implementation-guidance")
             if name in phase_names:
                 errors.append(f"duplicate phase: {name}")
             else:
@@ -194,7 +200,7 @@ def validate_document(document: Any) -> list[str]:
             if applicability == "undecided" and (status != "not-applicable" or result_ref is not None):
                 errors.append(f"undecided {name} must be not-applicable with null result_ref")
             if (
-                document["contract_version"] == "1.1"
+                document["contract_version"] in {"1.1", "1.2"}
                 and applicability in {"not-applicable", "undecided"}
                 and not _is_non_empty_string(phase.get("reason"))
             ):
@@ -208,6 +214,14 @@ def validate_document(document: Any) -> list[str]:
             if required_phase not in phase_names:
                 errors.append(f"contract 1.1 requires phase {required_phase}")
 
+    if document["contract_version"] == "1.2":
+        for required_phase in (
+            "jfoundry-implementation-guidance",
+            "flowkit-implementation-guidance",
+        ):
+            if required_phase not in phase_names:
+                errors.append(f"contract 1.2 requires phase {required_phase}")
+
     decisions = document["decisions"]
     if not isinstance(decisions, dict):
         errors.append("decisions must be an object")
@@ -218,7 +232,7 @@ def validate_document(document: Any) -> list[str]:
             continue
         if entry.get("original_status") != "confirmed":
             errors.append(f"confirmed decision {entry.get('decision_ref')} must retain original_status confirmed")
-        _check_contract_11_decision(document, entry, errors)
+        _check_contract_11_plus_decision(document, entry, errors)
     for entry in decisions.get("accepted_assumptions", []):
         if not isinstance(entry, dict):
             errors.append("accepted assumption entries must be objects")
@@ -228,8 +242,8 @@ def validate_document(document: Any) -> list[str]:
             errors.append(f"accepted assumption {entry.get('decision_ref')} must be inferred or proposed")
         if acceptance.get("status") != "accepted" or not _is_non_empty_string(acceptance.get("source_ref")):
             errors.append(f"accepted assumption {entry.get('decision_ref')} requires acceptance source_ref")
-        _check_contract_11_decision(document, entry, errors)
-    if document["contract_version"] == "1.1":
+        _check_contract_11_plus_decision(document, entry, errors)
+    if document["contract_version"] in {"1.1", "1.2"}:
         for constraint in decisions.get("constraints", []):
             if isinstance(constraint, str) and FRAMEWORK_VERSION_PIN.search(constraint):
                 errors.append("constraint copies a framework release version")

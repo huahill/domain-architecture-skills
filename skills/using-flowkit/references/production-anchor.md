@@ -2,16 +2,16 @@
 
 ## Production Frontend Plugin
 
-Follow the selected VAdmin release's deployment guide to inspect the application's
+Follow the selected FlowKit release's deployment guide to inspect the application's
 dependency tree. Match the production frontend plugin to the resolved Flow server version
-managed by VAdmin. A Maven BOM cannot set a plugin version. The Vaadin platform
+managed by FlowKit. A Maven BOM cannot set a plugin version. The Vaadin platform
 and Flow server can have different patch versions.
 
 ## Why An Anchor Is Needed
 
-VAdmin registers consumer view routes dynamically from `AdminModule` metadata at
-startup. Vaadin's production frontend bundle needs a static reference to each view
-class to include it in the optimized bundle. Without the anchor, the view renders in
+FlowKit registers consumer administration view routes dynamically from `AdminModule`
+metadata at startup. Vaadin's production frontend bundle needs a static reference to each
+view class to include it in the optimized bundle. Without the anchor, the view renders in
 development mode but is missing from the production artifact.
 
 ## How To Add The Anchor
@@ -20,7 +20,7 @@ Flow follows `@Uses` only from an entry point such as a `VaadinServiceInitListen
 A Spring Boot application class is not an entry point, so `@Uses` on that class does
 not put the view or its components, such as `TextArea`, into the production bundle.
 
-Subclass `io.github.huahill.vadmin.flow.navigation.AdminModuleViewAnchor` and put one
+Subclass `io.github.huahill.flowkit.flow.navigation.AdminModuleViewAnchor` and put one
 `@Uses` on the subclass for each consumer dynamic view:
 
 ```java
@@ -35,12 +35,13 @@ dynamic view. Flow discovers it by subtype scan.
 
 ## Standalone Or Embedded `@Route` Views
 
-Coexisting non-admin business routes that opt out of the shell with
+Standalone or coexisting non-admin business routes that opt out of the shell with
 `@Route(autoLayout = false)` still depend on Vaadin's production frontend bundle scan.
 Ensure every such route class and any dynamically or conditionally constructed views,
 dialogs, or components it renders remain statically reachable through a Flow-scanned
-entry point (for example, via `@Uses` on an `AdminModuleViewAnchor` subclass or another
-Flow entry point). Never place `@Uses` on the Spring Boot application class.
+entry point (for example, via `@Uses` on an `AdminModuleViewAnchor` subclass when `admin`
+is present, or via `@Uses` on the `@Route` view or another Flow entry point in a
+`runtime`-only application). Never place `@Uses` on the Spring Boot application class.
 
 ## Rules
 
@@ -50,8 +51,8 @@ Flow entry point). Never place `@Uses` on the Spring Boot application class.
   subclass or another Flow-scanned entry point.
 - Do not put `@Uses` on the Spring Boot application class or any other class that Flow does not visit.
 - Do not register the subclass as a Spring bean or through `META-INF/services`. The inherited `serviceInit` is empty and final.
-- Do not add `@Uses` for VAdmin's built-in system views (Users, Roles, Permissions,
-  Audit). VAdmin owns those anchors.
+- Do not add `@Uses` for FlowKit's built-in system views (Users, Roles, Permissions,
+  Audit, External Grants). FlowKit owns those anchors.
 - Do not put `@Route` on a business administration view declared in `AdminModule`.
   Admin route registration is driven by module metadata, not by `@Route`. Only
-  coexisting standalone or embedded non-admin routes use `@Route(autoLayout = false)`.
+  standalone or coexisting embedded non-admin routes use `@Route(autoLayout = false)`.

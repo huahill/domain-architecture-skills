@@ -23,6 +23,7 @@ Choose dependencies from the project decisions, not from a catalog:
 | HTTP delivery is required | Select the runtime's supported web assembly and keep HTTP translation in the primary adapter. |
 | External event delivery must be reliable | Select Outbox, then separately select one supported store and delivery transport. |
 | Consumer idempotency is required | Select Inbox, then separately select one supported store. |
+| Command idempotency is required | Select the runtime's documented idempotency assembly and store (or custom `IdempotencyStore`), and copy the database SQL template into application migrations. |
 | Cross-instance coordination is required | Select a supported lock adapter only after deciding that database constraints, idempotency, or local synchronization are insufficient. |
 | A runtime is selected | Use only that runtime's documented assembly; never copy a different runtime's dependencies. |
 

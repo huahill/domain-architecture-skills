@@ -24,14 +24,14 @@ docs/domain-architecture/
   02-context-map.md
   03-architecture-guidance.md
   04-jfoundry-implementation-guidance.md
-  vadmin-implementation-guidance.md
+  flowkit-implementation-guidance.md
   revisions/
   adr/
   plans/
 ```
 
 Create only artifacts that the request produces. `handoff.json` is required when a handoff is
-persisted; it is the current coordinator artifact and uses contract `1.1`. Render `handoff.md`
+persisted; it is the current coordinator artifact and uses contract `1.2`. Render `handoff.md`
 from that JSON and do not edit the projection by hand. `02-context-map.md` is optional and
 specialist-owned; the coordinator does not reconstruct it. The two landing files exist only when
 that landing applies. Do not create `05-implementation-roadmap.md`, an agent development guide, or
@@ -60,10 +60,11 @@ Persisted workflow artifacts are this project's current decision memory. Each fa
   rules. No starter lists, coordinates, or method mechanics.
 - `04-jfoundry-implementation-guidance.md`: selected capabilities, package roles, and each
   aggregate's adapter shape. It does not replace `using-jfoundry` during implementation.
-- `vadmin-implementation-guidance.md`: selected runtime, identity, modules, pages, and permissions.
-  It does not replace `using-vadmin` during administration work.
+- `flowkit-implementation-guidance.md`: selected application shape, runtime, identity, session
+  failover mode, modules, pages, standalone routes, and permissions. It does not replace
+  `using-flowkit` during FlowKit work.
 
-Do not copy a jfoundry or VAdmin release version, BOM, or Maven coordinate into these files. Both
+Do not copy a jfoundry or FlowKit release version, BOM, or Maven coordinate into these files. Both
 products continue to release. The project build file selects the version; the selected release
 documentation supplies coordinates and mechanics. Resolve both again at implementation time.
 

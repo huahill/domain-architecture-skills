@@ -7,12 +7,19 @@ Preserve the architecture handoff's business boundary. Translate a frozen plan i
 register handlers using stable identifiers. Keep inputs and shared outputs explicitly encoded.
 Confirm old persisted identifiers can still be read during the transition.
 
+Verify startup configuration validation on the selected runtime (Spring Boot, Quarkus, or Helidon MP).
+All three runtimes validate workflow configuration fail-fast at startup: invalid values (such as a
+non-positive lease, invalid worker capacity or polling interval, or a malformed table prefix) and
+unknown or flattened keys under the workflow configuration namespace must fail startup rather than
+silently falling back to defaults. Keep database migrations and any configured table prefix aligned.
+
 Use a shared local transaction only for work that can commit with settlement on the same resource.
 Keep external work outside that transaction. Check current execution authority at the point of effect.
 A lost lease or checkpoint alone cannot settle an unknown outcome. Reconcile against durable target
 evidence before replay. Use reliable messaging when delivery must survive commit and process loss.
 It does not prove an arbitrary remote effect happened once.
 
-Test rollback, delayed or duplicate signals, stale execution, recovery with committed work and an
-engine substitute through the business port. Exercise the selected deployment mode. Use a native
-executable to substantiate a native compatibility claim.
+Test startup rejection of invalid, unknown, or flattened workflow configuration keys, joint rollback,
+delayed or duplicate signals, stale execution, recovery with committed work, and an engine substitute
+through the business port. Exercise the selected deployment mode. Use a native executable to
+substantiate a native compatibility claim.

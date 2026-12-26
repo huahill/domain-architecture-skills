@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/huahill/domain-architecture-skills/schemas/domain-architecture-handoff.schema.json",
   "title": "Domain Architecture Handoff",
-  "description": "Versioned coordinator-owned handoff for domain modeling, architecture guidance, and optional framework landing. Contract 1.0 remains readable. Contract 1.1 is written for a new persisted handoff and adds the VAdmin phase.",
+  "description": "Versioned coordinator-owned handoff for domain modeling, architecture guidance, and optional framework landing. Contracts 1.0 and 1.1 remain readable. Contract 1.2 is written for a new persisted handoff and uses the FlowKit phase.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -27,7 +27,7 @@
   "properties": {
     "contract_version": {
       "type": "string",
-      "enum": ["1.0", "1.1"]
+      "enum": ["1.0", "1.1", "1.2"]
     },
     "lineage_id": {
       "type": "string",
@@ -212,6 +212,59 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "required": ["contract_version"],
+        "properties": {
+          "contract_version": {
+            "const": "1.2"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "phases": {
+            "allOf": [
+              {
+                "contains": {
+                  "type": "object",
+                  "required": ["phase"],
+                  "properties": {
+                    "phase": {
+                      "const": "jfoundry-implementation-guidance"
+                    }
+                  }
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "required": ["phase"],
+                  "properties": {
+                    "phase": {
+                      "const": "flowkit-implementation-guidance"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "contains": {
+                    "type": "object",
+                    "required": ["phase"],
+                    "properties": {
+                      "phase": {
+                        "const": "vadmin-implementation-guidance"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
     }
   ],
   "$defs": {
@@ -305,7 +358,8 @@
             "domain-modeling",
             "architecture-guidance",
             "jfoundry-implementation-guidance",
-            "vadmin-implementation-guidance"
+            "vadmin-implementation-guidance",
+            "flowkit-implementation-guidance"
           ]
         },
         "applicability": {
@@ -333,6 +387,7 @@
               "architecture-guidance",
               "jfoundry-implementation-guidance",
               "vadmin-implementation-guidance",
+              "flowkit-implementation-guidance",
               "planning"
             ]
           },
@@ -347,7 +402,8 @@
               "phase": {
                 "enum": [
                   "jfoundry-implementation-guidance",
-                  "vadmin-implementation-guidance"
+                  "vadmin-implementation-guidance",
+                  "flowkit-implementation-guidance"
                 ]
               }
             }
@@ -592,6 +648,7 @@
             "architecture-guidance",
             "jfoundry-implementation-guidance",
             "vadmin-implementation-guidance",
+            "flowkit-implementation-guidance",
             "planning"
           ]
         },
@@ -606,6 +663,7 @@
               "architecture-guidance",
               "jfoundry-implementation-guidance",
               "vadmin-implementation-guidance",
+              "flowkit-implementation-guidance",
               "planning"
             ]
           }
@@ -662,6 +720,7 @@
             "architecture-guidance",
             "jfoundry-implementation-guidance",
             "vadmin-implementation-guidance",
+            "flowkit-implementation-guidance",
             "workflow"
           ]
         },
@@ -835,7 +894,8 @@
             "domain-modeling",
             "architecture-guidance",
             "jfoundry-implementation-guidance",
-            "vadmin-implementation-guidance"
+            "vadmin-implementation-guidance",
+            "flowkit-implementation-guidance"
           ]
         }
       }

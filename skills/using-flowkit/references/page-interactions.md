@@ -1,8 +1,8 @@
 # Administration Page Interaction
 
-Read this when adding or changing a business administration view. VAdmin ships Vaadin Aura for the shell and system pages. A business view does not choose another appearance and does not restyle Aura.
+Read this when adding or changing a business administration view. FlowKit ships Vaadin Aura for the shell and system pages. A business view does not choose another appearance and does not restyle Aura.
 
-Exact pattern constructors and method semantics come from the selected VAdmin release documentation. This reference chooses the pattern and the interaction contract; it does not freeze a call sequence.
+Exact pattern constructors and method semantics come from the selected FlowKit release documentation. This reference chooses the pattern and the interaction contract; it does not freeze a call sequence.
 
 ## Pattern Choice
 
@@ -34,13 +34,13 @@ Use multi-select and bulk actions only when a real bulk command exists. Hide the
 
 Row commands use an Aura-native tertiary button variant, not `ButtonVariant.LUMO_*`. A destructive or hard-to-reverse command opens `ConfirmationDialog` and states the consequence before it runs. Validation belongs to the editor dialog. Success, warning, and other outcomes use `OperationFeedback`, not a notification constructed in the view.
 
-Hide or disable a command when the current user lacks its permission. Check that same permission in the service before changing state. Every visible string is a translation whose key starts with the module ID. Take icons from the VAdmin icon catalog.
+Hide or disable a command when the current user lacks its permission. Check that same permission in the service before changing state. Every visible string is a translation whose key starts with the module ID. Take icons from the FlowKit icon catalog.
 
 ## Boundaries
 
-Do not add business-module CSS. Under Vaadin's Aura theme, never use `--lumo-*` CSS variables, `LumoUtility`, `ButtonVariant.LUMO_*`, `RadioGroupVariant.LUMO_*`, or other `LUMO_*` variants — they silently fail or diverge under Aura. Use Aura-native component variants (and `--vaadin-*` tokens only where custom styling is permitted outside business administration modules). Do not copy the Users, Roles, Permissions, or Audit views; follow the same pattern choices without recreating system pages. Do not change the shell or theme to make one business page look different.
+Do not add business-module CSS. Under Vaadin's Aura theme, never use `--lumo-*` CSS variables, `LumoUtility`, `ButtonVariant.LUMO_*`, `RadioGroupVariant.LUMO_*`, or other `LUMO_*` variants — they silently fail or diverge under Aura. Use Aura-native component variants (and `--vaadin-*` tokens only where custom styling is permitted outside business administration modules). Do not copy the Users, Roles, Permissions, Audit, or External Grants views; follow the same pattern choices without recreating system pages. Do not change the shell or theme to make one business page look different.
 
-When the same missing workflow appears in more than one module and no shared pattern can express it, extend VAdmin with that pattern. A local layout or stylesheet is not the substitute.
+When the same missing workflow appears in more than one module and no shared pattern can express it, extend FlowKit with that pattern. A local layout or stylesheet is not the substitute.
 
 ## Check Before Done
 

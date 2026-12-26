@@ -14,7 +14,7 @@ Use this skill for downstream business projects, not for changing jfoundry itsel
    - Adding a dependency: `references/dependencies.md`, then the selected release's documentation, BOM, or source POM. Also read `references/version-selection.md` when the version itself is unresolved.
    - Landing packages or annotations after Hexagonal or Onion has already been selected: `references/architecture.md`. Consume the confirmed Application Runtime Integration Policy from domain-architecture guidance; JFoundry templates do not replace project package ownership decisions.
    - Aggregate persistence: both `references/persistence-data-mappers.md` and `references/repository-and-read-contracts.md`, and complete the Aggregate Persistence Preflight before writing adapters. This is the concern that has two references.
-   - One runtime, reliable messaging, locks, exceptions, or tests: the one matching row in the routing table.
+   - One runtime, reliable messaging, command idempotency, locks, exceptions, or tests: the one matching row in the routing table.
    - Exact framework APIs, properties, auto-configuration, or implementation algorithms: `references/upstream-documentation.md` as well as that one concern reference.
 3. Preserve the project's selected jfoundry version, runtime, architecture style, and conventions. Ask only when an unknown choice changes a required dependency, package role, or test.
 4. When the task must return the JFoundry Implementation Guidance Result, read `references/implementation-guidance-result.md`. A Java edit that follows an existing landing does not read it only to restate that landing.
@@ -37,7 +37,7 @@ Use this skill for downstream business projects, not for changing jfoundry itsel
 | Any Java change in the business project | `references/java-baseline.md` |
 | Result format, assumptions, and unresolved choices | `references/implementation-guidance-result.md` |
 | Version, BOM, and capability composition | `references/version-selection.md`, `references/dependencies.md` |
-| Adopting or replacing a workflow engine, asynchronous waits and recovery | `references/workflow.md` |
+| Adopting or replacing a workflow engine, startup config validation, asynchronous waits, and recovery | `references/workflow.md` |
 | Lifecycle transitions, shared rules, reusable domain specifications and application decisions | `references/architecture.md` |
 | Architecture landing, package roles, and in-process architectural units | `references/architecture.md` |
 | Aggregate repositories and read-side contracts | `references/repository-and-read-contracts.md` |
@@ -46,6 +46,7 @@ Use this skill for downstream business projects, not for changing jfoundry itsel
 | Quarkus CDI, JTA, REST, JPA, Outbox, Inbox, or broker assembly | `references/quarkus-runtime.md` |
 | Helidon MP CDI, JTA, JAX-RS, JPA, Outbox, or Inbox assembly | `references/helidon-runtime.md` |
 | Outbox, Inbox, broker selection, and message store database support | `references/outbox-inbox.md` |
+| Command idempotency and failure replay (Mode A local transactions and Mode B external side effects) | `references/idempotency.md` |
 | Cross-instance locking | `references/distributed-locks.md` |
 | Exception ownership and boundary translation | `references/exception-handling.md` |
 | Architecture tests and Maven verification | `references/testing.md` |

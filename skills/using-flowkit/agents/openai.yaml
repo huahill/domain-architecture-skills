@@ -1,0 +1,9 @@
+interface:
+  display_name: Using FlowKit
+  short_description: FlowKit runtime, administration, and session failover adoption guide for Java applications.
+  default_prompt: >
+    Use $using-flowkit to add or modify FlowKit capabilities.
+    Base package: PACKAGE_NAME
+    Application shape: runtime | admin | runtime+failover-redis | coexist | undecided
+    Runtime: Spring Boot, undecided
+    Identity (when admin applies): FlowKit-owned, host-supplied, not-applicable, or undecided
