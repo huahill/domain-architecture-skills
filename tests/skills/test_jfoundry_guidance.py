@@ -427,6 +427,22 @@ class JFoundryGuidanceTests(unittest.TestCase):
         ):
             self.assertIn(required, text)
 
+    def test_workflow_and_persistence_forbid_n_plus_one_write_loops(self):
+        workflow_text = " ".join((USING_JFOUNDRY / "references" / "workflow.md").read_text(encoding="utf-8").split())
+        for required in (
+            "N+1 SQL writes",
+            "bounded batch statements",
+            "datasource-level SQL observation",
+        ):
+            self.assertIn(required, workflow_text)
+        persistence_text = " ".join(PERSISTENCE.read_text(encoding="utf-8").split())
+        for required in (
+            "Avoid N+1 SQL writes inside a transaction",
+            "JDBC batch execution",
+            "changed rows",
+        ):
+            self.assertIn(required, persistence_text)
+
     def test_idempotency_guidance_covers_modes_reconciler_migrations_and_problem_details(self):
         skill = (USING_JFOUNDRY / "SKILL.md").read_text(encoding="utf-8")
         guide = (USING_JFOUNDRY / "references" / "idempotency.md").read_text(encoding="utf-8")

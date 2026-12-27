@@ -1,6 +1,6 @@
 {
   "name": "domain-architecture",
-  "version": "0.15.0+codex.20261226132904",
+  "version": "0.15.1+codex.20261228000700",
   "description": "Domain modeling and architecture workflow plugin for business software systems.",
   "author": {
     "name": "Huang Xiao",

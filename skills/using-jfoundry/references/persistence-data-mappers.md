@@ -40,6 +40,7 @@ A versioned aggregate may be modified only through the instance loaded or added 
 - If the use case only needs codes or identity for an external call, prefer a lookup or snapshot contract over `AggregateRepository.findById`.
 - A JPA aggregate is one managed entity graph. For JPA optimistic locking, put `@Version` on the graph root and ensure child-only changes participate according to the selected provider's rules.
 - For MyBatis-Plus optimistic locking, put `@Version` on the root data object, configure the interceptor, and select tracked persistence only when the repository shape supports it.
+- Avoid N+1 SQL writes inside a transaction: do not execute single-row `INSERT` or `UPDATE` statements inside loops over child rows, stages, or tasks. Use JDBC batch execution or set-based SQL (`CASE`/`IN`), and limit updates to changed rows when synchronizing child collections.
 - Do not expose persistence versions or `AggregatePersistenceContext` through domain or business constructors.
 
 ## Business-Owned Decisions

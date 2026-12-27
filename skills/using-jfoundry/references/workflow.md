@@ -19,6 +19,13 @@ A lost lease or checkpoint alone cannot settle an unknown outcome. Reconcile aga
 evidence before replay. Use reliable messaging when delivery must survive commit and process loss.
 It does not prove an arbitrary remote effect happened once.
 
+Avoid per-stage or per-task N+1 SQL writes when materializing or updating workflow plans and
+business metadata. Prefer read-side localization for static stage/task labels, or persist dynamic
+labels and child rows in bounded batch statements (one batch per table) rather than single-row
+`UPDATE` loops inside the submission transaction. Pair workflow persistence and background task
+execution with datasource-level SQL observation or framework tracing so batch regressions and
+background worker stalls remain visible in distributed traces.
+
 Test startup rejection of invalid, unknown, or flattened workflow configuration keys, joint rollback,
 delayed or duplicate signals, stale execution, recovery with committed work, and an engine substitute
 through the business port. Exercise the selected deployment mode. Use a native executable to
