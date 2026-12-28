@@ -262,6 +262,19 @@ Do not treat Clean Architecture as a wholly new, standalone architecture. Use it
 - Mention raw `skills/` installation only as a fallback for agents without plugin support.
 - Avoid marketing claims. State scope and limits clearly.
 
+## Changelog
+
+Record notable user-facing changes in English in [CHANGELOG.md](CHANGELOG.md)
+under `Unreleased` in the same change. Use only populated sections in this order:
+`Security`, `Removed`, `Changed`, `Deprecated`, `Fixed`, `Added`. Describe the effect
+on users, mark incompatible entries with **Breaking:** and link substantial
+migration steps. Omit internal work and routine dependency updates unless users
+need to act. Run `python3 scripts/changelog.py check` before submitting.
+
+Use the canonical manifest version without Codex build metadata. For stable releases, run `python3 scripts/changelog.py prepare X.Y.Z` once
+before committing the version change. Review `python3 scripts/changelog.py notes vX.Y.Z`
+and include the dated changelog in the release commit.
+
 ## Versioning
 
 - Use one canonical SemVer release version for the plugin. Keep it synchronized across

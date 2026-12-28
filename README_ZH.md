@@ -2,6 +2,8 @@
 
 中文 ｜ [英文](README.md)
 
+[![变更日志](https://img.shields.io/badge/Keep_a_Changelog-2.0.0-E05735)](CHANGELOG.md) [变更日志](CHANGELOG.md)
+
 ---
 
 面向业务领域软件系统的插件优先架构指导包。它帮助人工智能编程智能体从业务需求走到领域模型、架构决策，并在适用时提供框架落地指导；不会把 DDD、六边形架构、洋葱架构、CQRS 或某个框架约定混成一套强制组合模型。

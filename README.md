@@ -2,6 +2,8 @@
 
 English ｜ [中文](README_ZH.md)
 
+[![Changelog](https://img.shields.io/badge/Keep_a_Changelog-2.0.0-E05735)](CHANGELOG.md) [Changelog](CHANGELOG.md)
+
 ---
 
 A plugin-first architecture guidance package for business-domain software systems. It helps AI coding agents turn business requirements into domain models, architecture decisions, and, when applicable, framework-specific implementation guidance. It does not treat DDD, Hexagonal Architecture, Onion Architecture, CQRS, or a framework convention as one mandatory combined model.
