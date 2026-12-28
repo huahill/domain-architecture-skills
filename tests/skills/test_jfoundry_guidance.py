@@ -497,6 +497,25 @@ class JFoundryGuidanceTests(unittest.TestCase):
         ):
             self.assertNotIn(forbidden, guide)
 
+    def test_framework_schema_verification_and_table_prefix_alignment_are_documented(self):
+        lookup = (USING_JFOUNDRY / "references" / "upstream-documentation.md").read_text(encoding="utf-8")
+        self.assertIn("persistence/schema-management.md", lookup)
+        self.assertIn("capabilities/observability.md", lookup)
+
+        for name in ("idempotency.md", "outbox-inbox.md", "workflow.md"):
+            with self.subTest(reference=name):
+                text = " ".join((USING_JFOUNDRY / "references" / name).read_text(encoding="utf-8").split())
+                self.assertIn("table prefix", text.lower())
+                self.assertIn("read-only startup schema verification", text.lower())
+                self.assertNotIn("customized table name", text.lower())
+
+        dependencies = " ".join((USING_JFOUNDRY / "references" / "dependencies.md").read_text(encoding="utf-8").split())
+        self.assertIn("optional framework schema migrator", dependencies.lower())
+        self.assertIn("without stacking duplicate wrappers", dependencies.lower())
+
+        testing = " ".join(TESTING.read_text(encoding="utf-8").split())
+        self.assertIn("startup framework schema verification", testing.lower())
+
     def test_using_jfoundry_does_not_hardcode_upstream_framework_versions(self):
         for file in USING_JFOUNDRY.rglob("*.md"):
             text = file.read_text(encoding="utf-8")

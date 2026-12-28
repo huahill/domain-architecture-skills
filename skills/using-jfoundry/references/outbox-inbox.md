@@ -47,7 +47,11 @@ the consumer boundary whenever duplicate delivery or retry must be idempotent.
 
 Verify the selected release's transaction and retry behavior for Inbox processing. Integration tests should prove the documented retry path rather than assume a failed record disappears.
 
-Copy the supported Outbox or Inbox SQL template into the application's migration process; jfoundry
-does not create business tables automatically. Read the selected jfoundry version's capability and
-implementation documentation for dispatcher configuration, retries, cleanup, and store-specific
-operational behavior.
+Copy the supported Outbox or Inbox SQL template into the application's migration process and keep
+any configured table prefix aligned between migrations and runtime configuration; jfoundry does not
+create business tables automatically and does not auto-create framework tables by default. Active
+JDBC stores run read-only startup schema verification (requiring no DDL privileges) and fail
+startup before background workers run when required tables or constraints are missing. Consult the
+selected release's schema-management documentation before opting into automatic framework-table
+migration. Read the selected jfoundry version's capability and implementation documentation for
+dispatcher configuration, retries, cleanup, and store-specific operational behavior.

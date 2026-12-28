@@ -63,10 +63,16 @@ outbound remote calls inside a local database transaction.**
 
 ## Schema Ownership And Retention
 
-JFoundry does not auto-create database tables. Copy the selected release's SQL template for the
-project's database product into the application's migration tool (such as Flyway or Liquibase),
-preserving the composite unique constraint on `(scope, idempotency_key)`. Keep any customized table
-name aligned between the migration and runtime configuration.
+JFoundry does not auto-create database tables by default. Copy the selected release's SQL template
+for the project's database product into the application's migration tool (such as Flyway or
+Liquibase), preserving the composite unique constraint on `(scope, idempotency_key)`. Keep any
+configured table prefix aligned between the migration and runtime configuration instead of assuming
+arbitrary full table-name overrides.
+
+Active JDBC stores run read-only startup schema verification by default (requiring no DDL
+privileges) and block startup when required tables or constraints are missing. Adopt the selected
+release's optional framework schema migrator only when explicitly authorized for framework-owned
+tables; business tables always remain owned by application migrations.
 
 Schedule expired-record cleanup through the selected release's purge entrypoint from an application
 cleanup job. Only expired `COMPLETED` and `FAILED_RETRYABLE` rows are eligible for purge;

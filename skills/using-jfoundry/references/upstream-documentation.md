@@ -17,6 +17,8 @@ Read `references/version-selection.md`. For an existing project, inspect its eff
 | Aggregate repository contract and persistence boundary | Aggregate-persistence and selected persistence implementation guides |
 | Reliable publication and consumption | Reliable-messaging guide and selected store/transport implementation guide |
 | Command idempotency and failure replay (Mode A/B, reconcilers, SQL templates, and Problem Details mappings) | Selected release idempotency guide (`capabilities/idempotency.md` when available), matching runtime documentation and tests |
+| Framework schema verification, unified table prefix, online DDL baseline, DBA plan export, and optional framework migrator | Selected release schema-management guide (`persistence/schema-management.md` when available) and matching runtime documentation |
+| Bounded framework observability, workflow trace propagation, and JDBC datasource observation | Selected release observability guide (`capabilities/observability.md` when available) and matching runtime documentation |
 | Spring, Quarkus, or Helidon assembly | Matching runtime implementation and configuration guide |
 | Properties, auto-configuration, APIs, and Native Image behavior | Matching release documentation and source |
 | Spring Boot AOT + GraalVM Native Image optional capability | Matching Spring implementation guide, compatibility evidence, and the selected profile's consumer test for the persistence, lock, or scheduler combination |
