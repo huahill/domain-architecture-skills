@@ -10,6 +10,18 @@ for previous versions.
 
 ## [Unreleased]
 
+## [0.15.2] - 2026-12-28
+
+### Changed
+
+- Updated `using-jfoundry` storage, dependency, testing, and upstream lookup
+  guidance (`workflow`, `outbox-inbox`, `idempotency`, `dependencies`,
+  `testing`, and `upstream-documentation`) to align framework table naming on
+  unified table prefixes, document default read-only startup schema
+  verification and optional framework-table migration boundaries, and route
+  schema management plus bounded framework/JDBC observability (without stacking
+  duplicate instrumentation wrappers) to the selected JFoundry release.
+
 ## [0.15.1] - 2026-12-28
 
 ### Fixed
@@ -46,7 +58,8 @@ for previous versions.
 - Clarified which layer owns port vocabulary and which roles architecture
   checks need to cover.
 
-[Unreleased]: https://github.com/huahill/domain-architecture-skills/compare/v0.15.1...main
+[Unreleased]: https://github.com/huahill/domain-architecture-skills/compare/v0.15.2...main
+[0.15.2]: https://github.com/huahill/domain-architecture-skills/compare/v0.15.1...v0.15.2
 [0.15.1]: https://github.com/huahill/domain-architecture-skills/compare/v0.15.0...v0.15.1
 [0.15.0]: https://github.com/huahill/domain-architecture-skills/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/huahill/domain-architecture-skills/compare/v0.13.2...v0.14.0

@@ -12,6 +12,11 @@ All three runtimes validate workflow configuration fail-fast at startup: invalid
 non-positive lease, invalid worker capacity or polling interval, or a malformed table prefix) and
 unknown or flattened keys under the workflow configuration namespace must fail startup rather than
 silently falling back to defaults. Keep database migrations and any configured table prefix aligned.
+Active JDBC workflow stores also run read-only startup schema verification before worker polling
+begins (requiring no DDL privileges): missing required tables or constraints fail startup, while
+missing recommended task indexes emit a persistent warning (or fail startup in strict mode) until
+remediated through application incremental migrations or the selected release's optional online
+framework schema migrator.
 
 Use a shared local transaction only for work that can commit with settlement on the same resource.
 Keep external work outside that transaction. Check current execution authority at the point of effect.
