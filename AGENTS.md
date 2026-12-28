@@ -262,6 +262,19 @@ Do not treat Clean Architecture as a wholly new, standalone architecture. Use it
 - Mention raw `skills/` installation only as a fallback for agents without plugin support.
 - Avoid marketing claims. State scope and limits clearly.
 
+## Changelog
+
+Record notable user-facing changes in English in [CHANGELOG.md](CHANGELOG.md)
+under `Unreleased` in the same change. Use only populated sections in this order:
+`Security`, `Removed`, `Changed`, `Deprecated`, `Fixed`, `Added`. Describe the effect
+on users, mark incompatible entries with **Breaking:** and link substantial
+migration steps. Omit internal work and routine dependency updates unless users
+need to act. Run `python3 scripts/changelog.py check` before submitting.
+
+Use the canonical manifest version without Codex build metadata. For stable releases, run `python3 scripts/changelog.py prepare X.Y.Z` once
+before committing the version change. Review `python3 scripts/changelog.py notes vX.Y.Z`
+and include the dated changelog in the release commit.
+
 ## Versioning
 
 - Use one canonical SemVer release version for the plugin. Keep it synchronized across
@@ -278,9 +291,15 @@ Do not treat Clean Architecture as a wholly new, standalone architecture. Use it
   be used instead of a SemVer increment.
 - Refresh the Codex cachebuster whenever changed plugin content or metadata is prepared for Codex
   installation. Do not change the canonical release version solely to refresh a local cache.
-- After validating the manifests and finalizing the release commit, tag it as `v<version>`
-  using the canonical SemVer version (for example, `v0.12.2`). Omit the plugin name and the
-  Codex cachebuster.
+- Include one version increment and its dated changelog entry in the same release PR.
+  Run `python3 -B -m unittest discover -s tests` and
+  `python3 -B -m scripts.plugin_release check origin/main` on the branch before merging.
+- The plugin release workflow checks pull requests and pushes to `main`. Only a change
+  to the canonical version on `main` publishes an annotated `vX.Y.Z` tag and a GitHub
+  Release from that entry. Codex cache metadata is excluded from the tag.
+- To recover a failed publication, rerun the original workflow on the original commit.
+  A matching tag can be reused. Investigate a conflicting tag without moving or deleting it.
+  Published releases are left intact.
 
 ## Validation
 
