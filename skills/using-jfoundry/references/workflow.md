@@ -27,7 +27,11 @@ It does not prove an arbitrary remote effect happened once.
 Avoid per-stage or per-task N+1 SQL writes when materializing or updating workflow plans and
 business metadata. Prefer read-side localization for static stage/task labels, or persist dynamic
 labels and child rows in bounded batch statements (one batch per table) rather than single-row
-`UPDATE` loops inside the submission transaction. Keep business bindings, audit records, and
+`UPDATE` loops inside the submission transaction. Carry stable immutable context in workflow inputs
+and cache rarely changing read-only catalog metadata inside secondary lookup adapters rather than
+reloading static configuration rows on every task, and avoid splitting consecutive local writes into
+extra workflow steps or standalone transactions that amplify commit fsyncs under strict durability.
+Keep business bindings, audit records, and
 read-model queries in business-owned projection tables and access engine state through the selected
 release's workflow facade rather than adding business columns to or writing direct SQL against
 framework workflow tables. When an application runs multiple asynchronous external-task pollers
