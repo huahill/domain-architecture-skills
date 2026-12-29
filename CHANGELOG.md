@@ -10,6 +10,8 @@ for previous versions.
 
 ## [Unreleased]
 
+## [0.15.3] - 2026-12-29
+
 ### Changed
 
 - Updated `domain-architecture-guidance` (`backend-guidance`, `hexagonal-architecture`)
@@ -71,7 +73,8 @@ for previous versions.
 - Clarified which layer owns port vocabulary and which roles architecture
   checks need to cover.
 
-[Unreleased]: https://github.com/huahill/domain-architecture-skills/compare/v0.15.2...main
+[Unreleased]: https://github.com/huahill/domain-architecture-skills/compare/v0.15.3...main
+[0.15.3]: https://github.com/huahill/domain-architecture-skills/compare/v0.15.2...v0.15.3
 [0.15.2]: https://github.com/huahill/domain-architecture-skills/compare/v0.15.1...v0.15.2
 [0.15.1]: https://github.com/huahill/domain-architecture-skills/compare/v0.15.0...v0.15.1
 [0.15.0]: https://github.com/huahill/domain-architecture-skills/compare/v0.14.0...v0.15.0
