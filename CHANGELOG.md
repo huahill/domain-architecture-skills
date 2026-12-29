@@ -10,6 +10,19 @@ for previous versions.
 
 ## [Unreleased]
 
+### Changed
+
+- Updated `domain-architecture-guidance` (`backend-guidance`, `hexagonal-architecture`)
+  and `using-jfoundry` (`persistence-data-mappers`, `workflow`) to document high-concurrency
+  guardrails: prefer atomic conditional updates or late-acquired narrow locks over holding
+  hot-row `FOR UPDATE` locks across wide transactions, use insert-first idempotency with
+  single-write correlation instead of redundant pre-checks and post-insert updates, avoid
+  unnecessary transaction fragmentation and repeated static-catalog reloads across workflow
+  steps, and warn against redundant multi-table joins, unindexed SQL `ORDER BY` over
+  `TEXT`/`BLOB` tables, nested independent transactions holding multiple database connections,
+  direct business queries or columns on framework workflow tables, and single-threaded
+  scheduler sharing across concurrent asynchronous pollers.
+
 ## [0.15.2] - 2026-12-28
 
 ### Changed

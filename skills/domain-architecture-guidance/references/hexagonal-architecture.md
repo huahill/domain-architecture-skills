@@ -188,6 +188,8 @@ Split a step into a named collaborator in the same application capability when i
 
 Do not create a primary or secondary port for each step. A collaborator is an application implementation detail, not a new inbound or outbound boundary. Do not move the sequence, transaction demarcation, or technical workflow into an aggregate, a domain service, or a secondary adapter. Domain types keep the decisions and state transitions; application collaborators coordinate them.
 
+Keep transaction boundaries aligned with real recovery boundaries rather than splitting consecutive local writes or pure read checks into extra commits. While outbound HTTP, RPC, or broker calls must stay outside local database transactions, unnecessary transaction fragmentation multiplies durable log syncs under strict persistence durability. Likewise, when a multi-step flow repeatedly needs immutable identity fields or rarely changing read-only catalog configuration, pass stable immutable context through the step input or add a short-TTL read cache inside the secondary lookup adapter instead of reloading the same static rows from the database in every step.
+
 Dependency direction and architecture tests do not prove this cohesion. A service can depend only inward and still be a procedural script. Review the entry type when its constructor lists collaborators that belong to different steps.
 
 Two signals usually show that an entry has become a container for steps:

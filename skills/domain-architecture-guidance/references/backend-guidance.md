@@ -39,8 +39,14 @@ for ownership, redundant decisions and whether an abstraction serves an actual u
    an inaccessible resource.
 3. A preview or a scheduled job's candidate list can become stale. On command execution,
    refresh facts and verify authority and target even for automated work. Protect the check
-   and write with the chosen concurrency mechanism. Check operation identity before side effects,
-   reject obsolete callbacks and distinguish a cancellation request from a terminal result.
+   and write with the chosen concurrency mechanism. For high-contention shared counters,
+   quotas, capacity slots, or sequence generators, prefer lock-free atomic conditional updates
+   (such as guarded counter increments) over holding a pessimistic `FOR UPDATE` row lock across
+   a wide command transaction; when a pessimistic lock on a shared quota or sequence row is
+   unavoidable, run unlocked fast-fail prechecks first and acquire that hot-row lock as late as
+   possible right before commit so unrelated inserts or catalog queries never serialize behind
+   it. Check operation identity before side effects, reject obsolete callbacks and distinguish
+   a cancellation request from a terminal result.
 4. Adapters translate the contract. A client may localize a reason and refresh a snapshot.
    It cannot authorize a command or infer permission from a status label. Treat an unknown
    contract version conservatively.
@@ -82,9 +88,13 @@ interaction and application boundaries:
 - **Local-transaction commands (idempotent replay allowed)**: When a command's entire effect
   lives in one local database transaction (including local aggregate writes, workflow start,
   or outbox insertion), record the idempotency entry in the same local transaction as the
-  business write. A failure before commit rolls back both together; a failure after commit
-  allows a replay with the same intent key to return the stored lightweight result summary
-  without repeating the write.
+  business write. Prefer an insert-first path backed by a unique database constraint: include
+  already-known correlation or workflow identifiers in the initial insert instead of following
+  with a separate reload-and-update, and avoid redundant pre-insert lookups inside the
+  transaction (when supporting legacy command-type aliases, combine them into one indexed
+  lookup rather than sequential queries). A failure before commit rolls back both together; a
+  failure after commit allows a replay with the same intent key to return the stored
+  lightweight result summary without repeating the write.
 - **External remote side effects (`OUTCOME_UNKNOWN` forbids automatic replay)**: Never hold
   a local database transaction open across an outbound HTTP, RPC, or broker call (see
   Transaction Boundaries in `architecture-constraints.md`). Persist an in-progress intent
