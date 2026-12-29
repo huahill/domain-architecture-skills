@@ -41,6 +41,9 @@ A versioned aggregate may be modified only through the instance loaded or added 
 - A JPA aggregate is one managed entity graph. For JPA optimistic locking, put `@Version` on the graph root and ensure child-only changes participate according to the selected provider's rules.
 - For MyBatis-Plus optimistic locking, put `@Version` on the root data object, configure the interceptor, and select tracked persistence only when the repository shape supports it.
 - Avoid N+1 SQL writes inside a transaction: do not execute single-row `INSERT` or `UPDATE` statements inside loops over child rows, stages, or tasks. Use JDBC batch execution or set-based SQL (`CASE`/`IN`), and limit updates to changed rows when synchronizing child collections.
+- On hot read paths where parent identifiers are already loaded in memory, query child or history tables directly with chunked single-table `IN (...)` index range scans instead of joining back through parent tables; reserve hot-path joins for primary-key-driven lookups so lagging or skewed table statistics cannot flip the query plan into full scans.
+- Avoid unindexed SQL `ORDER BY` clauses on tables containing `TEXT`, `LONGTEXT`, or `BLOB` columns, where sort buffers readily spill into on-disk temporary files; sort small per-aggregate child collections in memory instead.
+- Avoid nesting an independent inner transaction inside an outer write transaction (which holds two database connections simultaneously per request and can deadlock a saturated pool). Keep hot-row locks narrow by running unlocked prechecks or sequence reservations outside the main write transaction and using atomic conditional updates where applicable.
 - Do not expose persistence versions or `AggregatePersistenceContext` through domain or business constructors.
 
 ## Business-Owned Decisions

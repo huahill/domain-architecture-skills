@@ -10,6 +10,15 @@ for previous versions.
 
 ## [Unreleased]
 
+### Changed
+
+- Updated `using-jfoundry` persistence and workflow guidance to warn against
+  redundant multi-table joins when parent identifiers are already loaded,
+  unindexed SQL `ORDER BY` over `TEXT`/`BLOB` tables, nested independent
+  transactions holding multiple database connections, direct business queries or
+  columns on framework workflow tables, and single-threaded scheduler sharing
+  across concurrent asynchronous pollers.
+
 ## [0.15.2] - 2026-12-28
 
 ### Changed

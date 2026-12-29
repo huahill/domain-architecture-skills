@@ -27,9 +27,15 @@ It does not prove an arbitrary remote effect happened once.
 Avoid per-stage or per-task N+1 SQL writes when materializing or updating workflow plans and
 business metadata. Prefer read-side localization for static stage/task labels, or persist dynamic
 labels and child rows in bounded batch statements (one batch per table) rather than single-row
-`UPDATE` loops inside the submission transaction. Pair workflow persistence and background task
-execution with datasource-level SQL observation or framework tracing so batch regressions and
-background worker stalls remain visible in distributed traces.
+`UPDATE` loops inside the submission transaction. Keep business bindings, audit records, and
+read-model queries in business-owned projection tables and access engine state through the selected
+release's workflow facade rather than adding business columns to or writing direct SQL against
+framework workflow tables. When an application runs multiple asynchronous external-task pollers
+alongside the workflow engine, configure a multi-threaded or dedicated scheduler rather than
+sharing a single-threaded default scheduler so one polling batch does not starve another. Pair
+workflow persistence and background task execution with datasource-level SQL observation or
+framework tracing so batch regressions, full-table scans, and background worker stalls remain
+visible in distributed traces.
 
 Test startup rejection of invalid, unknown, or flattened workflow configuration keys, joint rollback,
 delayed or duplicate signals, stale execution, recovery with committed work, and an engine substitute
